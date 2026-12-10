@@ -6,8 +6,8 @@
 ## 1. Repo setup
 - [x] Create the folder layout: `data/policies/`, `data/cases/`, `src/agent/`, `src/retrieval/`, `src/schemas/`, `src/api/`, `app/`, `evals/`, `tests/`, `.github/workflows/`
 - [x] Add `__init__.py` to each Python package
-- [ ] Set up the environment (Python 3.11+, `uv` or `venv`) and `pyproject.toml` with `pydantic`, `rank_bm25`, `chromadb`, `pytest`
-- [ ] Add `.gitignore`, `.env.example`, and a placeholder README with a "Synthetic data only, not for clinical use" note
+- [x] Set up the environment (Python 3.11+, `uv` or `venv`) and `pyproject.toml` with `pydantic`, `rank_bm25`, `chromadb`, `pytest`
+- [x] Add `.gitignore`, `.env.example`, and a placeholder README with a "Synthetic data only, not for clinical use" note
 - [ ] Make the first commit and push to GitHub
 
 ## 2. Get the policy text
