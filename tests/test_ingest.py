@@ -39,6 +39,16 @@ def test_cpap_criteria_present(chunks):
     assert {c.service for c in cpap.values()} == {"cpap"}
 
 
+def test_home_oxygen_criteria_present(chunks):
+    oxygen = {c.criterion_id: c for c in chunks if c.ncd_id == "240.2"}
+    expected = {f"240.2-C{i}" for i in range(1, 10)} | {f"240.2-X{i}" for i in range(1, 5)} | {"240.2-D1", "240.2-D2"}
+    assert expected == set(oxygen)
+    assert "at or below 55 mm Hg" in oxygen["240.2-C5"].text
+    assert "hematocrit greater than 56%" in oxygen["240.2-C8"].text
+    assert {c.criterion_type for c in oxygen.values() if c.criterion_id.startswith("240.2-X")} == {"exclusion"}
+    assert {c.service for c in oxygen.values()} == {"home_oxygen"}
+
+
 def test_text_not_in_source_is_rejected(tmp_path):
     policy_dir = tmp_path / "policies"
     shutil.copytree(POLICY_DIR, policy_dir)

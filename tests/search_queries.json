@@ -1,16 +1,147 @@
 [
-  {"query": "AHI threshold for CPAP coverage", "expected": "240.4-C5"},
-  {"query": "patient with AHI of 8 events per hour and excessive daytime sleepiness", "expected": "240.4-C5"},
-  {"query": "documented hypertension, ischemic heart disease or history of stroke", "expected": "240.4-C5"},
-  {"query": "which home sleep test devices are accepted for diagnosing OSA", "expected": "240.4-C3"},
-  {"query": "attended polysomnography in a sleep laboratory plus clinical evaluation", "expected": "240.4-C3"},
-  {"query": "who has to order the sleep study", "expected": "240.4-C4"},
-  {"query": "patient education on proper use of the CPAP device", "expected": "240.4-C2"},
-  {"query": "can a family member caregiver operate the device", "expected": "240.4-C2"},
-  {"query": "initial 12-week trial and continued coverage after benefit", "expected": "240.4-C1"},
-  {"query": "sleep test with less than 2 hours of recorded sleep", "expected": "240.4-C6"},
-  {"query": "hypopnea definition with 4% oxygen desaturation", "expected": "240.4-C7"},
-  {"query": "what does respiratory disturbance index mean", "expected": "240.4-A1"},
-  {"query": "other diagnostic tests not sufficient for coverage", "expected": "240.4-X1"},
-  {"query": "coverage for patients enrolled in a clinical research study", "expected": "240.4-C8"}
+  {
+    "query": "AHI threshold for CPAP coverage",
+    "expected": "240.4-C5",
+    "service": "cpap"
+  },
+  {
+    "query": "patient with AHI of 8 events per hour and excessive daytime sleepiness",
+    "expected": "240.4-C5",
+    "service": "cpap"
+  },
+  {
+    "query": "documented hypertension, ischemic heart disease or history of stroke",
+    "expected": "240.4-C5",
+    "service": "cpap"
+  },
+  {
+    "query": "which home sleep test devices are accepted for diagnosing OSA",
+    "expected": "240.4-C3",
+    "service": "cpap"
+  },
+  {
+    "query": "attended polysomnography in a sleep laboratory plus clinical evaluation",
+    "expected": "240.4-C3",
+    "service": "cpap"
+  },
+  {
+    "query": "who has to order the sleep study",
+    "expected": "240.4-C4",
+    "service": "cpap"
+  },
+  {
+    "query": "patient education on proper use of the CPAP device",
+    "expected": "240.4-C2",
+    "service": "cpap"
+  },
+  {
+    "query": "can a family member caregiver operate the device",
+    "expected": "240.4-C2",
+    "service": "cpap"
+  },
+  {
+    "query": "initial 12-week trial and continued coverage after benefit",
+    "expected": "240.4-C1",
+    "service": "cpap"
+  },
+  {
+    "query": "sleep test with less than 2 hours of recorded sleep",
+    "expected": "240.4-C6",
+    "service": "cpap"
+  },
+  {
+    "query": "hypopnea definition with 4% oxygen desaturation",
+    "expected": "240.4-C7",
+    "service": "cpap"
+  },
+  {
+    "query": "what does respiratory disturbance index mean",
+    "expected": "240.4-A1",
+    "service": "cpap"
+  },
+  {
+    "query": "other diagnostic tests not sufficient for coverage",
+    "expected": "240.4-X1",
+    "service": "cpap"
+  },
+  {
+    "query": "coverage for patients enrolled in a clinical research study",
+    "expected": "240.4-C8",
+    "service": "cpap"
+  },
+  {
+    "query": "resting arterial PO2 of 52 mm Hg on room air",
+    "expected": "240.2-C5",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "oxygen saturation 87% at rest breathing room air",
+    "expected": "240.2-C5",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "oxygen level drops only during sleep with nocturnal restlessness",
+    "expected": "240.2-C6",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "saturation falls below 88% during an exercise walk test",
+    "expected": "240.2-C7",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "PO2 57 mm Hg with dependent edema from congestive heart failure",
+    "expected": "240.2-C8",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "erythrocythemia with hematocrit above 56%",
+    "expected": "240.2-C8",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "pulse oximetry done by the DME supplier",
+    "expected": "240.2-C2",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "blood gas and oximetry results conflict",
+    "expected": "240.2-C3",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "qualifying test within 2 days of hospital discharge",
+    "expected": "240.2-C4",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "angina without hypoxemia",
+    "expected": "240.2-X1",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "breathlessness without cor pulmonale",
+    "expected": "240.2-X2",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "peripheral vascular disease with desaturation in the extremities",
+    "expected": "240.2-X3",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "terminal illness patient requesting home oxygen",
+    "expected": "240.2-X4",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "portable oxygen system for a patient who is mobile in the home",
+    "expected": "240.2-D2",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "skin pigmentation and altitude affecting oxygen readings",
+    "expected": "240.2-C9",
+    "service": "home_oxygen"
+  }
 ]
