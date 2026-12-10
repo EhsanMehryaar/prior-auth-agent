@@ -5,7 +5,11 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl
 
-CriterionType = Literal["requirement", "exclusion", "documentation", "definition", "ced"]
+# requirement: the patient must meet it.  exclusion: rules coverage out.
+# documentation: what the record must show.  definition: how terms and readings are defined.
+# ced: coverage with evidence development (only inside a qualifying study).
+# discretionary: the MAC may choose to cover; the agent routes these cases to human review.
+CriterionType = Literal["requirement", "exclusion", "documentation", "definition", "ced", "discretionary"]
 
 
 class PolicyChunk(BaseModel):

@@ -47,6 +47,7 @@ def test_home_oxygen_criteria_present(chunks):
     assert "hematocrit greater than 56%" in oxygen["240.2-C8"].text
     assert {c.criterion_type for c in oxygen.values() if c.criterion_id.startswith("240.2-X")} == {"exclusion"}
     assert {c.service for c in oxygen.values()} == {"home_oxygen"}
+    assert {i for i, c in oxygen.items() if c.criterion_type == "discretionary"} == {"240.2-D1", "240.2-D2"}
 
 
 def test_text_not_in_source_is_rejected(tmp_path):
