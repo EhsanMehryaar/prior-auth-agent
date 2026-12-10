@@ -19,9 +19,12 @@ def case():
     return Case.model_validate(CASE_JSON)
 
 
+CHUNKS = {c.criterion_id: c for c in load_chunks()}
+
+
 @pytest.fixture(scope="module")
 def decision():
-    return Decision.model_validate(DECISION_JSON)
+    return Decision.model_validate(DECISION_JSON, context={"chunks": CHUNKS})
 
 
 def test_examples_validate(case, decision):
@@ -29,12 +32,11 @@ def test_examples_validate(case, decision):
 
 
 def test_example_quotes_are_verbatim(case, decision):
-    chunks = {c.criterion_id: c for c in load_chunks()}
+    chunks = CHUNKS
     notes = normalize(case.notes)
     for result in decision.criteria:
         chunk = chunks[result.criterion_id]
         assert chunk.service == case.requested_service.service
-        assert chunk.criterion_type != "definition", "definitions are not scored on their own"
         assert normalize(result.policy_quote) in normalize(chunk.text), result.criterion_id
         if result.patient_quote:
             assert normalize(result.patient_quote) in notes, result.criterion_id
@@ -92,3 +94,63 @@ def test_deny_with_a_failed_criterion_is_valid():
 def test_case_rules(bad):
     with pytest.raises(ValidationError):
         Case.model_validate(bad)
+
+
+def _result(criterion_id, criterion_type, status, quote="synthetic quote"):
+    return {
+        "criterion_id": criterion_id,
+        "criterion_type": criterion_type,
+        "status": status,
+        "patient_quote": quote if status in ("met", "not_met") else None,
+        "policy_quote": "policy text",
+        "reasoning": "test",
+    }
+
+
+def _decision(outcome, *results):
+    return {"case_id": "bariatric_surgery-001", "outcome": outcome, "criteria": list(results), "confidence": 0.8, "rationale": "test"}
+
+
+def test_type_must_match_the_policy():
+    wrong = _decision_with(criteria=_criteria_with(3, criterion_type="requirement"))  # C4 is documentation
+    with pytest.raises(ValidationError, match="does not match the policy"):
+        Decision.model_validate(wrong, context={"chunks": CHUNKS})
+    unknown = _decision_with(criteria=_criteria_with(0, criterion_id="240.4-C99"))
+    with pytest.raises(ValidationError, match="not a known policy criterion"):
+        Decision.model_validate(unknown, context={"chunks": CHUNKS})
+
+
+@pytest.mark.parametrize(
+    "outcome, results",
+    [
+        # Discretionary not met alone: the MAC decides, so no deny and no approve.
+        ("deny", [_result("100.1-C3", "definition", "met")]),
+        ("deny", [_result("100.1-D1", "discretionary", "not_met")]),
+        ("approve", [_result("100.1-D1", "discretionary", "met"), _result("100.1-D4", "requirement", "met")]),
+        # CED never justifies a deny, and a study case needs a human.
+        ("deny", [_result("240.4-C8", "ced", "not_met")]),
+        ("approve", [_result("240.4-C1", "requirement", "met"), _result("240.4-C8", "ced", "met")]),
+        # Missing evidence alone is not grounds for a deny.
+        ("deny", [_result("240.4-C5", "requirement", "missing_evidence")]),
+    ],
+)
+def test_type_aware_outcome_rules_reject(outcome, results):
+    with pytest.raises(ValidationError):
+        Decision.model_validate(_decision(outcome, *results))
+
+
+@pytest.mark.parametrize(
+    "outcome, results",
+    [
+        ("needs_human_review", [_result("100.1-D1", "discretionary", "not_met")]),
+        ("needs_human_review", [_result("100.1-D1", "discretionary", "met"), _result("100.1-D4", "requirement", "met")]),
+        # LSG with BMI under 35: the hard prerequisite fails, so the MAC can't cover it and deny is right.
+        ("deny", [_result("100.1-D1", "discretionary", "met"), _result("100.1-D4", "requirement", "not_met")]),
+        ("deny", [_result("240.2-X1", "exclusion", "not_met"), _result("240.2-D1", "discretionary", "missing_evidence")]),
+        ("deny", [_result("240.4-C4", "documentation", "not_met")]),
+        ("needs_human_review", [_result("240.4-C8", "ced", "missing_evidence")]),
+        ("approve", [_result("240.2-C5", "requirement", "met"), _result("240.2-D2", "discretionary", "not_applicable")]),
+    ],
+)
+def test_type_aware_outcome_rules_accept(outcome, results):
+    assert Decision.model_validate(_decision(outcome, *results)).outcome == outcome

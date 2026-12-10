@@ -80,7 +80,7 @@
     "criterion_id": "100.1-X1",
     "section": "C. Nationally Non-Covered Indications",
     "criterion_type": "exclusion",
-    "threshold": "treatment of obesity alone",
+    "threshold": "treatment of obesity alone, with no obesity-related co-morbid condition",
     "text": "Treatments for obesity alone remain non-covered."
   },
   {
@@ -101,8 +101,8 @@
     "criterion_id": "100.1-D1",
     "section": "D. Other",
     "criterion_type": "discretionary",
-    "threshold": "stand-alone LSG: MAC may cover if BMI >= 35 + co-morbidity + prior unsuccessful medical treatment",
-    "text": "Effective for services performed on and after June 27, 2012, Medicare Administrative Contractors (MACs) acting within their respective jurisdictions may determine coverage of stand-alone laparoscopic sleeve gastrectomy (LSG) for the treatment of co-morbid conditions related to obesity in Medicare beneficiaries only when all of the following conditions a.-c. are satisfied.\nThe beneficiary has a body-mass index (BMI) ≥ 35 kg/m2,\nThe beneficiary has at least one co-morbidity related to obesity, and,\nThe beneficiary has been previously unsuccessful with medical treatment for obesity."
+    "threshold": "stand-alone LSG: coverage is the MAC's call once 100.1-D4 is met",
+    "text": "Effective for services performed on and after June 27, 2012, Medicare Administrative Contractors (MACs) acting within their respective jurisdictions may determine coverage of stand-alone laparoscopic sleeve gastrectomy (LSG) for the treatment of co-morbid conditions related to obesity in Medicare beneficiaries only when all of the following conditions a.-c. are satisfied."
   },
   {
     "criterion_id": "100.1-D2",
@@ -117,5 +117,12 @@
     "criterion_type": "discretionary",
     "threshold": "pre-surgery supplemented fasting with monitoring: case by case or per local coverage determination",
     "text": "Where weight loss is necessary before surgery in order to ameliorate the complications posed by obesity when it coexists with pathological conditions such as cardiac and respiratory diseases, diabetes, or hypertension (and other more conservative techniques to achieve this end are not regarded as appropriate), supplemented fasting with adequate monitoring of the patient is eligible for coverage on a case-by-case basis or pursuant to a local coverage determination. The risks associated with the achievement of rapid weight loss must be carefully balanced against the risk posed by the condition requiring surgical treatment."
+  },
+  {
+    "criterion_id": "100.1-D4",
+    "section": "D. Other",
+    "criterion_type": "requirement",
+    "threshold": "applies to stand-alone LSG (D1) and procedures not named in an NCD (D2): BMI >= 35 + at least one obesity-related co-morbidity + prior unsuccessful medical treatment",
+    "text": "The beneficiary has a body-mass index (BMI) ≥ 35 kg/m2,\nThe beneficiary has at least one co-morbidity related to obesity, and,\nThe beneficiary has been previously unsuccessful with medical treatment for obesity."
   }
 ]

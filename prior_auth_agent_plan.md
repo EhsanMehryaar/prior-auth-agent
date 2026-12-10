@@ -84,11 +84,14 @@ prior-auth-agent/
 
 ### Routing rules to build into the judge (Weeks 3 and 5)
 
-These come from how the policies were chunked in Week 1. Each criterion's `criterion_type` tells the agent how to treat it.
+These come from how the policies were chunked in Week 1. Each criterion result carries its `criterion_type`, copied from the policy chunk (never chosen by the LLM). The `Decision` schema in `src/schemas/decision.py` enforces these rules.
 
-- **`discretionary`** (e.g. 240.2-D1/D2, 100.1-D1/D2/D3): the MAC may choose to cover. Never deny for failing one of these; if the case depends on one, route to `needs_human_review`.
-- **`ced`** (240.4-C8, CPAP coverage with evidence development): never a reason to deny. If the patient fails 240.4-C1 to C7 and the case mentions enrollment in a clinical study, route to `needs_human_review`, since the agent can't verify that the study qualifies. Otherwise C8 doesn't apply.
-- **`definition`**: used to interpret readings and terms, never scored as met / not met on its own.
+- **Hard criteria** (`requirement`, `exclusion`, `documentation`): the only kinds that can justify a **deny**, when one is `not_met`.
+- **`discretionary`** (240.2-D1/D2, 100.1-D1/D2/D3): the MAC may choose to cover. If one is in play (any status but `not_applicable`), the outcome is `needs_human_review`, unless a hard criterion fails.
+- **Bariatric exception:** the conditions for stand-alone sleeve gastrectomy (BMI ≥ 35, a co-morbidity, failed medical treatment) are split out as the hard requirement **100.1-D4**. It also applies to procedures not named in an NCD (100.1-D2), which repeats the same conditions. If D4 fails, the MAC can't cover the procedure, so the outcome is a deny.
+- **`ced`** (240.4-C8, CPAP coverage with evidence development): never a reason to deny. If it is `met` (the patient is in a study) or unclear, route to `needs_human_review`, since the agent can't verify that the study qualifies. For a patient who isn't in a study it is `not_applicable`.
+- **`definition`**: used to interpret readings and terms, never scored as a result on its own.
+- **Missing evidence** alone never leads to a deny: it goes to `needs_human_review`.
 
 ### Weekly checklist
 

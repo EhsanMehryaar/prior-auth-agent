@@ -1,11 +1,25 @@
-"""Schemas for the agent's output: one result per criterion, and the final decision."""
+"""Schemas for the agent's output: one result per criterion, and the final decision.
+
+The outcome rules depend on each criterion's type (see the routing rules in
+prior_auth_agent_plan.md):
+
+- Only hard criteria (requirement, exclusion, documentation) can justify a deny.
+- A discretionary criterion in play (anything but not_applicable) means the MAC
+  decides, so the outcome is needs_human_review unless a hard criterion fails.
+- CED never justifies a deny; if it is met or unclear, a human reviews the case.
+- Definitions explain terms and are never scored on their own.
+"""
 
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, model_validator
+
+from src.schemas.policy import CriterionType, PolicyChunk
 
 CriterionStatus = Literal["met", "not_met", "missing_evidence", "not_applicable"]
 Outcome = Literal["approve", "deny", "needs_human_review"]
+
+HARD_TYPES: frozenset[str] = frozenset({"requirement", "exclusion", "documentation"})
 
 
 class CriterionResult(BaseModel):
@@ -17,20 +31,35 @@ class CriterionResult(BaseModel):
     missing_evidence: the record does not say either way.
     not_applicable: the criterion does not apply to this case (e.g. CED for a
          patient who is not in a study).
+
+    criterion_type is copied from the policy chunk, never chosen by the LLM.
+    Pass context={"chunks": {...}} when validating to check it against the policy.
     """
 
     model_config = ConfigDict(extra="forbid")
 
     criterion_id: str = Field(pattern=r"^\d+\.\d+-[A-Z]+\d+$")
+    criterion_type: CriterionType
     status: CriterionStatus
     patient_quote: str | None = Field(default=None, description="Verbatim text from the case notes.")
     policy_quote: str = Field(min_length=1, description="Verbatim text from the policy chunk.")
     reasoning: str = Field(min_length=1)
 
     @model_validator(mode="after")
-    def _quote_needed_for_a_finding(self):
+    def _check(self, info: ValidationInfo):
+        if self.criterion_type == "definition":
+            raise ValueError(f"{self.criterion_id}: definitions are not scored on their own")
         if self.status in ("met", "not_met") and not self.patient_quote:
             raise ValueError(f"{self.criterion_id}: status {self.status!r} needs a patient_quote")
+        chunks: dict[str, PolicyChunk] | None = (info.context or {}).get("chunks")
+        if chunks is not None:
+            chunk = chunks.get(self.criterion_id)
+            if chunk is None:
+                raise ValueError(f"{self.criterion_id}: not a known policy criterion")
+            if chunk.criterion_type != self.criterion_type:
+                raise ValueError(
+                    f"{self.criterion_id}: criterion_type {self.criterion_type!r} does not match the policy ({chunk.criterion_type!r})"
+                )
         return self
 
 
@@ -48,9 +77,23 @@ class Decision(BaseModel):
         ids = [c.criterion_id for c in self.criteria]
         if len(ids) != len(set(ids)):
             raise ValueError("each criterion may appear only once")
-        statuses = {c.status for c in self.criteria}
-        if self.outcome == "approve" and statuses & {"not_met", "missing_evidence"}:
-            raise ValueError("approve needs every criterion met or not applicable")
-        if self.outcome == "deny" and "not_met" not in statuses:
-            raise ValueError("deny needs at least one criterion not met; missing evidence goes to human review")
+
+        hard_fail = any(c.criterion_type in HARD_TYPES and c.status == "not_met" for c in self.criteria)
+        gaps = any(c.status == "missing_evidence" for c in self.criteria)
+        any_not_met = any(c.status == "not_met" for c in self.criteria)
+        discretionary = any(c.criterion_type == "discretionary" and c.status != "not_applicable" for c in self.criteria)
+        ced_in_play = any(c.criterion_type == "ced" and c.status in ("met", "missing_evidence") for c in self.criteria)
+
+        if self.outcome == "deny" and not hard_fail:
+            raise ValueError(
+                "deny needs a requirement, exclusion or documentation criterion not met; "
+                "discretionary, CED and missing evidence go to human review"
+            )
+        if self.outcome == "approve":
+            if any_not_met or gaps:
+                raise ValueError("approve needs every criterion met or not applicable")
+            if discretionary:
+                raise ValueError("a discretionary criterion is in play: the MAC decides, so route to human review")
+            if ced_in_play:
+                raise ValueError("CED coverage can't be verified by the agent: route to human review")
         return self

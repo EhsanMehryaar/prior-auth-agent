@@ -56,13 +56,16 @@ def test_bariatric_criteria_present(chunks):
         {f"100.1-A{i}" for i in range(1, 9)}
         | {f"100.1-C{i}" for i in range(1, 4)}
         | {f"100.1-X{i}" for i in range(1, 4)}
-        | {f"100.1-D{i}" for i in range(1, 4)}
+        | {f"100.1-D{i}" for i in range(1, 5)}
     )
     assert expected == set(bariatric)
     assert "body-mass index ≥ 35" in bariatric["100.1-C1"].text
     assert "Gastric balloon" in bariatric["100.1-X3"].text
     assert {i for i, c in bariatric.items() if c.criterion_type == "discretionary"} == {"100.1-D1", "100.1-D2", "100.1-D3"}
     assert {c.service for c in bariatric.values()} == {"bariatric_surgery"}
+    # The LSG prerequisites are a hard requirement, split out of the discretionary D1.
+    assert bariatric["100.1-D4"].criterion_type == "requirement"
+    assert "BMI" in bariatric["100.1-D4"].text and "BMI" not in bariatric["100.1-D1"].text
 
 
 def test_text_not_in_source_is_rejected(tmp_path):
