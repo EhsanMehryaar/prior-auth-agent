@@ -26,10 +26,10 @@
 
 ## 4. Pydantic schemas (`src/schemas/`)
 - [x] `PolicyChunk`: metadata fields + `text`
-- [ ] `Case`: case ID, demographics, diagnoses (ICD-10), test results (AHI, SpO2, PaO2, BMI, with dates), prior treatments, requested service, notes
-- [ ] `CriterionResult`: `criterion_id`, status (`met` / `not_met` / `missing_evidence`), patient-record quote, policy quote
-- [ ] `Decision`: outcome (`approve` / `deny` / `needs_human_review`), list of `CriterionResult`, confidence, rationale
-- [ ] Write one example JSON each for `Case` and `Decision` and confirm they validate (sets the format for Week 2 cases)
+- [x] `Case`: case ID, demographics, diagnoses (ICD-10), test results (AHI, SpO2, PaO2, BMI, with dates), prior treatments, requested service, notes
+- [x] `CriterionResult`: `criterion_id`, status (`met` / `not_met` / `missing_evidence`), patient-record quote, policy quote
+- [x] `Decision`: outcome (`approve` / `deny` / `needs_human_review`), list of `CriterionResult`, confidence, rationale
+- [x] Write one example JSON each for `Case` and `Decision` and confirm they validate (sets the format for Week 2 cases)
 
 ## 5. Simple search
 - [x] Write `src/retrieval/search.py`: BM25 over chunks, metadata filter by `service`/`ncd_id`, `search(query, service=None, k=5)` returning `PolicyChunk` objects
@@ -37,7 +37,7 @@
 
 ## 6. Verify ("done when")
 - [x] Write 10–15 test queries, each with its expected `criterion_id` (43 across the three NCDs)
-- [ ] pytest: schemas validate
+- [x] pytest: schemas validate
 - [x] pytest: every chunk has complete metadata
 - [x] pytest: expected criterion appears in the top 3 results for each query
 - [ ] Commit everything and tick off Week 1 in the plan

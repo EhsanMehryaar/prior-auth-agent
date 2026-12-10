@@ -1,0 +1,64 @@
+{
+  "case_id": "cpap-001",
+  "outcome": "approve",
+  "criteria": [
+    {
+      "criterion_id": "240.4-C1",
+      "status": "met",
+      "patient_quote": "66-year-old woman",
+      "policy_quote": "The use of CPAP is covered under Medicare when used in adult patients with OSA.",
+      "reasoning": "Adult patient with diagnosed OSA (G47.33); request is for the initial 12-week period."
+    },
+    {
+      "criterion_id": "240.4-C2",
+      "status": "met",
+      "patient_quote": "Patient attended a CPAP education session with the supplier on 2026-10-18 and demonstrated correct mask fitting and device use.",
+      "policy_quote": "The provider of CPAP must conduct education of the beneficiary prior to the use of the CPAP device",
+      "reasoning": "Education by the supplier is documented before device use."
+    },
+    {
+      "criterion_id": "240.4-C3",
+      "status": "met",
+      "patient_quote": "Unattended home sleep test with a Type III device",
+      "policy_quote": "unattended HST with a Type III home sleep monitoring device",
+      "reasoning": "Clinical evaluation plus a positive Type III home sleep test."
+    },
+    {
+      "criterion_id": "240.4-C4",
+      "status": "met",
+      "patient_quote": "was ordered by the treating physician and read under physician supervision",
+      "policy_quote": "The sleep test must have been previously ordered by the beneficiary’s treating physician and furnished under appropriate physician supervision.",
+      "reasoning": "Order and supervision by the treating physician are documented."
+    },
+    {
+      "criterion_id": "240.4-C5",
+      "status": "met",
+      "patient_quote": "AHI 11 events per hour",
+      "policy_quote": "AHI or RDI greater than or equal to 5 events and less than or equal to 14 events per hour with documented symptoms of excessive daytime sleepiness",
+      "reasoning": "AHI 11 falls in the 5-14 band, and excessive daytime sleepiness and hypertension are both documented."
+    },
+    {
+      "criterion_id": "240.4-C6",
+      "status": "met",
+      "patient_quote": "over 6.1 hours of recorded sleep",
+      "policy_quote": "If the AHI or RDI is calculated based on less than 2 hours of continuous recorded sleep",
+      "reasoning": "More than 2 hours of recorded sleep, so the minimum-event rule does not limit the AHI."
+    },
+    {
+      "criterion_id": "240.4-C8",
+      "status": "not_applicable",
+      "patient_quote": "Not enrolled in any clinical study.",
+      "policy_quote": "Medicare provides the following limited coverage for CPAP in adult beneficiaries who do not qualify for CPAP coverage based on criteria 1-7 above.",
+      "reasoning": "The patient qualifies under criteria 1-7, so the CED path is not needed."
+    },
+    {
+      "criterion_id": "240.4-X1",
+      "status": "met",
+      "patient_quote": "Unattended home sleep test with a Type III device",
+      "policy_quote": "other diagnostic tests for the diagnosis of OSA, other than those noted above for prescribing CPAP, are not sufficient for the coverage of CPAP.",
+      "reasoning": "The diagnosis used an accepted test type, so the exclusion does not apply."
+    }
+  ],
+  "confidence": 0.9,
+  "rationale": "All CPAP coverage requirements for an initial 12-week trial are met: adult with OSA, clinical evaluation and a positive Type III HST ordered by the treating physician, AHI 11 with documented daytime sleepiness and hypertension, and documented education. No exclusion applies."
+}
