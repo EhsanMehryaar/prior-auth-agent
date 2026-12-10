@@ -22,7 +22,7 @@
 - [ ] (240.4 done) Make one chunk per criterion (not fixed-size chunks), keeping each criterion's conditions together
 - [x] Add metadata to each chunk: `ncd_id`, `service`, `section`, `criterion_id` (e.g. `240.4-C2`), `criterion_type` (requirement / exclusion / documentation), `threshold`, `source_url`, `effective_date`
 - [x] Write `src/retrieval/ingest.py` to produce `data/policies/chunks.jsonl`
-- [ ] Check every chunk by eye against the source text
+- [ ] Check every chunk by eye against the source text (240.4 done)
 
 ## 4. Pydantic schemas (`src/schemas/`)
 - [x] `PolicyChunk`: metadata fields + `text`
@@ -32,14 +32,14 @@
 - [ ] Write one example JSON each for `Case` and `Decision` and confirm they validate (sets the format for Week 2 cases)
 
 ## 5. Simple search
-- [ ] Write `src/retrieval/search.py`: BM25 over chunks, metadata filter by `service`/`ncd_id`, `search(query, service=None, k=5)` returning `PolicyChunk` objects
+- [x] Write `src/retrieval/search.py`: BM25 over chunks, metadata filter by `service`/`ncd_id`, `search(query, service=None, k=5)` returning `PolicyChunk` objects
 - [ ] (Optional) Embed chunks into Chroma to get a head start on Week 4
 
 ## 6. Verify ("done when")
-- [ ] Write 10–15 test queries, each with its expected `criterion_id`
+- [ ] Write 10–15 test queries, each with its expected `criterion_id` (14 for 240.4 done)
 - [ ] pytest: schemas validate
 - [x] pytest: every chunk has complete metadata
-- [ ] pytest: expected criterion appears in the top 3 results for each query
+- [x] pytest: expected criterion appears in the top 3 results for each query
 - [ ] Commit everything and tick off Week 1 in the plan
 
 > Tip: finish CPAP (NCD 240.4) end to end first, then add the other two.

@@ -1,0 +1,16 @@
+[
+  {"query": "AHI threshold for CPAP coverage", "expected": "240.4-C5"},
+  {"query": "patient with AHI of 8 events per hour and excessive daytime sleepiness", "expected": "240.4-C5"},
+  {"query": "documented hypertension, ischemic heart disease or history of stroke", "expected": "240.4-C5"},
+  {"query": "which home sleep test devices are accepted for diagnosing OSA", "expected": "240.4-C3"},
+  {"query": "attended polysomnography in a sleep laboratory plus clinical evaluation", "expected": "240.4-C3"},
+  {"query": "who has to order the sleep study", "expected": "240.4-C4"},
+  {"query": "patient education on proper use of the CPAP device", "expected": "240.4-C2"},
+  {"query": "can a family member caregiver operate the device", "expected": "240.4-C2"},
+  {"query": "initial 12-week trial and continued coverage after benefit", "expected": "240.4-C1"},
+  {"query": "sleep test with less than 2 hours of recorded sleep", "expected": "240.4-C6"},
+  {"query": "hypopnea definition with 4% oxygen desaturation", "expected": "240.4-C7"},
+  {"query": "what does respiratory disturbance index mean", "expected": "240.4-A1"},
+  {"query": "other diagnostic tests not sufficient for coverage", "expected": "240.4-X1"},
+  {"query": "coverage for patients enrolled in a clinical research study", "expected": "240.4-C8"}
+]
