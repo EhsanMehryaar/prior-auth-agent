@@ -82,6 +82,14 @@ prior-auth-agent/
 | 7 | Add evaluation and tracing: decision accuracy, per-criterion accuracy, citation correctness, retrieval recall@k, failure-mode tagging, Langfuse traces. CI fails if accuracy drops. Expand the gold set to ~100 cases. | Eval report + CI gate |
 | 8 | Write the README with an architecture diagram and eval results, a blog post on what failed and how you fixed it, and a short demo video | Public repo + live demo + post |
 
+### Routing rules to build into the judge (Weeks 3 and 5)
+
+These come from how the policies were chunked in Week 1. Each criterion's `criterion_type` tells the agent how to treat it.
+
+- **`discretionary`** (e.g. 240.2-D1/D2, 100.1-D1/D2/D3): the MAC may choose to cover. Never deny for failing one of these; if the case depends on one, route to `needs_human_review`.
+- **`ced`** (240.4-C8, CPAP coverage with evidence development): never a reason to deny. If the patient fails 240.4-C1 to C7 and the case mentions enrollment in a clinical study, route to `needs_human_review`, since the agent can't verify that the study qualifies. Otherwise C8 doesn't apply.
+- **`definition`**: used to interpret readings and terms, never scored as met / not met on its own.
+
 ### Weekly checklist
 
 - [ ] Week 1: Policy ingestion, chunking and schemas
