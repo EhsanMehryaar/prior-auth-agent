@@ -1,0 +1,121 @@
+[
+  {
+    "criterion_id": "100.1-A1",
+    "section": "A. General",
+    "criterion_type": "requirement",
+    "threshold": "non-surgical obesity services only when integral to treating a causal or aggravated medical condition",
+    "text": "Obesity may be caused by medical conditions such as hypothyroidism, Cushing's disease, and hypothalamic lesions, or can aggravate a number of cardiac and respiratory diseases as well as diabetes and hypertension. Non-surgical services in connection with the treatment of obesity are covered when such services are an integral and necessary part of a course of treatment for one of these medical conditions."
+  },
+  {
+    "criterion_id": "100.1-A2",
+    "section": "A. General",
+    "criterion_type": "definition",
+    "threshold": null,
+    "text": "In addition, supplemented fasting is a type of very low calorie weight reduction regimen used to achieve rapid weight loss. The reduced calorie intake is supplemented by a mixture of protein, carbohydrates, vitamins, and minerals. Serious questions exist about the safety of prolonged adherence for 2 months or more to a very low calorie weight reduction regimen as a general treatment for obesity, because of instances of cardiopathology and sudden death, as well as possible loss of body protein."
+  },
+  {
+    "criterion_id": "100.1-A3",
+    "section": "A. General",
+    "criterion_type": "definition",
+    "threshold": null,
+    "text": "Bariatric surgery procedures are performed to treat comorbid conditions associated with morbid obesity. Two types of surgical procedures are employed. Malabsorptive procedures divert food from the stomach to a lower part of the digestive tract where the normal mixing of digestive fluids and absorption of nutrients cannot occur. Restrictive procedures restrict the size of the stomach and decrease intake. Surgery can combine both types of procedures."
+  },
+  {
+    "criterion_id": "100.1-A4",
+    "section": "A. General - Roux-en-Y Gastric Bypass (RYGBP)",
+    "criterion_type": "definition",
+    "threshold": null,
+    "text": "The RYGBP achieves weight loss by gastric restriction and malabsorption. Reduction of the stomach to a small gastric pouch (30 cc) results in feelings of satiety following even small meals. This small pouch is connected to a segment of the jejunum, bypassing the duodenum and very proximal small intestine, thereby reducing absorption. RYGBP procedures can be open or laparoscopic."
+  },
+  {
+    "criterion_id": "100.1-A5",
+    "section": "A. General - Biliopancreatic Diversion with Duodenal Switch (BPD/DS) or Gastric Reduction Duodenal Switch (BPD/GRDS)",
+    "criterion_type": "definition",
+    "threshold": null,
+    "text": "The BPD achieves weight loss by gastric restriction and malabsorption. The stomach is partially resected, but the remaining capacity is generous compared to that achieved with RYGBP. As such, patients eat relatively normal-sized meals and do not need to restrict intake radically, since the most proximal areas of the small intestine (i.e., the duodenum and jejunum) are bypassed, and substantial malabsorption occurs. The partial BPD/DS or BPD/GRDS is a variant of the BPD procedure. It involves resection of the greater curvature of the stomach, preservation of the pyloric sphincter, and transection of the duodenum above the ampulla of Vater with a duodeno-ileal anastomosis and a lower ileo-ileal anastomosis. BPD/DS or BPD/GRDS procedures can be open or laparoscopic."
+  },
+  {
+    "criterion_id": "100.1-A6",
+    "section": "A. General - Adjustable Gastric Banding (AGB)",
+    "criterion_type": "definition",
+    "threshold": null,
+    "text": "The AGB achieves weight loss by gastric restriction only. A band creating a gastric pouch with a capacity of approximately 15 to 30 cc's encircles the uppermost portion of the stomach. The band is an inflatable doughnut-shaped balloon, the diameter of which can be adjusted in the clinic by adding or removing saline via a port that is positioned beneath the skin. The bands are adjustable, allowing the size of the gastric outlet to be modified as needed, depending on the rate of a patient's weight loss. AGB procedures are laparoscopic only."
+  },
+  {
+    "criterion_id": "100.1-A7",
+    "section": "A. General - Sleeve Gastrectomy",
+    "criterion_type": "definition",
+    "threshold": null,
+    "text": "Sleeve gastrectomy is a 70%-80% greater curvature gastrectomy (sleeve resection of the stomach) with continuity of the gastric lesser curve being maintained while simultaneously reducing stomach volume. In the past, sleeve gastrectomy was the first step in a two-stage procedure when performing RYGBP, but more recently has been offered as a stand-alone surgery. Sleeve gastrectomy procedures can be open or laparoscopic."
+  },
+  {
+    "criterion_id": "100.1-A8",
+    "section": "A. General - Vertical Gastric Banding (VGB)",
+    "criterion_type": "definition",
+    "threshold": null,
+    "text": "The VGB achieves weight loss by gastric restriction only. The upper part of the stomach is stapled, creating a narrow gastric inlet or pouch that remains connected with the remainder of the stomach. In addition, a non-adjustable band is placed around this new inlet in an attempt to prevent future enlargement of the stoma (opening). As a result, patients experience a sense of fullness after eating small meals. Weight loss from this procedure results entirely from eating less. VGB procedures are essentially no longer performed."
+  },
+  {
+    "criterion_id": "100.1-C1",
+    "section": "B. Nationally Covered Indications",
+    "criterion_type": "requirement",
+    "threshold": "RYGBP, BPD/DS or BPD/GRDS, LAGB: BMI >= 35 + at least one obesity-related co-morbidity + prior unsuccessful medical treatment",
+    "text": "Effective for services performed on and after February 21, 2006, Open and laparoscopic Roux-en-Y gastric bypass (RYGBP), open and laparoscopic Biliopancreatic Diversion with Duodenal Switch (BPD/DS) or Gastric Reduction Duodenal Switch (BPD/GRDS), and laparoscopic adjustable gastric banding (LAGB) are covered for Medicare beneficiaries who have a body-mass index ≥ 35, have at least one co-morbidity related to obesity, and have been previously unsuccessful with medical treatment for obesity."
+  },
+  {
+    "criterion_id": "100.1-C2",
+    "section": "B. Nationally Covered Indications",
+    "criterion_type": "definition",
+    "threshold": "facility certification no longer required for dates of service on or after 2013-09-24",
+    "text": "Effective for dates of service on and after February 21, 2006, these procedures are only covered when performed at facilities that are: (1) certified by the American College of Surgeons as a Level 1 Bariatric Surgery Center (program standards and requirements in effect on February 15, 2006); or (2) certified by the American Society for Bariatric Surgery as a Bariatric Surgery Center of Excellence (program standards and requirements in effect on February 15, 2006). Effective for dates of service on and after September 24, 2013, facilities are no longer required to be certified."
+  },
+  {
+    "criterion_id": "100.1-C3",
+    "section": "B. Nationally Covered Indications",
+    "criterion_type": "definition",
+    "threshold": "type 2 diabetes counts as an obesity-related co-morbidity",
+    "text": "Effective for services performed on and after February 12, 2009, the Centers for Medicare & Medicaid Services (CMS) determines that Type 2 diabetes mellitus is a co-morbidity for purposes of this NCD."
+  },
+  {
+    "criterion_id": "100.1-X1",
+    "section": "C. Nationally Non-Covered Indications",
+    "criterion_type": "exclusion",
+    "threshold": "treatment of obesity alone",
+    "text": "Treatments for obesity alone remain non-covered."
+  },
+  {
+    "criterion_id": "100.1-X2",
+    "section": "C. Nationally Non-Covered Indications",
+    "criterion_type": "exclusion",
+    "threshold": "supplemented fasting as a general obesity treatment",
+    "text": "Supplemented fasting is not covered under the Medicare program as a general treatment for obesity (see section D. below for discretionary local coverage)."
+  },
+  {
+    "criterion_id": "100.1-X3",
+    "section": "C. Nationally Non-Covered Indications",
+    "criterion_type": "exclusion",
+    "threshold": "open AGB, open sleeve, LSG before 2012-06-27, vertical banded gastroplasty, intestinal bypass, gastric balloon",
+    "text": "The following bariatric surgery procedures are non-covered for all Medicare beneficiaries:\nOpen adjustable gastric banding;\nOpen sleeve gastrectomy;\nLaparoscopic sleeve gastrectomy (prior to June 27, 2012);\nOpen and laparoscopic vertical banded gastroplasty;\nIntestinal bypass surgery; and,\nGastric balloon for treatment of obesity."
+  },
+  {
+    "criterion_id": "100.1-D1",
+    "section": "D. Other",
+    "criterion_type": "discretionary",
+    "threshold": "stand-alone LSG: MAC may cover if BMI >= 35 + co-morbidity + prior unsuccessful medical treatment",
+    "text": "Effective for services performed on and after June 27, 2012, Medicare Administrative Contractors (MACs) acting within their respective jurisdictions may determine coverage of stand-alone laparoscopic sleeve gastrectomy (LSG) for the treatment of co-morbid conditions related to obesity in Medicare beneficiaries only when all of the following conditions a.-c. are satisfied.\nThe beneficiary has a body-mass index (BMI) ≥ 35 kg/m2,\nThe beneficiary has at least one co-morbidity related to obesity, and,\nThe beneficiary has been previously unsuccessful with medical treatment for obesity."
+  },
+  {
+    "criterion_id": "100.1-D2",
+    "section": "D. Other",
+    "criterion_type": "discretionary",
+    "threshold": "procedures not named in an NCD: left to MACs, with BMI >= 35 + co-morbidity + prior unsuccessful medical treatment",
+    "text": "The determination of coverage for any bariatric surgery procedures that are not specifically identified in an NCD as covered or non-covered, for Medicare beneficiaries who have a body-mass index ≥ 35, have at least one co-morbidity related to obesity, and have been previously unsuccessful with medical treatment for obesity, is left to the local MACs."
+  },
+  {
+    "criterion_id": "100.1-D3",
+    "section": "D. Other",
+    "criterion_type": "discretionary",
+    "threshold": "pre-surgery supplemented fasting with monitoring: case by case or per local coverage determination",
+    "text": "Where weight loss is necessary before surgery in order to ameliorate the complications posed by obesity when it coexists with pathological conditions such as cardiac and respiratory diseases, diabetes, or hypertension (and other more conservative techniques to achieve this end are not regarded as appropriate), supplemented fasting with adequate monitoring of the patient is eligible for coverage on a case-by-case basis or pursuant to a local coverage determination. The risks associated with the achievement of rapid weight loss must be carefully balanced against the risk posed by the condition requiring surgical treatment."
+  }
+]

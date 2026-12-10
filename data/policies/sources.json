@@ -24,5 +24,18 @@
     "raw_file": "raw/ncd_240.2.md",
     "criteria_file": "criteria/ncd_240.2.json",
     "notes": "Text copied from the MCD page (last reviewed July 2022; amended July 8, 2022 per the revision history). Lists are unnumbered on the page and kept as bullets. Typos in the source, such as the unclosed parenthesis before 'AVFL', are kept verbatim."
+  },
+  "100.1": {
+    "title": "Bariatric Surgery for Treatment of Co-Morbid Conditions Related to Morbid Obesity",
+    "service": "bariatric_surgery",
+    "publication": "100-3",
+    "version": 5,
+    "effective_date": "2013-09-24",
+    "implementation_date": "2013-12-17",
+    "source_url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=57",
+    "retrieved": "2026-12-10",
+    "raw_file": "raw/ncd_100.1.md",
+    "criteria_file": "criteria/ncd_100.1.json",
+    "notes": "Text copied from the MCD page. Later revisions (2014-2025) are ICD-10 coding updates only, with no policy change. Unnumbered lists kept as bullets; the procedure headings 1-5 are numbered on the page."
   }
 }
