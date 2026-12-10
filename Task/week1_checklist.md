@@ -33,7 +33,7 @@
 
 ## 5. Simple search
 - [x] Write `src/retrieval/search.py`: BM25 over chunks, metadata filter by `service`/`ncd_id`, `search(query, service=None, k=5)` returning `PolicyChunk` objects
-- [ ] (Optional) Embed chunks into Chroma to get a head start on Week 4
+- [x] (Optional) Embed chunks into Chroma to get a head start on Week 4
 
 ## 6. Verify ("done when")
 - [x] Write 10–15 test queries, each with its expected `criterion_id` (43 across the three NCDs)

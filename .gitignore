@@ -13,3 +13,6 @@ wheels/
 .pytest_cache/
 .DS_Store
 .env
+
+# Local vector index (rebuilt by python -m src.retrieval.vector)
+data/chroma/

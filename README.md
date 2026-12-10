@@ -43,8 +43,12 @@ Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
 ```bash
 uv sync --extra dev
 cp .env.example .env   # then fill in your keys
+uv run python -m src.retrieval.ingest   # rebuild data/policies/chunks.jsonl
+uv run python -m src.retrieval.vector   # optional: build the local Chroma index
 uv run pytest
 ```
+
+The first Chroma build downloads its local embedding model (about 80 MB).
 
 ## Layout
 
