@@ -95,7 +95,7 @@ These come from how the policies were chunked in Week 1. Each criterion result c
 
 ### Weekly checklist
 
-- [ ] Week 1: Policy ingestion, chunking and schemas
+- [x] Week 1: Policy ingestion, chunking and schemas
 - [ ] Week 2: 30 gold-labeled synthetic cases
 - [ ] Week 3: Linear graph runs on all cases
 - [ ] Week 4: Hybrid retrieval + reranking + Streamlit UI, deployed

@@ -22,7 +22,7 @@
 - [x] Make one chunk per criterion (not fixed-size chunks), keeping each criterion's conditions together
 - [x] Add metadata to each chunk: `ncd_id`, `service`, `section`, `criterion_id` (e.g. `240.4-C2`), `criterion_type` (requirement / exclusion / documentation), `threshold`, `source_url`, `effective_date`
 - [x] Write `src/retrieval/ingest.py` to produce `data/policies/chunks.jsonl`
-- [ ] Check every chunk by eye against the source text (240.4, 240.2 done; 100.1 awaiting review)
+- [x] Check every chunk by eye against the source text
 
 ## 4. Pydantic schemas (`src/schemas/`)
 - [x] `PolicyChunk`: metadata fields + `text`
@@ -40,6 +40,6 @@
 - [x] pytest: schemas validate
 - [x] pytest: every chunk has complete metadata
 - [x] pytest: expected criterion appears in the top 3 results for each query
-- [ ] Commit everything and tick off Week 1 in the plan
+- [x] Commit everything and tick off Week 1 in the plan
 
 > Tip: finish CPAP (NCD 240.4) end to end first, then add the other two.
