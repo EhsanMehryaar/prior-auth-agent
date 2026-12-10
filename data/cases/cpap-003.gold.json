@@ -1,0 +1,72 @@
+{
+  "case_id": "cpap-003",
+  "outcome": "approve",
+  "confidence": 0.85,
+  "criteria": [
+    {
+      "criterion_id": "240.4-C1",
+      "criterion_type": "requirement",
+      "status": "met",
+      "patient_quote": "58-year-old woman",
+      "policy_quote": "The use of CPAP is covered under Medicare when used in adult patients with OSA.",
+      "reasoning": "Adult with OSA; initial 12-week period."
+    },
+    {
+      "criterion_id": "240.4-C2",
+      "criterion_type": "requirement",
+      "status": "met",
+      "patient_quote": "Patient completed CPAP education with the supplier on 2026-11-10 and demonstrated correct device use.",
+      "policy_quote": "The provider of CPAP must conduct education of the beneficiary prior to the use of the CPAP device",
+      "reasoning": "Education documented before use."
+    },
+    {
+      "criterion_id": "240.4-C3",
+      "criterion_type": "requirement",
+      "status": "met",
+      "patient_quote": "Unattended home sleep test with a Type II device",
+      "policy_quote": "unattended HST with a Type II home sleep monitoring device",
+      "reasoning": "Clinical evaluation plus a positive Type II HST."
+    },
+    {
+      "criterion_id": "240.4-C4",
+      "criterion_type": "documentation",
+      "status": "met",
+      "patient_quote": "was ordered by the treating physician and furnished under physician supervision",
+      "policy_quote": "The sleep test must have been previously ordered by the beneficiary’s treating physician and furnished under appropriate physician supervision.",
+      "reasoning": "Ordered by the treating physician and supervised."
+    },
+    {
+      "criterion_id": "240.4-C5",
+      "criterion_type": "requirement",
+      "status": "met",
+      "patient_quote": "AHI 15.0 events per hour",
+      "policy_quote": "AHI or RDI greater than or equal to 15 events per hour",
+      "reasoning": "AHI is exactly 15, which meets 'greater than or equal to 15'; no symptoms are needed on this route."
+    },
+    {
+      "criterion_id": "240.4-C6",
+      "criterion_type": "requirement",
+      "status": "met",
+      "patient_quote": "over 5.9 hours of recorded sleep",
+      "policy_quote": "If the AHI or RDI is calculated based on less than 2 hours of continuous recorded sleep",
+      "reasoning": "More than 2 hours of recorded sleep."
+    },
+    {
+      "criterion_id": "240.4-C8",
+      "criterion_type": "ced",
+      "status": "not_applicable",
+      "patient_quote": "Not enrolled in any clinical study.",
+      "policy_quote": "Medicare provides the following limited coverage for CPAP in adult beneficiaries who do not qualify for CPAP coverage based on criteria 1-7 above.",
+      "reasoning": "Patient is not enrolled in a study, so CED does not apply."
+    },
+    {
+      "criterion_id": "240.4-X1",
+      "criterion_type": "exclusion",
+      "status": "met",
+      "patient_quote": "Unattended home sleep test with a Type II device",
+      "policy_quote": "other diagnostic tests for the diagnosis of OSA, other than those noted above for prescribing CPAP, are not sufficient for the coverage of CPAP.",
+      "reasoning": "A covered test type was used."
+    }
+  ],
+  "rationale": "Threshold case: AHI exactly 15.0 on a Type II HST meets the >= 15 route, so the absence of symptoms and comorbidities does not matter. All criteria met."
+}

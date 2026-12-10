@@ -1,0 +1,40 @@
+{
+  "case_id": "cpap-010",
+  "synthetic": true,
+  "demographics": {
+    "age": 70,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "R06.83",
+      "description": "Snoring"
+    },
+    {
+      "icd10": "E66.9",
+      "description": "Obesity, unspecified"
+    },
+    {
+      "icd10": "I10",
+      "description": "Essential (primary) hypertension"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "BMI",
+      "value": 36.1,
+      "unit": "kg/m2",
+      "date": "2026-09-09",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, provided within a clinical study",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-09-18"
+  },
+  "notes": "SYNTHETIC CASE. 70-year-old woman with snoring, obesity and treated hypertension, seen on 2026-09-09. Clinical evaluation identified risk factors for obstructive sleep apnea, but no PSG or home sleep test has been performed. She is enrolled as a subject in a clinical study comparing a clinical trial of CPAP with home sleep testing for identifying patients who will respond to CPAP. Patient completed CPAP education with the supplier on 2026-09-16."
+}

@@ -1,0 +1,23 @@
+{
+  "case_id": "cpap-001",
+  "synthetic": true,
+  "demographics": {"age": 66, "sex": "female"},
+  "diagnoses": [
+    {"icd10": "G47.33", "description": "Obstructive sleep apnea (adult)"},
+    {"icd10": "I10", "description": "Essential (primary) hypertension"}
+  ],
+  "test_results": [
+    {"name": "AHI", "value": 11.0, "unit": "events/h", "date": "2026-10-14", "method": "HST Type III", "context": "6.1 hours of recorded sleep"},
+    {"name": "Epworth Sleepiness Scale", "value": 14, "unit": "points", "date": "2026-10-02", "method": "questionnaire", "context": null}
+  ],
+  "prior_treatments": [
+    {"name": "positional therapy", "start_date": "2026-06-01", "end_date": "2026-09-01", "outcome": "no improvement in daytime sleepiness"}
+  ],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "Dr. A. Rivera (treating physician, synthetic)",
+    "request_date": "2026-10-20"
+  },
+  "notes": "SYNTHETIC CASE. 66-year-old woman seen in sleep clinic on 2026-10-02 for loud snoring and witnessed apneas. Clinical evaluation documents excessive daytime sleepiness (Epworth 14) and treated hypertension. Unattended home sleep test with a Type III device was ordered by the treating physician and read under physician supervision on 2026-10-14: AHI 11 events per hour over 6.1 hours of recorded sleep. Patient attended a CPAP education session with the supplier on 2026-10-18 and demonstrated correct mask fitting and device use. Not enrolled in any clinical study."
+}

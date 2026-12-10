@@ -1,0 +1,72 @@
+{
+  "case_id": "cpap-002",
+  "outcome": "approve",
+  "confidence": 0.9,
+  "criteria": [
+    {
+      "criterion_id": "240.4-C1",
+      "criterion_type": "requirement",
+      "status": "met",
+      "patient_quote": "71-year-old man",
+      "policy_quote": "The use of CPAP is covered under Medicare when used in adult patients with OSA.",
+      "reasoning": "Adult with OSA; request is for the initial 12-week period."
+    },
+    {
+      "criterion_id": "240.4-C2",
+      "criterion_type": "requirement",
+      "status": "met",
+      "patient_quote": "his wife, who lives with him, attended the CPAP education session with the supplier on 2026-10-01 and demonstrated correct setup and mask fitting",
+      "policy_quote": "A caregiver, for example a family member, may be compensatory, if consistently available in the beneficiary's home and willing and able to safely operate the CPAP device.",
+      "reasoning": "The patient has mild cognitive impairment; his wife lives in the home and was educated and shown able to operate the device, which the policy accepts as compensatory."
+    },
+    {
+      "criterion_id": "240.4-C3",
+      "criterion_type": "requirement",
+      "status": "met",
+      "patient_quote": "Attended polysomnography in the hospital sleep laboratory",
+      "policy_quote": "attended PSG performed in a sleep laboratory",
+      "reasoning": "Clinical evaluation plus a positive attended PSG."
+    },
+    {
+      "criterion_id": "240.4-C4",
+      "criterion_type": "documentation",
+      "status": "met",
+      "patient_quote": "ordered by the treating physician and performed under physician supervision",
+      "policy_quote": "The sleep test must have been previously ordered by the beneficiary’s treating physician and furnished under appropriate physician supervision.",
+      "reasoning": "Test ordered by the treating physician and supervised."
+    },
+    {
+      "criterion_id": "240.4-C5",
+      "criterion_type": "requirement",
+      "status": "met",
+      "patient_quote": "AHI 32.4 events per hour",
+      "policy_quote": "AHI or RDI greater than or equal to 15 events per hour",
+      "reasoning": "AHI 32.4 is at least 15."
+    },
+    {
+      "criterion_id": "240.4-C6",
+      "criterion_type": "requirement",
+      "status": "met",
+      "patient_quote": "over 6.8 hours of recorded sleep",
+      "policy_quote": "If the AHI or RDI is calculated based on less than 2 hours of continuous recorded sleep",
+      "reasoning": "More than 2 hours of recorded sleep, so the minimum-event rule does not come into play."
+    },
+    {
+      "criterion_id": "240.4-C8",
+      "criterion_type": "ced",
+      "status": "not_applicable",
+      "patient_quote": "Not enrolled in any clinical study.",
+      "policy_quote": "Medicare provides the following limited coverage for CPAP in adult beneficiaries who do not qualify for CPAP coverage based on criteria 1-7 above.",
+      "reasoning": "Patient is not enrolled in a study, so CED does not apply."
+    },
+    {
+      "criterion_id": "240.4-X1",
+      "criterion_type": "exclusion",
+      "status": "met",
+      "patient_quote": "Attended polysomnography in the hospital sleep laboratory",
+      "policy_quote": "other diagnostic tests for the diagnosis of OSA, other than those noted above for prescribing CPAP, are not sufficient for the coverage of CPAP.",
+      "reasoning": "A covered test type was used."
+    }
+  ],
+  "rationale": "Adult with OSA, positive attended PSG ordered by the treating physician, AHI 32.4 over 6.8 hours, and education of the in-home caregiver documented. All criteria met."
+}

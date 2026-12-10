@@ -1,0 +1,36 @@
+{
+  "case_id": "cpap-002",
+  "synthetic": true,
+  "demographics": {
+    "age": 71,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult)"
+    },
+    {
+      "icd10": "G31.84",
+      "description": "Mild cognitive impairment, so stated"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "AHI",
+      "value": 32.4,
+      "unit": "events/h",
+      "date": "2026-09-22",
+      "method": "attended PSG",
+      "context": "6.8 hours of recorded sleep"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-10-03"
+  },
+  "notes": "SYNTHETIC CASE. 71-year-old man referred to sleep medicine on 2026-09-08 for loud snoring, witnessed apneas and morning headaches. Clinical evaluation completed by the sleep physician. Attended polysomnography in the hospital sleep laboratory, ordered by the treating physician and performed under physician supervision on 2026-09-22: AHI 32.4 events per hour over 6.8 hours of recorded sleep. Patient has mild cognitive impairment; his wife, who lives with him, attended the CPAP education session with the supplier on 2026-10-01 and demonstrated correct setup and mask fitting. Not enrolled in any clinical study."
+}

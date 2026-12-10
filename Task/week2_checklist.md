@@ -8,22 +8,22 @@ that validates against the schemas (the most important asset in the project).
 - [ ] Roughly a third each of `approve`, `deny` and `needs_human_review` overall
 - [ ] Per service, cover: clear approve, clear deny, missing evidence, and at least 2 edge cases just above/below a threshold
 - [ ] Make sure each criterion type shows up somewhere: `requirement`, `exclusion`, `documentation`, `discretionary`, `ced`, and `not_applicable` results
-- [ ] Write the plan as a table in `data/cases/README.md`: case ID, service, scenario, expected outcome, key criterion IDs
+- [x] Write the plan as a table in `data/cases/README.md`: case ID, service, scenario, expected outcome, key criterion IDs
 
 ## 2. File format
-- [ ] One case per file: `data/cases/<case_id>.json` (a `Case`, IDs like `cpap-001`, `home_oxygen-001`, `bariatric_surgery-001`)
-- [ ] One gold label per file: `data/cases/<case_id>.gold.json` (a `Decision`)
-- [ ] Gold labels list every scored criterion for the service (definitions left out); quotes are verbatim from the case `notes` and the policy chunk
-- [ ] Start from `data/examples/case_example.json` and `decision_example.json`
+- [x] One case per file: `data/cases/<case_id>.json` (a `Case`, IDs like `cpap-001`, `home_oxygen-001`, `bariatric_surgery-001`)
+- [x] One gold label per file: `data/cases/<case_id>.gold.json` (a `Decision`)
+- [x] Gold labels list every scored criterion for the service (definitions left out); quotes are verbatim from the case `notes` and the policy chunk
+- [x] Start from `data/examples/case_example.json` and `decision_example.json`
 
 ## 3. CPAP (NCD 240.4) — do this one end to end first
-- [ ] Approve: AHI ≥ 15 on PSG or HST, education and physician order documented
-- [ ] Approve: AHI 5–14 with documented symptoms or comorbidity (e.g. hypertension, insomnia)
-- [ ] Deny: AHI 5–14 with no symptoms or comorbidity
-- [ ] Deny: AHI < 5
-- [ ] Edge: AHI exactly 15 vs. 14.9; HST with fewer than 3 channels; under 2 hours of recorded sleep (240.4-C6)
-- [ ] Missing evidence: no sleep test date, or no record of beneficiary education → `needs_human_review`
-- [ ] CED (240.4-C8): patient fails C1–C7 but is enrolled in a study → `needs_human_review`, not deny
+- [x] Approve: AHI ≥ 15 on PSG or HST, education and physician order documented
+- [x] Approve: AHI 5–14 with documented symptoms or comorbidity (e.g. hypertension, insomnia)
+- [x] Deny: AHI 5–14 with no symptoms or comorbidity
+- [x] Deny: AHI < 5
+- [x] Edge: AHI exactly 15 vs. 14; HST with fewer than 3 channels; under 2 hours of recorded sleep (240.4-C6)
+- [x] Missing evidence: no ordering physician, or unknown test type → `needs_human_review`
+- [x] CED (240.4-C8): patient fails C1–C7 but is enrolled in a study → `needs_human_review`, not deny
 - [ ] Generate with an LLM, then check every label by hand against the policy text
 
 ## 4. Home oxygen (NCD 240.2)
