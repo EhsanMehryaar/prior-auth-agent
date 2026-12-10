@@ -11,21 +11,21 @@
 - [ ] Make the first commit and push to GitHub
 
 ## 2. Get the policy text
-- [ ] Download NCD 240.4 (CPAP for obstructive sleep apnea) from the CMS Medicare Coverage Database
+- [x] Download NCD 240.4 (CPAP for obstructive sleep apnea) from the CMS Medicare Coverage Database
 - [ ] Download NCD 240.2 (Home oxygen)
 - [ ] Download NCD 100.1 (Bariatric surgery for morbid obesity)
-- [ ] Save each as clean text/markdown in `data/policies/raw/`, keeping section headings
-- [ ] Record source URL, effective date and version for each in `data/policies/sources.json`
+- [ ] Save each as clean text/markdown in `data/policies/raw/`, keeping section headings (240.4 done)
+- [ ] Record source URL, effective date and version for each in `data/policies/sources.json` (240.4 done)
 
 ## 3. Chunk by criterion
-- [ ] List each NCD's coverage criteria by hand (thresholds, conditions, exclusions)
-- [ ] Make one chunk per criterion (not fixed-size chunks), keeping each criterion's conditions together
-- [ ] Add metadata to each chunk: `ncd_id`, `service`, `section`, `criterion_id` (e.g. `240.4-C2`), `criterion_type` (requirement / exclusion / documentation), `threshold`, `source_url`, `effective_date`
-- [ ] Write `src/retrieval/ingest.py` to produce `data/policies/chunks.jsonl`
+- [ ] List each NCD's coverage criteria by hand (thresholds, conditions, exclusions) (240.4 done)
+- [ ] (240.4 done) Make one chunk per criterion (not fixed-size chunks), keeping each criterion's conditions together
+- [x] Add metadata to each chunk: `ncd_id`, `service`, `section`, `criterion_id` (e.g. `240.4-C2`), `criterion_type` (requirement / exclusion / documentation), `threshold`, `source_url`, `effective_date`
+- [x] Write `src/retrieval/ingest.py` to produce `data/policies/chunks.jsonl`
 - [ ] Check every chunk by eye against the source text
 
 ## 4. Pydantic schemas (`src/schemas/`)
-- [ ] `PolicyChunk`: metadata fields + `text`
+- [x] `PolicyChunk`: metadata fields + `text`
 - [ ] `Case`: case ID, demographics, diagnoses (ICD-10), test results (AHI, SpO2, PaO2, BMI, with dates), prior treatments, requested service, notes
 - [ ] `CriterionResult`: `criterion_id`, status (`met` / `not_met` / `missing_evidence`), patient-record quote, policy quote
 - [ ] `Decision`: outcome (`approve` / `deny` / `needs_human_review`), list of `CriterionResult`, confidence, rationale
@@ -38,7 +38,7 @@
 ## 6. Verify ("done when")
 - [ ] Write 10–15 test queries, each with its expected `criterion_id`
 - [ ] pytest: schemas validate
-- [ ] pytest: every chunk has complete metadata
+- [x] pytest: every chunk has complete metadata
 - [ ] pytest: expected criterion appears in the top 3 results for each query
 - [ ] Commit everything and tick off Week 1 in the plan
 

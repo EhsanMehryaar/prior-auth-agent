@@ -1,0 +1,15 @@
+{
+  "240.4": {
+    "title": "Continuous Positive Airway Pressure (CPAP) Therapy For Obstructive Sleep Apnea (OSA)",
+    "service": "cpap",
+    "publication": "100-3",
+    "version": 3,
+    "effective_date": "2008-03-13",
+    "implementation_date": "2008-08-04",
+    "source_url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=226",
+    "retrieved": "2026-12-10",
+    "raw_file": "raw/ncd_240.4.md",
+    "criteria_file": "criteria/ncd_240.4.json",
+    "notes": "Text copied from the MCD page. The page renders its lists without numbers; the 1-8 and a-m numbering in the raw file is inferred from the policy's own reference to 'criteria 1-7 above'."
+  }
+}
