@@ -1,0 +1,120 @@
+{
+  "case_id": "home_oxygen-007",
+  "outcome": "deny",
+  "criteria": [
+    {
+      "criterion_id": "240.2-C1",
+      "criterion_type": "requirement",
+      "status": "met",
+      "patient_quote": "PaO2 54 mm Hg at rest, breathing room air",
+      "policy_quote": "Oxygen therapy and oxygen equipment is covered in the home for acute or chronic conditions, short- or long- term, when the patient exhibits hypoxemia as defined below.",
+      "reasoning": "Hypoxemia was shown on 2026-08-05; its timing is checked under C4."
+    },
+    {
+      "criterion_id": "240.2-C2",
+      "criterion_type": "documentation",
+      "status": "met",
+      "patient_quote": "Arterial blood gas ordered and evaluated by the treating physician and performed by the hospital laboratory",
+      "policy_quote": "Initial claims for oxygen therapy for hypoxemic patients must be based on the results of a clinical test that has been ordered and evaluated by the treating practitioner.",
+      "reasoning": "ABG ordered and evaluated by the treating physician."
+    },
+    {
+      "criterion_id": "240.2-C3",
+      "criterion_type": "documentation",
+      "status": "not_applicable",
+      "patient_quote": null,
+      "policy_quote": "When the arterial blood gas and the oximetry studies are both used to document the need for home oxygen therapy and the results are conflicting, the arterial blood gas study is the preferred source of documenting medical need.",
+      "reasoning": "Only an ABG was used."
+    },
+    {
+      "criterion_id": "240.2-C4",
+      "criterion_type": "requirement",
+      "status": "not_met",
+      "patient_quote": "no oxygen test was repeated before discharge",
+      "policy_quote": "For an inpatient hospital patient the time of need is within 2 days of discharge.",
+      "reasoning": "The ABG was 6 days before discharge on 2026-08-11; inpatients must be tested within 2 days of discharge."
+    },
+    {
+      "criterion_id": "240.2-C5",
+      "criterion_type": "requirement",
+      "status": "met",
+      "patient_quote": "PaO2 54 mm Hg at rest, breathing room air",
+      "policy_quote": "An arterial PO2 at or below 55 mm Hg, or an arterial oxygen saturation at or below 88%, taken at rest, breathing room air",
+      "reasoning": "PaO2 54 is at or below 55, but see C4 for timing."
+    },
+    {
+      "criterion_id": "240.2-C6",
+      "criterion_type": "requirement",
+      "status": "not_applicable",
+      "patient_quote": null,
+      "policy_quote": "taken during sleep for a patient who demonstrates an arterial PO2 at or above 56 mm Hg, or an arterial oxygen saturation at or above 89%, while awake",
+      "reasoning": "Another coverage route applies, so this one is not needed."
+    },
+    {
+      "criterion_id": "240.2-C7",
+      "criterion_type": "requirement",
+      "status": "not_applicable",
+      "patient_quote": null,
+      "policy_quote": "taken during exercise [defined as either the functional performance of the patient or a formal exercise test], for a patient who demonstrates an arterial PO2 at or above 56 mm Hg, or an arterial oxygen saturation at or above 89%, during the day while at rest.",
+      "reasoning": "Another coverage route applies, so this one is not needed."
+    },
+    {
+      "criterion_id": "240.2-C8",
+      "criterion_type": "requirement",
+      "status": "not_applicable",
+      "patient_quote": null,
+      "policy_quote": "Group II: Coverage is available for patients whose arterial PO2 is 56-59 mm Hg or whose arterial blood oxygen saturation is 89%, if there is",
+      "reasoning": "Another coverage route applies, so this one is not needed."
+    },
+    {
+      "criterion_id": "240.2-X1",
+      "criterion_type": "exclusion",
+      "status": "met",
+      "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+      "policy_quote": "Angina pectoris in the absence of hypoxemia.",
+      "reasoning": "No angina."
+    },
+    {
+      "criterion_id": "240.2-X2",
+      "criterion_type": "exclusion",
+      "status": "met",
+      "patient_quote": "PaO2 54 mm Hg at rest, breathing room air",
+      "policy_quote": "Breathlessness without cor pulmonale or evidence of hypoxemia.",
+      "reasoning": "Hypoxemia is documented."
+    },
+    {
+      "criterion_id": "240.2-X3",
+      "criterion_type": "exclusion",
+      "status": "met",
+      "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+      "policy_quote": "Severe peripheral vascular disease resulting in clinically evident desaturation in one or more extremities.",
+      "reasoning": "No peripheral vascular disease."
+    },
+    {
+      "criterion_id": "240.2-X4",
+      "criterion_type": "exclusion",
+      "status": "met",
+      "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+      "policy_quote": "Terminal illnesses unless they affect the ability to breathe.",
+      "reasoning": "No terminal illness."
+    },
+    {
+      "criterion_id": "240.2-D1",
+      "criterion_type": "discretionary",
+      "status": "not_applicable",
+      "patient_quote": null,
+      "policy_quote": "The MAC may determine reasonable and necessary coverage of oxygen therapy and oxygen equipment in the home for patients who are not described in subsection B or precluded by subsection C of this NCD.",
+      "reasoning": "The request rests on subsection B, not on another condition left to the MAC."
+    },
+    {
+      "criterion_id": "240.2-D2",
+      "criterion_type": "discretionary",
+      "status": "not_applicable",
+      "patient_quote": null,
+      "policy_quote": "MACs may also allow beneficiaries who are mobile in the home and would benefit from the use of a portable oxygen system in the home to qualify for coverage of a portable oxygen system",
+      "reasoning": "No portable system is requested on the basis of mobility in the home."
+    }
+  ],
+  "confidence": 0.8,
+  "rationale": "The qualifying ABG was taken 6 days before discharge and he improved afterwards. Inpatient tests must be within 2 days of discharge, so 240.2-C4 is not met."
+}

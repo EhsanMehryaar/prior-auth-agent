@@ -1,0 +1,48 @@
+{
+  "case_id": "home_oxygen-004",
+  "synthetic": true,
+  "demographics": {
+    "age": 70,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "J84.10",
+      "description": "Pulmonary fibrosis, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "SpO2",
+      "value": 89,
+      "unit": "%",
+      "date": "2026-10-28",
+      "method": "pulse oximetry",
+      "context": "at rest, room air"
+    },
+    {
+      "name": "SpO2",
+      "value": 88,
+      "unit": "%",
+      "date": "2026-10-28",
+      "method": "pulse oximetry, 6-minute walk",
+      "context": "during exercise, room air"
+    },
+    {
+      "name": "SpO2",
+      "value": 94,
+      "unit": "%",
+      "date": "2026-10-28",
+      "method": "pulse oximetry, 6-minute walk",
+      "context": "during exercise, 2 L/min oxygen"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "home_oxygen",
+    "item": "Oxygen for use during exertion",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-10-30"
+  },
+  "notes": "SYNTHETIC CASE. 70-year-old woman with pulmonary fibrosis seen in pulmonary clinic on 2026-10-28 for breathlessness on walking. Pulse oximetry ordered and evaluated by the treating physician and performed under his supervision during a 6-minute walk test that day: SpO2 89% at rest on room air, falling to 88% while walking on room air. Repeated on 2 L/min oxygen, SpO2 during the walk stayed at 94%. The physician notes that oxygen during exertion is expected to relieve her symptoms at home. Oxygen for use during exertion is requested. No dependent edema, pulmonary hypertension or erythrocythemia. No history of angina, peripheral vascular disease or terminal illness."
+}

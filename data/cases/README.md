@@ -26,3 +26,13 @@ the policy chunk. Gold labels are not changed without Ehsan's sign-off.
 | cpap-008 | cpap | Ordering physician and supervision not documented | needs_human_review | 240.4-C4 |
 | cpap-009 | cpap | Sleep test type and recording time unknown | needs_human_review | 240.4-C3, 240.4-C6, 240.4-X1 |
 | cpap-010 | cpap | CED: no sleep test, enrolled in a CPAP study | needs_human_review | 240.4-C8 |
+| home_oxygen-001 | home_oxygen | Inpatient ABG PaO2 52 at rest, one day before discharge | approve | 240.2-C4, 240.2-C5 |
+| home_oxygen-002 | home_oxygen | Group II: SpO2 89% with pulmonary hypertension on echo | approve | 240.2-C8 |
+| home_oxygen-003 | home_oxygen | Sleep-only desaturation (awake 92%), stationary unit for sleep | approve | 240.2-C6 |
+| home_oxygen-004 | home_oxygen | Edge: 88% on exertion, 89% at rest, oxygen corrects it | approve | 240.2-C7 |
+| home_oxygen-005 | home_oxygen | Edge: oximetry 88% conflicts with ABG PaO2 57; no Group II condition | deny | 240.2-C3, 240.2-C5, 240.2-C8 |
+| home_oxygen-006 | home_oxygen | Only test done by the DME supplier | deny | 240.2-C2 |
+| home_oxygen-007 | home_oxygen | Edge: inpatient ABG 6 days before discharge | deny | 240.2-C4 |
+| home_oxygen-008 | home_oxygen | Breathlessness without hypoxemia or cor pulmonale | deny | 240.2-X2 |
+| home_oxygen-009 | home_oxygen | Qualifies at rest; portable system for use in the home | needs_human_review | 240.2-D2 |
+| home_oxygen-010 | home_oxygen | SpO2 86% with rest / room air not documented | needs_human_review | 240.2-C5 |

@@ -27,13 +27,14 @@ that validates against the schemas (the most important asset in the project).
 - [ ] Generate with an LLM, then check every label by hand against the policy text
 
 ## 4. Home oxygen (NCD 240.2)
-- [ ] Approve: Group I at rest (PO2 ≤ 55 or SaO2 ≤ 88% on room air)
-- [ ] Approve: Group II (PO2 56–59 or SaO2 89%) with edema, cor pulmonale or hematocrit > 56%
-- [ ] Approve: during-sleep or during-exercise hypoxemia (C6/C7)
-- [ ] Deny: SaO2 89% with no Group II condition; an exclusion applies (X1–X4)
-- [ ] Edge: SaO2 88% vs. 89%; test done by the DME supplier (C2); inpatient test more than 2 days before discharge (C4)
-- [ ] Discretionary (D1/D2): portable oxygen request or an "other condition" → `needs_human_review`
-- [ ] Missing evidence: oximetry value with no date or context → `needs_human_review`
+- [x] Approve: Group I at rest (PO2 ≤ 55 or SaO2 ≤ 88% on room air)
+- [x] Approve: Group II (PO2 56–59 or SaO2 89%) with edema, cor pulmonale or hematocrit > 56%
+- [x] Approve: during-sleep or during-exercise hypoxemia (C6/C7)
+- [x] Deny: Group II range with no Group II condition; an exclusion applies (X2)
+- [x] Edge: SaO2 88% vs. 89%; ABG/oximetry conflict (C3); test done by the DME supplier (C2); inpatient test more than 2 days before discharge (C4)
+- [x] Discretionary (D2): portable oxygen for use in the home → `needs_human_review`
+- [ ] D1 ("other conditions"): decide how to label it first (see the note sent to Ehsan)
+- [x] Missing evidence: oximetry value with no context → `needs_human_review`
 - [ ] Check every label by hand
 
 ## 5. Bariatric surgery (NCD 100.1)

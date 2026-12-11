@@ -1,0 +1,40 @@
+{
+  "case_id": "home_oxygen-003",
+  "synthetic": true,
+  "demographics": {
+    "age": 75,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "J44.9",
+      "description": "Chronic obstructive pulmonary disease, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "SpO2",
+      "value": 92,
+      "unit": "%",
+      "date": "2026-09-14",
+      "method": "pulse oximetry",
+      "context": "awake, at rest, room air"
+    },
+    {
+      "name": "SpO2",
+      "value": 86,
+      "unit": "%",
+      "date": "2026-09-20",
+      "method": "overnight oximetry",
+      "context": "during sleep, room air; at or below 86% for 74 minutes"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "home_oxygen",
+    "item": "Stationary oxygen concentrator for use during sleep",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-09-23"
+  },
+  "notes": "SYNTHETIC CASE. 75-year-old man with COPD reporting nocturnal restlessness and morning headaches, seen on 2026-09-14. Clinic pulse oximetry while awake at rest on room air: SpO2 92%. Overnight oximetry ordered and evaluated by the treating physician and performed by an independent diagnostic testing facility on 2026-09-20 shows SpO2 at or below 86% for 74 minutes during sleep, breathing room air. The physician notes the nocturnal symptoms are expected to improve with oxygen at home. A stationary concentrator is requested for use during sleep only. No history of angina, peripheral vascular disease or terminal illness."
+}

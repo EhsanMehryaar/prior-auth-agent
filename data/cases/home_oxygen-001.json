@@ -1,0 +1,32 @@
+{
+  "case_id": "home_oxygen-001",
+  "synthetic": true,
+  "demographics": {
+    "age": 72,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "J44.1",
+      "description": "Chronic obstructive pulmonary disease with (acute) exacerbation"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "PaO2",
+      "value": 52,
+      "unit": "mm Hg",
+      "date": "2026-11-07",
+      "method": "arterial blood gas",
+      "context": "at rest, room air"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "home_oxygen",
+    "item": "Stationary oxygen concentrator",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-11-08"
+  },
+  "notes": "SYNTHETIC CASE. 72-year-old man admitted on 2026-11-02 with an exacerbation of COPD. Arterial blood gas ordered and evaluated by the treating physician and performed by the hospital laboratory on 2026-11-07, one day before discharge: PaO2 52 mm Hg at rest, breathing room air. The physician notes that home oxygen is expected to improve his dyspnea and exercise tolerance. A stationary oxygen concentrator is requested from discharge on 2026-11-08. No history of angina, peripheral vascular disease or terminal illness."
+}

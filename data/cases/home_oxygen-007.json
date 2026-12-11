@@ -1,0 +1,36 @@
+{
+  "case_id": "home_oxygen-007",
+  "synthetic": true,
+  "demographics": {
+    "age": 80,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "J18.9",
+      "description": "Pneumonia, unspecified organism"
+    },
+    {
+      "icd10": "J44.9",
+      "description": "Chronic obstructive pulmonary disease, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "PaO2",
+      "value": 54,
+      "unit": "mm Hg",
+      "date": "2026-08-05",
+      "method": "arterial blood gas",
+      "context": "at rest, room air"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "home_oxygen",
+    "item": "Stationary oxygen concentrator",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-08-11"
+  },
+  "notes": "SYNTHETIC CASE. 80-year-old man admitted on 2026-08-03 with pneumonia on a background of COPD. Arterial blood gas ordered and evaluated by the treating physician and performed by the hospital laboratory on 2026-08-05 showed PaO2 54 mm Hg at rest, breathing room air. He improved and was discharged on 2026-08-11; no oxygen test was repeated before discharge. Home oxygen is requested from discharge. No history of angina, peripheral vascular disease or terminal illness."
+}

@@ -1,0 +1,44 @@
+{
+  "case_id": "home_oxygen-002",
+  "synthetic": true,
+  "demographics": {
+    "age": 68,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "J44.9",
+      "description": "Chronic obstructive pulmonary disease, unspecified"
+    },
+    {
+      "icd10": "I27.23",
+      "description": "Pulmonary hypertension due to lung diseases and/or hypoxia"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "SpO2",
+      "value": 89,
+      "unit": "%",
+      "date": "2026-10-12",
+      "method": "pulse oximetry",
+      "context": "at rest, room air"
+    },
+    {
+      "name": "PASP",
+      "value": 52,
+      "unit": "mm Hg",
+      "date": "2026-10-05",
+      "method": "echocardiogram",
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "home_oxygen",
+    "item": "Stationary oxygen concentrator",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-10-14"
+  },
+  "notes": "SYNTHETIC CASE. 68-year-old woman with COPD seen in pulmonary clinic on 2026-10-12 for worsening dyspnea and ankle swelling. Pulse oximetry ordered and evaluated by the treating physician and performed under her supervision in clinic that day: SpO2 89% at rest, breathing room air. Echocardiogram on 2026-10-05 shows pulmonary hypertension with an estimated pulmonary artery systolic pressure of 52 mm Hg. The physician documents signs of illness that home oxygen is expected to relieve. A stationary oxygen concentrator is requested. No history of angina, peripheral vascular disease or terminal illness."
+}

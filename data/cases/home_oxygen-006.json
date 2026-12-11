@@ -1,0 +1,32 @@
+{
+  "case_id": "home_oxygen-006",
+  "synthetic": true,
+  "demographics": {
+    "age": 77,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "J44.9",
+      "description": "Chronic obstructive pulmonary disease, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "SpO2",
+      "value": 86,
+      "unit": "%",
+      "date": "2026-10-03",
+      "method": "pulse oximetry by DME supplier",
+      "context": "at rest, room air"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "home_oxygen",
+    "item": "Stationary oxygen concentrator",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-10-03"
+  },
+  "notes": "SYNTHETIC CASE. 77-year-old woman with COPD seen by her treating physician on 2026-10-01 for increasing dyspnea, who wrote an order for home oxygen. The only oxygen test on file is a pulse oximetry reading of SpO2 86% at rest on room air, taken on 2026-10-03 by a technician from the DME supplier during the equipment delivery visit. No arterial blood gas or other oximetry was performed. No history of angina, peripheral vascular disease or terminal illness."
+}
