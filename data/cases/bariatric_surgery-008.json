@@ -1,0 +1,51 @@
+{
+  "case_id": "bariatric_surgery-008",
+  "synthetic": true,
+  "demographics": {
+    "age": 62,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "E66.01",
+      "description": "Morbid (severe) obesity due to excess calories"
+    },
+    {
+      "icd10": "Z68.41",
+      "description": "Body mass index [BMI] 40.0-44.9, adult"
+    },
+    {
+      "icd10": "E11.9",
+      "description": "Type 2 diabetes mellitus without complications"
+    },
+    {
+      "icd10": "I10",
+      "description": "Essential (primary) hypertension"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "BMI",
+      "value": 44.0,
+      "unit": "kg/m2",
+      "date": "2026-11-09",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [
+    {
+      "name": "medically supervised weight-loss program",
+      "start_date": "2025-11-01",
+      "end_date": "2026-05-01",
+      "outcome": "lost 3 kg, regained"
+    }
+  ],
+  "requested_service": {
+    "service": "bariatric_surgery",
+    "item": "Stand-alone laparoscopic sleeve gastrectomy",
+    "ordering_practitioner": "bariatric surgeon (synthetic)",
+    "request_date": "2026-11-13"
+  },
+  "notes": "SYNTHETIC CASE. 62-year-old woman seen by the bariatric program on 2026-11-09. BMI 44.0 kg/m2 with type 2 diabetes and hypertension. A 6-month medically supervised weight-loss program from 2025-11 to 2026-05 was unsuccessful. Stand-alone laparoscopic sleeve gastrectomy is requested."
+}

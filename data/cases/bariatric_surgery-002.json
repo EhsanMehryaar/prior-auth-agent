@@ -1,0 +1,51 @@
+{
+  "case_id": "bariatric_surgery-002",
+  "synthetic": true,
+  "demographics": {
+    "age": 61,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "E66.01",
+      "description": "Morbid (severe) obesity due to excess calories"
+    },
+    {
+      "icd10": "Z68.35",
+      "description": "Body mass index [BMI] 35.0-35.9, adult"
+    },
+    {
+      "icd10": "I10",
+      "description": "Essential (primary) hypertension"
+    },
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult)"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "BMI",
+      "value": 35.0,
+      "unit": "kg/m2",
+      "date": "2026-10-06",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [
+    {
+      "name": "medically supervised weight-loss program",
+      "start_date": "2025-10-01",
+      "end_date": "2026-04-15",
+      "outcome": "no sustained weight loss"
+    }
+  ],
+  "requested_service": {
+    "service": "bariatric_surgery",
+    "item": "Laparoscopic adjustable gastric banding",
+    "ordering_practitioner": "bariatric surgeon (synthetic)",
+    "request_date": "2026-10-12"
+  },
+  "notes": "SYNTHETIC CASE. 61-year-old man seen by the bariatric surgery program on 2026-10-06. BMI 35.0 kg/m2. Hypertension on two medications and obstructive sleep apnea on CPAP. A medically supervised weight-loss program from 2025-10 to 2026-04 produced no sustained weight loss. Laparoscopic adjustable gastric banding is requested."
+}

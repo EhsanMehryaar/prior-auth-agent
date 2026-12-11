@@ -36,3 +36,14 @@ the policy chunk. Gold labels are not changed without Ehsan's sign-off.
 | home_oxygen-008 | home_oxygen | Breathlessness without hypoxemia or cor pulmonale | deny | 240.2-X2 |
 | home_oxygen-009 | home_oxygen | Qualifies at rest; portable system for use in the home | needs_human_review | 240.2-D2 |
 | home_oxygen-010 | home_oxygen | SpO2 86% with rest / room air not documented | needs_human_review | 240.2-C5 |
+| home_oxygen-011 | home_oxygen | D1: pulmonary arterial hypertension without qualifying hypoxemia | needs_human_review | 240.2-C1, 240.2-D1 |
+| bariatric_surgery-001 | bariatric_surgery | LRYGB, BMI 42.3, type 2 diabetes, failed supervised program | approve | 100.1-C1 |
+| bariatric_surgery-002 | bariatric_surgery | Edge: LAGB at BMI exactly 35.0 with hypertension and sleep apnea | approve | 100.1-C1 |
+| bariatric_surgery-003 | bariatric_surgery | Endoscopic sleeve gastroplasty, not named in the NCD; D4 met | needs_human_review | 100.1-D2, 100.1-D4 |
+| bariatric_surgery-004 | bariatric_surgery | Edge: LRYGB at BMI 34.9 | deny | 100.1-C1 |
+| bariatric_surgery-005 | bariatric_surgery | BMI 41 with no obesity-related co-morbidity | deny | 100.1-C1, 100.1-X1 |
+| bariatric_surgery-006 | bariatric_surgery | Intragastric balloon | deny | 100.1-X3 |
+| bariatric_surgery-007 | bariatric_surgery | Stand-alone LSG at BMI 33.1 | deny | 100.1-D1, 100.1-D4 |
+| bariatric_surgery-008 | bariatric_surgery | Stand-alone LSG with D4 met | needs_human_review | 100.1-D1, 100.1-D4 |
+| bariatric_surgery-009 | bariatric_surgery | No record of prior medical treatment | needs_human_review | 100.1-C1 |
+| bariatric_surgery-010 | bariatric_surgery | Monitored supplemented fasting before hernia repair | needs_human_review | 100.1-A1, 100.1-D3 |

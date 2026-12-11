@@ -1,0 +1,80 @@
+{
+  "case_id": "bariatric_surgery-010",
+  "outcome": "needs_human_review",
+  "criteria": [
+    {
+      "criterion_id": "100.1-A1",
+      "criterion_type": "requirement",
+      "status": "met",
+      "patient_quote": "The surgeon and cardiologist judge her anesthetic risk too high for hernia repair at her current weight",
+      "policy_quote": "Non-surgical services in connection with the treatment of obesity are covered when such services are an integral and necessary part of a course of treatment for one of these medical conditions.",
+      "reasoning": "The non-surgical service is part of treating her heart failure and hernia, not obesity on its own."
+    },
+    {
+      "criterion_id": "100.1-C1",
+      "criterion_type": "requirement",
+      "status": "not_applicable",
+      "patient_quote": null,
+      "policy_quote": "are covered for Medicare beneficiaries who have a body-mass index ≥ 35, have at least one co-morbidity related to obesity, and have been previously unsuccessful with medical treatment for obesity.",
+      "reasoning": "No bariatric procedure is requested."
+    },
+    {
+      "criterion_id": "100.1-X1",
+      "criterion_type": "exclusion",
+      "status": "met",
+      "patient_quote": "68-year-old woman with heart failure, obstructive sleep apnea and a large incisional hernia",
+      "policy_quote": "Treatments for obesity alone remain non-covered.",
+      "reasoning": "Co-morbidities present, so not obesity alone."
+    },
+    {
+      "criterion_id": "100.1-X2",
+      "criterion_type": "exclusion",
+      "status": "met",
+      "patient_quote": "to reduce weight before the hernia repair",
+      "policy_quote": "Supplemented fasting is not covered under the Medicare program as a general treatment for obesity",
+      "reasoning": "Fasting is requested before surgery, not as a general treatment for obesity."
+    },
+    {
+      "criterion_id": "100.1-X3",
+      "criterion_type": "exclusion",
+      "status": "not_applicable",
+      "patient_quote": null,
+      "policy_quote": "The following bariatric surgery procedures are non-covered for all Medicare beneficiaries",
+      "reasoning": "No bariatric procedure is requested."
+    },
+    {
+      "criterion_id": "100.1-D1",
+      "criterion_type": "discretionary",
+      "status": "not_applicable",
+      "patient_quote": null,
+      "policy_quote": "may determine coverage of stand-alone laparoscopic sleeve gastrectomy (LSG) for the treatment of co-morbid conditions related to obesity in Medicare beneficiaries only when all of the following conditions a.-c. are satisfied.",
+      "reasoning": "Not a stand-alone laparoscopic sleeve gastrectomy."
+    },
+    {
+      "criterion_id": "100.1-D2",
+      "criterion_type": "discretionary",
+      "status": "not_applicable",
+      "patient_quote": null,
+      "policy_quote": "The determination of coverage for any bariatric surgery procedures that are not specifically identified in an NCD as covered or non-covered",
+      "reasoning": "No bariatric procedure is requested."
+    },
+    {
+      "criterion_id": "100.1-D3",
+      "criterion_type": "discretionary",
+      "status": "met",
+      "patient_quote": "A 10-week supplemented fasting program with weekly physician monitoring of electrolytes and cardiac status is requested",
+      "policy_quote": "supplemented fasting with adequate monitoring of the patient is eligible for coverage on a case-by-case basis or pursuant to a local coverage determination.",
+      "reasoning": "Monitored supplemented fasting before surgery, with cardiac disease: case by case or per local coverage determination."
+    },
+    {
+      "criterion_id": "100.1-D4",
+      "criterion_type": "requirement",
+      "status": "not_applicable",
+      "patient_quote": null,
+      "policy_quote": "The beneficiary has a body-mass index (BMI) ≥ 35 kg/m2, The beneficiary has at least one co-morbidity related to obesity, and, The beneficiary has been previously unsuccessful with medical treatment for obesity.",
+      "reasoning": "Applies only to stand-alone LSG and procedures not named in an NCD."
+    }
+  ],
+  "confidence": 0.6,
+  "rationale": "Monitored supplemented fasting to lose weight before hernia repair in a patient with heart failure. This is case-by-case MAC coverage under 100.1-D3, so a human decides."
+}

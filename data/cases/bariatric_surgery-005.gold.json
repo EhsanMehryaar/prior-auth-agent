@@ -1,0 +1,80 @@
+{
+  "case_id": "bariatric_surgery-005",
+  "outcome": "deny",
+  "criteria": [
+    {
+      "criterion_id": "100.1-A1",
+      "criterion_type": "requirement",
+      "status": "not_applicable",
+      "patient_quote": null,
+      "policy_quote": "Non-surgical services in connection with the treatment of obesity are covered when such services are an integral and necessary part of a course of treatment for one of these medical conditions.",
+      "reasoning": "A surgical procedure is requested, not a non-surgical obesity service."
+    },
+    {
+      "criterion_id": "100.1-C1",
+      "criterion_type": "requirement",
+      "status": "not_met",
+      "patient_quote": "no joint disease or other obesity-related condition is documented",
+      "policy_quote": "are covered for Medicare beneficiaries who have a body-mass index ≥ 35, have at least one co-morbidity related to obesity, and have been previously unsuccessful with medical treatment for obesity.",
+      "reasoning": "BMI 41 and failed treatment, but no obesity-related co-morbidity."
+    },
+    {
+      "criterion_id": "100.1-X1",
+      "criterion_type": "exclusion",
+      "status": "not_met",
+      "patient_quote": "no joint disease or other obesity-related condition is documented",
+      "policy_quote": "Treatments for obesity alone remain non-covered.",
+      "reasoning": "Surgery would treat obesity alone, which is non-covered."
+    },
+    {
+      "criterion_id": "100.1-X2",
+      "criterion_type": "exclusion",
+      "status": "not_applicable",
+      "patient_quote": null,
+      "policy_quote": "Supplemented fasting is not covered under the Medicare program as a general treatment for obesity",
+      "reasoning": "No supplemented fasting is requested."
+    },
+    {
+      "criterion_id": "100.1-X3",
+      "criterion_type": "exclusion",
+      "status": "met",
+      "patient_quote": "Laparoscopic Roux-en-Y gastric bypass is requested.",
+      "policy_quote": "The following bariatric surgery procedures are non-covered for all Medicare beneficiaries",
+      "reasoning": "LRYGB is a covered procedure."
+    },
+    {
+      "criterion_id": "100.1-D1",
+      "criterion_type": "discretionary",
+      "status": "not_applicable",
+      "patient_quote": null,
+      "policy_quote": "may determine coverage of stand-alone laparoscopic sleeve gastrectomy (LSG) for the treatment of co-morbid conditions related to obesity in Medicare beneficiaries only when all of the following conditions a.-c. are satisfied.",
+      "reasoning": "Not a stand-alone laparoscopic sleeve gastrectomy."
+    },
+    {
+      "criterion_id": "100.1-D2",
+      "criterion_type": "discretionary",
+      "status": "not_applicable",
+      "patient_quote": null,
+      "policy_quote": "The determination of coverage for any bariatric surgery procedures that are not specifically identified in an NCD as covered or non-covered",
+      "reasoning": "The procedure is named in the NCD."
+    },
+    {
+      "criterion_id": "100.1-D3",
+      "criterion_type": "discretionary",
+      "status": "not_applicable",
+      "patient_quote": null,
+      "policy_quote": "supplemented fasting with adequate monitoring of the patient is eligible for coverage on a case-by-case basis or pursuant to a local coverage determination.",
+      "reasoning": "No pre-surgery supplemented fasting is requested."
+    },
+    {
+      "criterion_id": "100.1-D4",
+      "criterion_type": "requirement",
+      "status": "not_applicable",
+      "patient_quote": null,
+      "policy_quote": "The beneficiary has a body-mass index (BMI) ≥ 35 kg/m2, The beneficiary has at least one co-morbidity related to obesity, and, The beneficiary has been previously unsuccessful with medical treatment for obesity.",
+      "reasoning": "Applies only to stand-alone LSG and procedures not named in an NCD."
+    }
+  ],
+  "confidence": 0.9,
+  "rationale": "BMI 41 but no obesity-related co-morbidity: treatment of obesity alone is non-covered (100.1-X1) and 100.1-C1 is not met."
+}

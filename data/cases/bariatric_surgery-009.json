@@ -1,0 +1,40 @@
+{
+  "case_id": "bariatric_surgery-009",
+  "synthetic": true,
+  "demographics": {
+    "age": 52,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "E66.01",
+      "description": "Morbid (severe) obesity due to excess calories"
+    },
+    {
+      "icd10": "Z68.41",
+      "description": "Body mass index [BMI] 40.0-44.9, adult"
+    },
+    {
+      "icd10": "I10",
+      "description": "Essential (primary) hypertension"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "BMI",
+      "value": 40.2,
+      "unit": "kg/m2",
+      "date": "2026-10-27",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "bariatric_surgery",
+    "item": "Laparoscopic Roux-en-Y gastric bypass",
+    "ordering_practitioner": "bariatric surgeon (synthetic)",
+    "request_date": "2026-10-30"
+  },
+  "notes": "SYNTHETIC CASE. 52-year-old man referred to the bariatric program on 2026-10-27. BMI 40.2 kg/m2 with hypertension on three medications. The referral does not mention any previous diet, medication or supervised weight-loss attempt. Laparoscopic Roux-en-Y gastric bypass is requested."
+}

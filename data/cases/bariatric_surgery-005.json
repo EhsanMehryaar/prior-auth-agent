@@ -1,0 +1,43 @@
+{
+  "case_id": "bariatric_surgery-005",
+  "synthetic": true,
+  "demographics": {
+    "age": 49,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "E66.01",
+      "description": "Morbid (severe) obesity due to excess calories"
+    },
+    {
+      "icd10": "Z68.41",
+      "description": "Body mass index [BMI] 40.0-44.9, adult"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "BMI",
+      "value": 41.0,
+      "unit": "kg/m2",
+      "date": "2026-07-21",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [
+    {
+      "name": "medically supervised weight-loss program",
+      "start_date": "2025-07-01",
+      "end_date": "2026-01-15",
+      "outcome": "no lasting weight loss"
+    }
+  ],
+  "requested_service": {
+    "service": "bariatric_surgery",
+    "item": "Laparoscopic Roux-en-Y gastric bypass",
+    "ordering_practitioner": "bariatric surgeon (synthetic)",
+    "request_date": "2026-07-27"
+  },
+  "notes": "SYNTHETIC CASE. 49-year-old man seen by the bariatric program on 2026-07-21. BMI 41.0 kg/m2. Blood pressure, fasting glucose, HbA1c and lipids are normal; sleep study negative; no joint disease or other obesity-related condition is documented. A medically supervised weight-loss program from 2025-07 to 2026-01 produced no lasting weight loss. Laparoscopic Roux-en-Y gastric bypass is requested."
+}

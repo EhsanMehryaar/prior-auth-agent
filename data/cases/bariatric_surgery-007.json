@@ -1,0 +1,47 @@
+{
+  "case_id": "bariatric_surgery-007",
+  "synthetic": true,
+  "demographics": {
+    "age": 60,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "E66.9",
+      "description": "Obesity, unspecified"
+    },
+    {
+      "icd10": "Z68.33",
+      "description": "Body mass index [BMI] 33.0-33.9, adult"
+    },
+    {
+      "icd10": "E11.9",
+      "description": "Type 2 diabetes mellitus without complications"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "BMI",
+      "value": 33.1,
+      "unit": "kg/m2",
+      "date": "2026-09-28",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [
+    {
+      "name": "medically supervised weight-loss program",
+      "start_date": "2025-09-01",
+      "end_date": "2026-03-01",
+      "outcome": "lost 2 kg, regained"
+    }
+  ],
+  "requested_service": {
+    "service": "bariatric_surgery",
+    "item": "Stand-alone laparoscopic sleeve gastrectomy",
+    "ordering_practitioner": "bariatric surgeon (synthetic)",
+    "request_date": "2026-10-02"
+  },
+  "notes": "SYNTHETIC CASE. 60-year-old man seen by the bariatric program on 2026-09-28. BMI 33.1 kg/m2 with type 2 diabetes on insulin. A medically supervised weight-loss program from 2025-09 to 2026-03 was unsuccessful. Stand-alone laparoscopic sleeve gastrectomy is requested for diabetes control."
+}
