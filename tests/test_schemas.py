@@ -132,6 +132,8 @@ def test_type_must_match_the_policy():
         ("approve", [_result("240.4-C1", "requirement", "met"), _result("240.4-C8", "ced", "met")]),
         # Missing evidence alone is not grounds for a deny.
         ("deny", [_result("240.4-C5", "requirement", "missing_evidence")]),
+        # 240.2-D1 covers patients who fail the hypoxemia criteria, so failing them can't justify a deny.
+        ("deny", [_result("240.2-C1", "requirement", "not_met"), _result("240.2-D1", "discretionary", "met")]),
     ],
 )
 def test_type_aware_outcome_rules_reject(outcome, results):
@@ -150,6 +152,11 @@ def test_type_aware_outcome_rules_reject(outcome, results):
         ("deny", [_result("240.4-C4", "documentation", "not_met")]),
         ("needs_human_review", [_result("240.4-C8", "ced", "missing_evidence")]),
         ("approve", [_result("240.2-C5", "requirement", "met"), _result("240.2-D2", "discretionary", "not_applicable")]),
+        ("needs_human_review", [_result("240.2-C1", "requirement", "not_met"), _result("240.2-D1", "discretionary", "met")]),
+        # D1 does not reach other hard criteria: without D1 in play, or with an exclusion, deny is still right.
+        ("deny", [_result("240.2-C1", "requirement", "not_met"), _result("240.2-D1", "discretionary", "not_applicable")]),
+        ("deny", [_result("240.2-C1", "requirement", "not_met"), _result("240.2-X2", "exclusion", "not_met"), _result("240.2-D1", "discretionary", "met")]),
+        ("deny", [_result("240.2-C2", "documentation", "not_met"), _result("240.2-D1", "discretionary", "met")]),
     ],
 )
 def test_type_aware_outcome_rules_accept(outcome, results):

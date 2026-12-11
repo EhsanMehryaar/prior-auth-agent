@@ -8,6 +8,9 @@ prior_auth_agent_plan.md):
   decides, so the outcome is needs_human_review unless a hard criterion fails.
 - CED never justifies a deny; if it is met or unclear, a human reviews the case.
 - Definitions explain terms and are never scored on their own.
+- Some discretionary criteria exist for patients who fail specific hard
+  criteria (DISCRETION_OVERRIDES). When one is in play, those failures are the
+  MAC's call and can't justify a deny on their own.
 """
 
 from typing import Literal
@@ -20,6 +23,13 @@ CriterionStatus = Literal["met", "not_met", "missing_evidence", "not_applicable"
 Outcome = Literal["approve", "deny", "needs_human_review"]
 
 HARD_TYPES: frozenset[str] = frozenset({"requirement", "exclusion", "documentation"})
+
+# Discretionary criteria that cover patients who fail certain hard criteria.
+# 240.2-D1: the MAC may cover patients "not described in subsection B", i.e. who
+# fail the hypoxemia criteria. Exclusions (subsection C) still deny.
+DISCRETION_OVERRIDES: dict[str, frozenset[str]] = {
+    "240.2-D1": frozenset({"240.2-C1", "240.2-C5", "240.2-C6", "240.2-C7", "240.2-C8"}),
+}
 
 
 class CriterionResult(BaseModel):
@@ -78,7 +88,14 @@ class Decision(BaseModel):
         if len(ids) != len(set(ids)):
             raise ValueError("each criterion may appear only once")
 
-        hard_fail = any(c.criterion_type in HARD_TYPES and c.status == "not_met" for c in self.criteria)
+        overridden: set[str] = set()
+        for c in self.criteria:
+            if c.criterion_type == "discretionary" and c.status != "not_applicable":
+                overridden |= DISCRETION_OVERRIDES.get(c.criterion_id, frozenset())
+        hard_fail = any(
+            c.criterion_type in HARD_TYPES and c.status == "not_met" and c.criterion_id not in overridden
+            for c in self.criteria
+        )
         gaps = any(c.status == "missing_evidence" for c in self.criteria)
         any_not_met = any(c.status == "not_met" for c in self.criteria)
         discretionary = any(c.criterion_type == "discretionary" and c.status != "not_applicable" for c in self.criteria)
@@ -86,7 +103,8 @@ class Decision(BaseModel):
 
         if self.outcome == "deny" and not hard_fail:
             raise ValueError(
-                "deny needs a requirement, exclusion or documentation criterion not met; "
+                "deny needs a requirement, exclusion or documentation criterion not met "
+                "(and not one a discretionary criterion in play covers); "
                 "discretionary, CED and missing evidence go to human review"
             )
         if self.outcome == "approve":
