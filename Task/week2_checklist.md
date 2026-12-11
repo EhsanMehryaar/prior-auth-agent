@@ -24,7 +24,7 @@ that validates against the schemas (the most important asset in the project).
 - [x] Edge: AHI exactly 15 vs. 14; HST with fewer than 3 channels; under 2 hours of recorded sleep (240.4-C6)
 - [x] Missing evidence: no ordering physician, or unknown test type → `needs_human_review`
 - [x] CED (240.4-C8): patient fails C1–C7 but is enrolled in a study → `needs_human_review`, not deny
-- [ ] Generate with an LLM, then check every label by hand against the policy text
+- [x] Generate with an LLM, then check every label by hand against the policy text
 
 ## 4. Home oxygen (NCD 240.2)
 - [x] Approve: Group I at rest (PO2 ≤ 55 or SaO2 ≤ 88% on room air)
@@ -35,7 +35,7 @@ that validates against the schemas (the most important asset in the project).
 - [x] Discretionary (D2): portable oxygen for use in the home → `needs_human_review`
 - [x] D1 ("other conditions"): routes to `needs_human_review` even though C1 fails (decided by Ehsan; schema and plan updated)
 - [x] Missing evidence: oximetry value with no context → `needs_human_review`
-- [ ] Check every label by hand
+- [x] Check every label by hand
 
 ## 5. Bariatric surgery (NCD 100.1)
 - [x] Approve: RYGBP or LAGB with BMI ≥ 35, a co-morbidity (e.g. type 2 diabetes) and failed medical treatment (C1)
@@ -44,15 +44,15 @@ that validates against the schemas (the most important asset in the project).
 - [x] Discretionary: stand-alone LSG with D4 met (D1); unnamed procedure (D2); pre-surgery fasting (D3)
 - [x] Edge: BMI exactly 35 vs. 34.9
 - [x] Missing evidence: no record of prior medical treatment → `needs_human_review`
-- [ ] Check every label by hand
+- [x] Check every label by hand
 
 ## 6. Verify ("done when")
 - [x] pytest: every case validates as a `Case`, every gold file as a `Decision` (with the policy chunks as context)
 - [x] pytest: every case has a gold file and vice versa; `case_id` matches the file name
 - [x] pytest: every `policy_quote` appears verbatim in its chunk; every `patient_quote` appears verbatim in the case notes
 - [x] pytest: the outcome mix matches the plan table in `data/cases/README.md`
-- [ ] Ehsan reviews all 30 gold labels before they are final (labels are not changed afterwards without asking)
-- [ ] Commit everything and tick off Week 2 in the plan
+- [x] Ehsan reviews all 30 gold labels before they are final (labels are not changed afterwards without asking)
+- [x] Commit everything and tick off Week 2 in the plan
 
 > Tip: finish all 10 CPAP cases and their tests before starting home oxygen.
 > All data is synthetic. Never add real patient data.

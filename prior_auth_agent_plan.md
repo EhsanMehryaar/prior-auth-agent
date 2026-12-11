@@ -97,7 +97,7 @@ These come from how the policies were chunked in Week 1. Each criterion result c
 ### Weekly checklist
 
 - [x] Week 1: Policy ingestion, chunking and schemas
-- [ ] Week 2: 30 gold-labeled synthetic cases
+- [x] Week 2: 30 gold-labeled synthetic cases (31, reviewed by Ehsan)
 - [ ] Week 3: Linear graph runs on all cases
 - [ ] Week 4: Hybrid retrieval + reranking + Streamlit UI, deployed
 - [ ] Week 5: Critic/judge loop + human-in-the-loop checkpoint
