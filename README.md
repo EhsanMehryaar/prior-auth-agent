@@ -73,6 +73,19 @@ did. Confidence never fell below 0.80, so the low-confidence pause has only been
 The critic follows the same written rules as the first check, and the cases were written alongside those rules, so
 these are not held-out figures.
 
+Week 6 (full evaluation run still to do): the agent recovers from failures, or hands the case to a person.
+
+| What goes wrong | What happens |
+|---|---|
+| Claude times out, is rate limited or returns a server error | Up to 4 retries, waiting longer each time |
+| An answer is malformed, or names a criterion that doesn't exist | Sent back with the error, up to 2 times per step |
+| Still failing, or 14 calls used on one case | The case pauses with the reason shown, and the agent makes no decision |
+| The process is killed during a live run | The screen offers to continue after the last finished step |
+| The API key or the account's credit is the problem | The run stops with the error, since a reviewer can't settle that |
+
+[tests/test_faults.py](tests/test_faults.py) injects these faults under the real client, with Claude faked. With
+temporary faults, all 31 cases still reach the gold outcome. With a lasting one, all 31 pause and none is decided.
+
 ## Setup
 
 Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).

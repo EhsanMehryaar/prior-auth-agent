@@ -31,3 +31,5 @@ a policy citation for every criterion. Roadmap: @docs/PLAN.md
 
 ## Gotchas
 - (add as you find them)
+- LangGraph saves steps in the background by default, so a killed process can lose them all.
+  Pass `durability="sync"` to `invoke`/`stream` when a run must survive a kill.
