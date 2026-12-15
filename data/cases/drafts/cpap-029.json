@@ -1,0 +1,32 @@
+{
+  "case_id": "cpap-029",
+  "synthetic": true,
+  "demographics": {
+    "age": 75,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult) (pediatric)"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "AHI",
+      "value": 35,
+      "unit": "events/h",
+      "date": "2026-10-07",
+      "method": "attended PSG",
+      "context": "6.4 hours of recorded sleep"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-10-23"
+  },
+  "notes": "SYNTHETIC CASE. 75-year-old woman with obstructive sleep apnea. Clinical evaluation on 2026-09-21. Attended PSG in the sleep laboratory on 2026-10-07, which the treating physician ordered and the sleep physician supervised, found AHI 35 events per hour over 6.4 hours of recorded sleep. The physician asks for a CPAP device as soon as possible. The file has no education record from the supplier, and it is not known whether a session has taken place. She does not belong to a clinical study."
+}

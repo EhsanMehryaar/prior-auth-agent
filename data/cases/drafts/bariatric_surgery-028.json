@@ -1,0 +1,31 @@
+{
+  "case_id": "bariatric_surgery-028",
+  "synthetic": true,
+  "demographics": {
+    "age": 61,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "E66.01",
+      "description": "Morbid (severe) obesity due to excess calories"
+    },
+    {
+      "icd10": "E11.9",
+      "description": "Type 2 diabetes mellitus without complications"
+    },
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult) (pediatric)"
+    }
+  ],
+  "test_results": [],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "bariatric_surgery",
+    "item": "Laparoscopic Roux-en-Y gastric bypass",
+    "ordering_practitioner": "bariatric surgeon (synthetic)",
+    "request_date": "2026-06-12"
+  },
+  "notes": "SYNTHETIC CASE. 61-year-old man with type 2 diabetes and sleep apnea, described in the referral of 2026-06-08 as severely obese. A medically supervised weight-loss program in 2025 was unsuccessful. The height and weight fields are empty and no BMI is given anywhere in the file. Laparoscopic Roux-en-Y gastric bypass is requested."
+}

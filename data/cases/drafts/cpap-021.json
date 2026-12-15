@@ -1,0 +1,23 @@
+{
+  "case_id": "cpap-021",
+  "synthetic": true,
+  "demographics": {
+    "age": 68,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "R06.83",
+      "description": "Snoring"
+    }
+  ],
+  "test_results": [],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-05-28"
+  },
+  "notes": "SYNTHETIC CASE. 68-year-old man seen on 2026-05-04 for snoring and daytime sleepiness. Clinical evaluation was completed. The treating physician ordered overnight pulse oximetry at home, supervised by the clinic's physician, on 2026-05-12. It showed repeated dips in saturation, and on that basis he was told he has sleep apnea. No polysomnography or home sleep apnea test was done, and no AHI or RDI was calculated. CPAP instruction by the supplier took place on 2026-05-26. He is not a study subject."
+}

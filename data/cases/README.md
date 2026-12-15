@@ -10,6 +10,8 @@ Gold labels list every scored criterion for the service (definitions are left ou
 `patient_quote` is verbatim from the case `notes`, and every `policy_quote` is verbatim from
 the policy chunk. Gold labels are not changed without Ehsan's sign-off.
 
+New cases wait in [drafts/](drafts/README.md) until he has reviewed them.
+
 `tests/test_gold_cases.py` checks the table below against the files.
 
 ## Plan

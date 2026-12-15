@@ -1,0 +1,120 @@
+{
+  "case_id": "home_oxygen-030",
+  "outcome": "needs_human_review",
+  "criteria": [
+    {
+      "criterion_id": "240.2-C1",
+      "criterion_type": "requirement",
+      "status": "met",
+      "patient_quote": "SpO2 86% at rest on room air",
+      "policy_quote": "Oxygen therapy and oxygen equipment is covered in the home for acute or chronic conditions, short- or long- term, when the patient exhibits hypoxemia as defined below.",
+      "reasoning": "Hypoxemia as defined in subsection B."
+    },
+    {
+      "criterion_id": "240.2-C2",
+      "criterion_type": "documentation",
+      "status": "missing_evidence",
+      "patient_quote": "It does not show who performed the test, and the office cannot say whether it was a laboratory or the equipment supplier.",
+      "policy_quote": "A durable medical equipment (DME) supplier is not considered a qualified provider or supplier of laboratory services for purposes of this National Coverage Determination (NCD).",
+      "reasoning": "A test by a DME supplier does not count, and who did this one is unknown."
+    },
+    {
+      "criterion_id": "240.2-C3",
+      "criterion_type": "documentation",
+      "status": "not_applicable",
+      "patient_quote": null,
+      "policy_quote": "When the arterial blood gas and the oximetry studies are both used to document the need for home oxygen therapy and the results are conflicting, the arterial blood gas study is the preferred source of documenting medical need.",
+      "reasoning": "Only one kind of test was used, so there is no conflict to resolve."
+    },
+    {
+      "criterion_id": "240.2-C4",
+      "criterion_type": "requirement",
+      "status": "met",
+      "patient_quote": "Oxygen at home is expected to relieve his breathlessness",
+      "policy_quote": "the time of need is during the period when the treating practitioner notes signs and symptoms of illness that can be relieved by oxygen in the patient who is to be treated at home.",
+      "reasoning": "Tested while the physician documents symptoms oxygen can relieve."
+    },
+    {
+      "criterion_id": "240.2-C5",
+      "criterion_type": "requirement",
+      "status": "met",
+      "patient_quote": "SpO2 86% at rest on room air",
+      "policy_quote": "An arterial PO2 at or below 55 mm Hg, or an arterial oxygen saturation at or below 88%, taken at rest, breathing room air",
+      "reasoning": "86% is at or below 88% at rest on room air, if the test is accepted (see C2)."
+    },
+    {
+      "criterion_id": "240.2-C6",
+      "criterion_type": "requirement",
+      "status": "not_applicable",
+      "patient_quote": null,
+      "policy_quote": "taken during sleep for a patient who demonstrates an arterial PO2 at or above 56 mm Hg, or an arterial oxygen saturation at or above 89%, while awake",
+      "reasoning": "Another coverage route applies, so this one is not needed."
+    },
+    {
+      "criterion_id": "240.2-C7",
+      "criterion_type": "requirement",
+      "status": "not_applicable",
+      "patient_quote": null,
+      "policy_quote": "taken during exercise [defined as either the functional performance of the patient or a formal exercise test], for a patient who demonstrates an arterial PO2 at or above 56 mm Hg, or an arterial oxygen saturation at or above 89%, during the day while at rest.",
+      "reasoning": "Another coverage route applies, so this one is not needed."
+    },
+    {
+      "criterion_id": "240.2-C8",
+      "criterion_type": "requirement",
+      "status": "not_applicable",
+      "patient_quote": null,
+      "policy_quote": "Group II: Coverage is available for patients whose arterial PO2 is 56-59 mm Hg or whose arterial blood oxygen saturation is 89%, if there is",
+      "reasoning": "Another coverage route applies, so this one is not needed."
+    },
+    {
+      "criterion_id": "240.2-X1",
+      "criterion_type": "exclusion",
+      "status": "met",
+      "patient_quote": "Angina, peripheral vascular disease, terminal illness: none of these.",
+      "policy_quote": "Angina pectoris in the absence of hypoxemia.",
+      "reasoning": "No angina."
+    },
+    {
+      "criterion_id": "240.2-X2",
+      "criterion_type": "exclusion",
+      "status": "met",
+      "patient_quote": "SpO2 86% at rest on room air",
+      "policy_quote": "Breathlessness without cor pulmonale or evidence of hypoxemia.",
+      "reasoning": "Hypoxemia is documented, so the exclusion does not apply."
+    },
+    {
+      "criterion_id": "240.2-X3",
+      "criterion_type": "exclusion",
+      "status": "met",
+      "patient_quote": "Angina, peripheral vascular disease, terminal illness: none of these.",
+      "policy_quote": "Severe peripheral vascular disease resulting in clinically evident desaturation in one or more extremities.",
+      "reasoning": "No peripheral vascular disease."
+    },
+    {
+      "criterion_id": "240.2-X4",
+      "criterion_type": "exclusion",
+      "status": "met",
+      "patient_quote": "Angina, peripheral vascular disease, terminal illness: none of these.",
+      "policy_quote": "Terminal illnesses unless they affect the ability to breathe.",
+      "reasoning": "No terminal illness."
+    },
+    {
+      "criterion_id": "240.2-D1",
+      "criterion_type": "discretionary",
+      "status": "not_applicable",
+      "patient_quote": null,
+      "policy_quote": "The MAC may determine reasonable and necessary coverage of oxygen therapy and oxygen equipment in the home for patients who are not described in subsection B or precluded by subsection C of this NCD.",
+      "reasoning": "The request rests on subsection B, not on another condition left to the MAC."
+    },
+    {
+      "criterion_id": "240.2-D2",
+      "criterion_type": "discretionary",
+      "status": "not_applicable",
+      "patient_quote": null,
+      "policy_quote": "MACs may also allow beneficiaries who are mobile in the home and would benefit from the use of a portable oxygen system in the home to qualify for coverage of a portable oxygen system",
+      "reasoning": "No portable system is requested on the basis of mobility in the home."
+    }
+  ],
+  "confidence": 0.6,
+  "rationale": "The reading qualifies, but a test by the equipment supplier would not count and the tester is unknown."
+}

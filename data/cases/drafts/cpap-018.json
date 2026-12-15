@@ -1,0 +1,36 @@
+{
+  "case_id": "cpap-018",
+  "synthetic": true,
+  "demographics": {
+    "age": 83,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult) (pediatric)"
+    },
+    {
+      "icd10": "F03.90",
+      "description": "Unspecified dementia, unspecified severity, without behavioral disturbance"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "AHI",
+      "value": 41,
+      "unit": "events/h",
+      "date": "2026-07-13",
+      "method": "attended PSG",
+      "context": "5.4 hours of recorded sleep"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-07-31"
+  },
+  "notes": "SYNTHETIC CASE. 83-year-old woman with moderate dementia who cannot run medical equipment herself. Clinical evaluation by the sleep physician on 2026-06-25. Overnight attended PSG at the hospital's sleep laboratory, ordered by the treating physician and supervised by the sleep physician, 2026-07-13: severe obstructive sleep apnea, AHI 41 events per hour, 5.4 hours of recorded sleep. Her daughter shares the house, is there every night and is willing to run the device; the supplier trained the daughter on 2026-07-28 and she applied the mask and started the machine safely. The patient is not in a clinical study."
+}

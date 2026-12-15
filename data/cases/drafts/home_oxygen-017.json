@@ -1,0 +1,40 @@
+{
+  "case_id": "home_oxygen-017",
+  "synthetic": true,
+  "demographics": {
+    "age": 71,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "J84.10",
+      "description": "Pulmonary fibrosis, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "SpO2",
+      "value": 91,
+      "unit": "%",
+      "date": "2026-09-08",
+      "method": "pulse oximetry",
+      "context": "at rest, room air"
+    },
+    {
+      "name": "PaO2",
+      "value": 53,
+      "unit": "mm Hg",
+      "date": "2026-09-08",
+      "method": "arterial blood gas",
+      "context": "at rest, room air"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "home_oxygen",
+    "item": "Stationary oxygen concentrator",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-09-11"
+  },
+  "notes": "SYNTHETIC CASE. 71-year-old woman with pulmonary fibrosis, seen 2026-09-08 for worsening breathlessness. Both tests were ordered and evaluated by the treating physician and done at rest on room air within the same hour. Finger oximetry in clinic, under the physician's supervision, read SpO2 91%. The arterial blood gas from the hospital laboratory showed PaO2 53 mm Hg. The physician notes cold fingers as a likely reason for the difference, and expects home oxygen to relieve her symptoms. A stationary concentrator is requested. Angina: none. Peripheral vascular disease: none. Terminal illness: none."
+}

@@ -1,0 +1,36 @@
+{
+  "case_id": "bariatric_surgery-019",
+  "synthetic": true,
+  "demographics": {
+    "age": 67,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "E66.01",
+      "description": "Morbid (severe) obesity due to excess calories"
+    },
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult) (pediatric)"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "BMI",
+      "value": 39.9,
+      "unit": "kg/m2",
+      "date": "2026-02-16",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "bariatric_surgery",
+    "item": "Open adjustable gastric banding",
+    "ordering_practitioner": "bariatric surgeon (synthetic)",
+    "request_date": "2026-02-20"
+  },
+  "notes": "SYNTHETIC CASE. 67-year-old woman seen 2026-02-16. BMI 39.9 kg/m2, obstructive sleep apnea on CPAP. Supervised dieting through 2025 gave no lasting result. Her lungs do not tolerate the gas used in laparoscopy, and the surgeon therefore requests adjustable gastric banding by open surgery."
+}

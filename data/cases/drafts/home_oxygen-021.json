@@ -1,0 +1,32 @@
+{
+  "case_id": "home_oxygen-021",
+  "synthetic": true,
+  "demographics": {
+    "age": 79,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "C25.9",
+      "description": "Malignant neoplasm of pancreas, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "SpO2",
+      "value": 95,
+      "unit": "%",
+      "date": "2026-06-02",
+      "method": "pulse oximetry",
+      "context": "at rest, room air"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "home_oxygen",
+    "item": "Stationary oxygen concentrator",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-06-05"
+  },
+  "notes": "SYNTHETIC CASE. 79-year-old man with terminal pancreatic cancer, cared for at home. The family asks for oxygen for general comfort. On 2026-06-02 the treating physician ordered, supervised and evaluated pulse oximetry at the home visit: SpO2 95% at rest on room air. Lungs are clear, and the cancer does not affect his breathing; he reports no breathlessness. The physician notes fatigue and poor appetite. A stationary concentrator is requested. He has no angina and no peripheral vascular disease."
+}

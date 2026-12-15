@@ -1,0 +1,32 @@
+{
+  "case_id": "cpap-030",
+  "synthetic": true,
+  "demographics": {
+    "age": 71,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "R06.83",
+      "description": "Snoring"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "AHI",
+      "value": 3,
+      "unit": "events/h",
+      "date": "2026-09-08",
+      "method": "attended PSG",
+      "context": "6.8 hours of recorded sleep"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, provided within a clinical study",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-09-30"
+  },
+  "notes": "SYNTHETIC CASE. 71-year-old man with snoring and several risk factors for sleep apnea, evaluated on 2026-08-20. Attended PSG in the sleep laboratory on 2026-09-08, ordered by the treating physician and supervised by the sleep physician, did not confirm obstructive sleep apnea: AHI 3 events per hour over 6.8 hours of recorded sleep. On 2026-09-21 he was enrolled as a subject in a clinical study that tests whether a trial of CPAP identifies people who respond to it better than sleep testing does. The device is requested under that study. He received CPAP education from the supplier on 2026-09-28."
+}

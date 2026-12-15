@@ -1,0 +1,36 @@
+{
+  "case_id": "bariatric_surgery-018",
+  "synthetic": true,
+  "demographics": {
+    "age": 62,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "E66.01",
+      "description": "Morbid (severe) obesity due to excess calories"
+    },
+    {
+      "icd10": "E11.9",
+      "description": "Type 2 diabetes mellitus without complications"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "BMI",
+      "value": 45.6,
+      "unit": "kg/m2",
+      "date": "2026-06-15",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "bariatric_surgery",
+    "item": "Open sleeve gastrectomy",
+    "ordering_practitioner": "bariatric surgeon (synthetic)",
+    "request_date": "2026-06-19"
+  },
+  "notes": "SYNTHETIC CASE. 62-year-old man, BMI 45.6 kg/m2 on 2026-06-15, type 2 diabetes on insulin. A year of medically supervised weight loss was unsuccessful. He has a large ventral hernia and dense adhesions, so the surgeon will not operate laparoscopically. An open sleeve gastrectomy is requested as a stand-alone operation."
+}

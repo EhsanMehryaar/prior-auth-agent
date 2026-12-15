@@ -1,0 +1,32 @@
+{
+  "case_id": "home_oxygen-030",
+  "synthetic": true,
+  "demographics": {
+    "age": 77,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "J44.9",
+      "description": "Chronic obstructive pulmonary disease, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "SpO2",
+      "value": 86,
+      "unit": "%",
+      "date": "2026-02-23",
+      "method": "pulse oximetry",
+      "context": "at rest, room air"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "home_oxygen",
+    "item": "Stationary oxygen concentrator",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-02-27"
+  },
+  "notes": "SYNTHETIC CASE. 77-year-old man with COPD, seen by his treating physician on 2026-02-23 for breathlessness at rest. The physician ordered pulse oximetry and reviewed the result: SpO2 86% at rest on room air, dated the same day. The result arrived on plain paper. It does not show who performed the test, and the office cannot say whether it was a laboratory or the equipment supplier. Oxygen at home is expected to relieve his breathlessness; a stationary concentrator is requested. Angina, peripheral vascular disease, terminal illness: none of these."
+}

@@ -1,0 +1,32 @@
+{
+  "case_id": "home_oxygen-019",
+  "synthetic": true,
+  "demographics": {
+    "age": 76,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "C34.90",
+      "description": "Malignant neoplasm of unspecified part of unspecified bronchus or lung"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "SpO2",
+      "value": 84,
+      "unit": "%",
+      "date": "2026-11-02",
+      "method": "pulse oximetry",
+      "context": "at rest, room air"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "home_oxygen",
+    "item": "Stationary oxygen concentrator",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-11-04"
+  },
+  "notes": "SYNTHETIC CASE. 76-year-old woman with terminal lung cancer that has blocked the right main bronchus; she struggles to breathe even in bed. At the visit on 2026-11-02 the treating physician ordered, supervised and evaluated pulse oximetry: SpO2 84% at rest, breathing room air. Home oxygen is expected to relieve her breathlessness, and a stationary concentrator is requested. She has neither angina nor peripheral vascular disease."
+}

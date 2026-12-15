@@ -1,0 +1,40 @@
+{
+  "case_id": "bariatric_surgery-011",
+  "synthetic": true,
+  "demographics": {
+    "age": 63,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "E66.01",
+      "description": "Morbid (severe) obesity due to excess calories"
+    },
+    {
+      "icd10": "I10",
+      "description": "Essential (primary) hypertension"
+    },
+    {
+      "icd10": "M17.0",
+      "description": "Bilateral primary osteoarthritis of knee"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "BMI",
+      "value": 47.2,
+      "unit": "kg/m2",
+      "date": "2026-03-02",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "bariatric_surgery",
+    "item": "Open Roux-en-Y gastric bypass",
+    "ordering_practitioner": "bariatric surgeon (synthetic)",
+    "request_date": "2026-03-06"
+  },
+  "notes": "SYNTHETIC CASE. 63-year-old man, bariatric clinic 2026-03-02. BMI 47.2 kg/m2. Hypertension and osteoarthritis of both knees, which his orthopedist relates to his weight. Two years of dietitian-led treatment and a course of weight-loss medicine ended in 2025 without lasting benefit. Because of scarring from earlier abdominal operations the surgeon plans an open rather than a laparoscopic approach. Request: open Roux-en-Y gastric bypass."
+}

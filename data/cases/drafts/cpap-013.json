@@ -1,0 +1,36 @@
+{
+  "case_id": "cpap-013",
+  "synthetic": true,
+  "demographics": {
+    "age": 77,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult) (pediatric)"
+    },
+    {
+      "icd10": "Z86.73",
+      "description": "Personal history of transient ischemic attack and cerebral infarction without residual deficits"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "AHI",
+      "value": 9,
+      "unit": "events/h",
+      "date": "2026-06-02",
+      "method": "HST Type III",
+      "context": "6.9 hours of recorded sleep"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-06-18"
+  },
+  "notes": "SYNTHETIC CASE. 77-year-old man followed after an ischemic stroke in 2024, from which he recovered fully. His daughter noticed long pauses in his breathing. At the evaluation on 2026-05-19 he denied sleepiness, insomnia, low mood and memory trouble, and his blood pressure was normal without treatment. The treating physician ordered a Type III home sleep test; it was furnished under the sleep center physician's supervision on 2026-06-02 and showed AHI 9 events per hour over 6.9 hours of recorded sleep, consistent with mild obstructive sleep apnea. He and his daughter attended the supplier's CPAP class on 2026-06-15 and he set up the device unaided. He does not take part in any clinical study."
+}

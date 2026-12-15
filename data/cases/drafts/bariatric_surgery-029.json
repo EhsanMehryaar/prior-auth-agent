@@ -1,0 +1,32 @@
+{
+  "case_id": "bariatric_surgery-029",
+  "synthetic": true,
+  "demographics": {
+    "age": 50,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "E66.01",
+      "description": "Morbid (severe) obesity due to excess calories"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "BMI",
+      "value": 44.4,
+      "unit": "kg/m2",
+      "date": "2026-08-03",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "bariatric_surgery",
+    "item": "Laparoscopic Roux-en-Y gastric bypass",
+    "ordering_practitioner": "bariatric surgeon (synthetic)",
+    "request_date": "2026-08-07"
+  },
+  "notes": "SYNTHETIC CASE. 50-year-old woman, Medicare through disability, BMI 44.4 kg/m2 on 2026-08-03. Glucose, blood pressure and lipids are normal and her joints are healthy. She snores heavily; the team suspects sleep apnea, but the sleep study is booked for next month and no diagnosis has been made. Supervised weight-loss treatment over ten months failed. Laparoscopic Roux-en-Y gastric bypass is requested."
+}

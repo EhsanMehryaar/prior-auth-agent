@@ -1,0 +1,36 @@
+{
+  "case_id": "bariatric_surgery-025",
+  "synthetic": true,
+  "demographics": {
+    "age": 65,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "I10",
+      "description": "Essential (primary) hypertension"
+    },
+    {
+      "icd10": "E66.9",
+      "description": "Obesity, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "BMI",
+      "value": 34.2,
+      "unit": "kg/m2",
+      "date": "2026-08-31",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "bariatric_surgery",
+    "item": "Laparoscopic gastric plication",
+    "ordering_practitioner": "bariatric surgeon (synthetic)",
+    "request_date": "2026-09-04"
+  },
+  "notes": "SYNTHETIC CASE. 65-year-old woman, BMI 34.2 kg/m2 on 2026-08-31, hypertension on one medicine. A supervised weight-loss program in 2025 was unsuccessful. Laparoscopic gastric plication is requested: the stomach is folded and stitched, with nothing removed. The surgeon points out that the NCD lists this procedure neither as covered nor as non-covered."
+}

@@ -1,0 +1,36 @@
+{
+  "case_id": "cpap-016",
+  "synthetic": true,
+  "demographics": {
+    "age": 56,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult) (pediatric)"
+    },
+    {
+      "icd10": "F32.A",
+      "description": "Depression, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "AHI",
+      "value": 13,
+      "unit": "events/h",
+      "date": "2026-11-09",
+      "method": "HST Type III",
+      "context": "6.3 hours of recorded sleep"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-11-25"
+  },
+  "notes": "SYNTHETIC CASE. Referral from psychiatry. 56-year-old woman under treatment for major depression since 2025, with partial response to two medicines. Clinical evaluation on 2026-10-28: loud snoring, Epworth 6, sleeps through the night, normal memory testing, BP 118/74, no cardiac or stroke history. Home sleep test, Type III recorder, ordered by the treating physician and overseen by the sleep physician, 2026-11-09: AHI 13 events per hour, recorded sleep 6.3 hours. Diagnosis: obstructive sleep apnea. 2026-11-20: supplier taught device use, patient repeated all steps. Clinical study: none."
+}

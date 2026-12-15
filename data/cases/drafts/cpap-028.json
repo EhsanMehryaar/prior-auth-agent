@@ -1,0 +1,32 @@
+{
+  "case_id": "cpap-028",
+  "synthetic": true,
+  "demographics": {
+    "age": 63,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult) (pediatric)"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "AHI",
+      "value": 10,
+      "unit": "events/h",
+      "date": "2026-06-24",
+      "method": "HST Type II",
+      "context": "6.6 hours of recorded sleep"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-07-10"
+  },
+  "notes": "SYNTHETIC CASE. 63-year-old man. Clinical evaluation by the treating physician on 2026-06-09; the visit note itself is not attached. He ordered a Type II home sleep test, performed under a sleep physician's supervision on 2026-06-24: AHI 10 events per hour, 6.6 hours of recorded sleep, obstructive sleep apnea. The request form leaves the sections for daytime symptoms and for other medical conditions blank. The supplier confirms CPAP education on 2026-07-07. Study enrollment: no."
+}

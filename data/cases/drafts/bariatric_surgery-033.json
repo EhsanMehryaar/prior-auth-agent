@@ -1,0 +1,36 @@
+{
+  "case_id": "bariatric_surgery-033",
+  "synthetic": true,
+  "demographics": {
+    "age": 70,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "E66.01",
+      "description": "Morbid (severe) obesity due to excess calories"
+    },
+    {
+      "icd10": "E11.9",
+      "description": "Type 2 diabetes mellitus without complications"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "BMI",
+      "value": 37.7,
+      "unit": "kg/m2",
+      "date": "2026-01-12",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "bariatric_surgery",
+    "item": "Adjustable gastric banding",
+    "ordering_practitioner": "bariatric surgeon (synthetic)",
+    "request_date": "2026-01-16"
+  },
+  "notes": "SYNTHETIC CASE. 70-year-old woman with type 2 diabetes, BMI 37.7 kg/m2 on 2026-01-12. She regained all the weight she lost in a supervised program in 2025. Adjustable gastric banding is requested. The operative plan is missing, so the file does not show if the band would be placed laparoscopically or by open surgery."
+}

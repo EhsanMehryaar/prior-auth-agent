@@ -1,0 +1,36 @@
+{
+  "case_id": "cpap-023",
+  "synthetic": true,
+  "demographics": {
+    "age": 16,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult) (pediatric)"
+    },
+    {
+      "icd10": "N18.6",
+      "description": "End stage renal disease"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "AHI",
+      "value": 17,
+      "unit": "events/h",
+      "date": "2026-07-22",
+      "method": "attended PSG",
+      "context": "7.7 hours of recorded sleep"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-08-07"
+  },
+  "notes": "SYNTHETIC CASE. 16-year-old girl entitled to Medicare because of end-stage renal disease. Evaluated 2026-07-06 for snoring and restless sleep. Attended PSG in the children's hospital sleep laboratory, ordered by the treating physician and performed under physician supervision on 2026-07-22: obstructive sleep apnea, AHI 17 events per hour over 7.7 hours of recorded sleep. Patient and mother completed CPAP education with the supplier on 2026-08-04. Not enrolled in any clinical study."
+}

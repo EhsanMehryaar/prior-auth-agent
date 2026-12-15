@@ -1,0 +1,44 @@
+{
+  "case_id": "home_oxygen-013",
+  "synthetic": true,
+  "demographics": {
+    "age": 66,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "J44.9",
+      "description": "Chronic obstructive pulmonary disease, unspecified"
+    },
+    {
+      "icd10": "D75.1",
+      "description": "Secondary polycythemia"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "PaO2",
+      "value": 58,
+      "unit": "mm Hg",
+      "date": "2026-02-10",
+      "method": "arterial blood gas",
+      "context": "at rest, room air"
+    },
+    {
+      "name": "hematocrit",
+      "value": 57,
+      "unit": "%",
+      "date": "2026-02-10",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "home_oxygen",
+    "item": "Stationary oxygen concentrator",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-02-13"
+  },
+  "notes": "SYNTHETIC CASE. 66-year-old man with COPD and secondary erythrocythemia. On 2026-02-10 he reported headaches and shortness of breath. Arterial blood gas, ordered and interpreted by the treating physician and processed in the hospital laboratory: PaO2 58 mm Hg at rest, breathing room air. Blood count the same day: hematocrit 57%. No ankle swelling, echocardiogram normal. The physician records that home oxygen should relieve both symptoms. A stationary concentrator is requested. Angina, peripheral vascular disease and terminal illness are all absent."
+}

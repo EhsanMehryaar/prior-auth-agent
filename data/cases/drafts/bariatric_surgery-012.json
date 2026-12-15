@@ -1,0 +1,36 @@
+{
+  "case_id": "bariatric_surgery-012",
+  "synthetic": true,
+  "demographics": {
+    "age": 48,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "E66.01",
+      "description": "Morbid (severe) obesity due to excess calories"
+    },
+    {
+      "icd10": "E11.9",
+      "description": "Type 2 diabetes mellitus without complications"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "BMI",
+      "value": 53.0,
+      "unit": "kg/m2",
+      "date": "2026-06-29",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "bariatric_surgery",
+    "item": "Laparoscopic biliopancreatic diversion with duodenal switch",
+    "ordering_practitioner": "bariatric surgeon (synthetic)",
+    "request_date": "2026-07-03"
+  },
+  "notes": "SYNTHETIC CASE. 48-year-old woman entitled to Medicare through disability. Seen by the bariatric program on 2026-06-29: BMI 53.0 kg/m2, type 2 diabetes on three medicines. A hospital weight-management program from 2025-03 to 2026-02 brought a loss of 4 kg, all regained. Laparoscopic biliopancreatic diversion with duodenal switch is requested."
+}

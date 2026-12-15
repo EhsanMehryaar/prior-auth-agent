@@ -1,0 +1,32 @@
+{
+  "case_id": "cpap-032",
+  "synthetic": true,
+  "demographics": {
+    "age": 70,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult) (pediatric)"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "AHI",
+      "value": 19,
+      "unit": "events/h",
+      "date": "2026-08-14",
+      "method": "HST Type III",
+      "context": "less than two hours of continuous recorded sleep"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-08-31"
+  },
+  "notes": "SYNTHETIC CASE. 70-year-old man evaluated on 2026-07-30 because of snoring. No daytime symptoms; no hypertension, ischemic heart disease or stroke. A Type III home sleep test, ordered by the treating physician and supervised by a sleep physician, was done on 2026-08-14. Summary sheet: AHI 19 events per hour, obstructive sleep apnea, less than two hours of continuous recorded sleep. Neither the exact recording time nor the number of events is given. The supplier completed CPAP education on 2026-08-28. He is in no clinical study."
+}

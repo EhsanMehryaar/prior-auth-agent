@@ -1,0 +1,32 @@
+{
+  "case_id": "cpap-015",
+  "synthetic": true,
+  "demographics": {
+    "age": 65,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult) (pediatric)"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "AHI",
+      "value": 24,
+      "unit": "events/h",
+      "date": "2026-08-03",
+      "method": "attended PSG",
+      "context": "36 events over 1.5 hours of continuous recorded sleep"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-08-19"
+  },
+  "notes": "SYNTHETIC CASE. 65-year-old woman evaluated on 2026-07-15 for snoring and gasping at night. Not sleepy by day, no insomnia, no mood or memory problems; no hypertension, heart disease or stroke. Attended polysomnography in a sleep laboratory on 2026-08-03 was ordered by her treating physician and supervised by the laboratory physician. She slept only 1.5 hours of continuous recorded sleep, but 36 apneas and hypopneas were counted, giving an AHI of 24 events per hour. Supplier education on CPAP use finished on 2026-08-17. She is not enrolled in a study."
+}

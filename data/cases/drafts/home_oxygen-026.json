@@ -1,0 +1,48 @@
+{
+  "case_id": "home_oxygen-026",
+  "synthetic": true,
+  "demographics": {
+    "age": 64,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "J44.9",
+      "description": "Chronic obstructive pulmonary disease, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "SpO2",
+      "value": 94,
+      "unit": "%",
+      "date": "2026-04-06",
+      "method": "pulse oximetry",
+      "context": "awake, at rest, room air"
+    },
+    {
+      "name": "SpO2",
+      "value": 94,
+      "unit": "%",
+      "date": "2026-04-06",
+      "method": "pulse oximetry",
+      "context": "during exercise, room air"
+    },
+    {
+      "name": "SpO2",
+      "value": 85,
+      "unit": "%",
+      "date": "2026-04-07",
+      "method": "overnight oximetry",
+      "context": "during sleep, room air"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "home_oxygen",
+    "item": "Portable oxygen system for daytime use",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-04-10"
+  },
+  "notes": "SYNTHETIC CASE. 64-year-old woman with COPD. Oximetry ordered and evaluated by the treating physician and performed by the hospital's pulmonary laboratory, all on room air. 2026-04-06: 94% awake at rest and 94% during a 6-minute walk. Night of 2026-04-07: SpO2 85% during sleep for over an hour. She wakes with headaches, which the physician expects oxygen to relieve. She does not want a machine in the bedroom. The only item requested is a portable oxygen system to carry on daytime shopping trips. She has no history of angina, peripheral vascular disease or terminal illness, and no edema or pulmonary hypertension."
+}
