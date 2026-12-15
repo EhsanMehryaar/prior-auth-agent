@@ -57,16 +57,21 @@ The reranker was picked from three by its scores on these same queries, so expec
 
 Week 5: a critic looks for mistakes and can send findings back twice, a judge scores confidence, and unclear
 cases pause in a local SQLite file until a reviewer approves or denies them on the screen. Fixed rules still pick
-the outcome; the judge can only send a case to a person. One run ([report](evals/reports/week5_critic.json)):
+the outcome; the judge can only send a case to a person. One run per model, 31 cases and 324 criteria:
 
-| 31 cases, 324 criteria | Before the critic | After |
+| Matching gold | Before the critic | After |
 |---|---|---|
-| Outcomes matching gold | 31 | 31 |
-| Criterion statuses matching gold | 305 | 305 |
+| Sonnet 5.5, outcomes ([report](evals/reports/week5_sonnet.json)) | 27 | 31 |
+| Sonnet 5.5, criterion statuses | 299 | 302 |
+| Opus 5.5, outcomes ([report](evals/reports/week5_critic.json)) | 31 | 31 |
+| Opus 5.5, criterion statuses | 305 | 305 |
 
-So the critic has not improved accuracy here: the LLM critic raised no issues, and the word-for-word quote check in
-code caught two policy quotes, which were corrected. All 10 review cases paused and no clear-cut case did. Confidence
-ranged from 0.87 to 0.96, so the low-confidence pause has only been exercised with a simulated score.
+On Sonnet the critic fixed two wrong approvals and two wrong denials. It also moved some single statuses away from
+the gold labels without changing an outcome. On Opus the LLM critic raised no issues; the word-for-word quote check
+in code caught two policy quotes, which were corrected. In both runs all 10 review cases paused and no clear-cut case
+did. Confidence never fell below 0.80, so the low-confidence pause has only been exercised with a simulated score.
+The critic follows the same written rules as the first check, and the cases were written alongside those rules, so
+these are not held-out figures.
 
 ## Setup
 
