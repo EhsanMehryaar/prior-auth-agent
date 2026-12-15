@@ -23,7 +23,7 @@ Quotes:
 How to apply the criteria:
 - Read thresholds literally: "at or below 88%" includes 88, and "≥ 35" includes 35.0 but not 34.9.
 - Do not assume facts. If a detail the criterion depends on is not recorded (for example, whether a reading was taken at rest on room air), use missing_evidence.
-- Alternative routes: when criteria are alternative ways to qualify (240.2-C5, C6, C7 and C8), mark the others not_applicable once one is met. If none is met, mark a route not_met when the patient was tested for it and did not qualify.
+- Alternative routes: when criteria are alternative ways to qualify (240.2-C5, C6, C7 and C8), mark the others not_applicable once one is met. If none is met, mark a route not_met when the patient was tested for it and did not qualify, and not_applicable when the patient was never tested for it. Use missing_evidence for a route only when there is a reading that might qualify but its conditions are not recorded.
 - A value from a test that does not qualify cannot satisfy a threshold criterion: mark that criterion not_met.
 - Discretionary criteria: use not_applicable unless the request actually rests on that provision.
   - 240.2-D1 applies only when the request rests on another condition, not when a patient simply misses the oxygen thresholds.

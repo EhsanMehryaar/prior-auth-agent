@@ -89,6 +89,7 @@ These come from how the policies were chunked in Week 1. Each criterion result c
 - **Hard criteria** (`requirement`, `exclusion`, `documentation`): the only kinds that can justify a **deny**, when one is `not_met`.
 - **`discretionary`** (240.2-D1/D2, 100.1-D1/D2/D3): the MAC may choose to cover. If one is in play (any status but `not_applicable`), the outcome is `needs_human_review`, unless a hard criterion fails.
 - **Home oxygen D1 exception:** 240.2-D1 is for patients "not described in subsection B", so a D1 patient always fails the hypoxemia criteria (240.2-C1, C5–C8). When D1 is in play, those failures don't count toward a deny and the case goes to `needs_human_review`. Exclusions (subsection C) and the testing rules (C2, C4) still deny. D1 is in play only when the request rests on another condition, not for a patient who simply misses the Group I/II thresholds. (Decided by Ehsan 2026-12-11.)
+- **Home oxygen routes:** 240.2-C5, C6, C7 and C8 are alternative ways to qualify, so they work as OR, not AND. If any route is met, failed routes don't matter. If none is met but one is missing evidence, failed routes don't deny and the case goes to `needs_human_review`. They deny only when no route is met or missing evidence. Other failed hard criteria (including 240.2-C1) still deny. (Decided by Ehsan 2026-12-15.)
 - **Bariatric exception:** the conditions for stand-alone sleeve gastrectomy (BMI ≥ 35, a co-morbidity, failed medical treatment) are split out as the hard requirement **100.1-D4**. It also applies to procedures not named in an NCD (100.1-D2), which repeats the same conditions. If D4 fails, the MAC can't cover the procedure, so the outcome is a deny.
 - **`ced`** (240.4-C8, CPAP coverage with evidence development): never a reason to deny. If it is `met` (the patient is in a study) or unclear, route to `needs_human_review`, since the agent can't verify that the study qualifies. For a patient who isn't in a study it is `not_applicable`.
 - **`definition`**: used to interpret readings and terms, never scored as a result on its own.
@@ -98,7 +99,7 @@ These come from how the policies were chunked in Week 1. Each criterion result c
 
 - [x] Week 1: Policy ingestion, chunking and schemas
 - [x] Week 2: 30 gold-labeled synthetic cases (31, reviewed by Ehsan)
-- [x] Week 3: Linear graph runs on all cases (31/31 ran, 30/31 outcomes match gold)
+- [x] Week 3: Linear graph runs on all cases (31/31 ran; outcomes matching gold: 30/31 at first, 31/31 after the oxygen route rule)
 - [ ] Week 4: Hybrid retrieval + reranking + Streamlit UI, deployed
 - [ ] Week 5: Critic/judge loop + human-in-the-loop checkpoint
 - [ ] Week 6: Retries, output repair, step limits, fault injection

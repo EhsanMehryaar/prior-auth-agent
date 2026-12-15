@@ -11,6 +11,8 @@ prior_auth_agent_plan.md):
 - Some discretionary criteria exist for patients who fail specific hard
   criteria (DISCRETION_OVERRIDES). When one is in play, those failures are the
   MAC's call and can't justify a deny on their own.
+- Some hard criteria are alternative ways to qualify (ALTERNATIVE_ROUTES). A
+  failed route doesn't count while another one is met or missing evidence.
 """
 
 from typing import Literal
@@ -30,6 +32,10 @@ HARD_TYPES: frozenset[str] = frozenset({"requirement", "exclusion", "documentati
 DISCRETION_OVERRIDES: dict[str, frozenset[str]] = {
     "240.2-D1": frozenset({"240.2-C1", "240.2-C5", "240.2-C6", "240.2-C7", "240.2-C8"}),
 }
+
+# Criteria that are alternative ways to qualify: meeting any one is enough.
+# 240.2-C5 to C8: Group I at rest, during sleep, during exercise, and Group II.
+ALTERNATIVE_ROUTES: tuple[frozenset[str], ...] = (frozenset({"240.2-C5", "240.2-C6", "240.2-C7", "240.2-C8"}),)
 
 
 class CriterionResult(BaseModel):
@@ -99,9 +105,19 @@ def ced_in_play(criteria: list[CriterionResult]) -> bool:
     return any(c.criterion_type == "ced" and c.status in ("met", "missing_evidence") for c in criteria)
 
 
+def excused_routes(criteria: list[CriterionResult]) -> set[str]:
+    """Failed routes that don't count, because another route is met or may still be met."""
+    status = {c.criterion_id: c.status for c in criteria}
+    excused: set[str] = set()
+    for routes in ALTERNATIVE_ROUTES:
+        if any(status.get(r) in ("met", "missing_evidence") for r in routes):
+            excused |= {r for r in routes if status.get(r) == "not_met"}
+    return excused
+
+
 def hard_failures(criteria: list[CriterionResult]) -> list[CriterionResult]:
-    """Hard criteria that are not met and not covered by a discretionary criterion in play."""
-    overridden: set[str] = set()
+    """Hard criteria that are not met, leaving out excused routes and those a discretionary criterion covers."""
+    overridden = excused_routes(criteria)
     for c in criteria:
         if c.criterion_type == "discretionary" and c.status != "not_applicable":
             overridden |= DISCRETION_OVERRIDES.get(c.criterion_id, frozenset())
@@ -129,7 +145,8 @@ class Decision(BaseModel):
 
         hard_fail = bool(hard_failures(self.criteria))
         gaps = any(c.status == "missing_evidence" for c in self.criteria)
-        any_not_met = any(c.status == "not_met" for c in self.criteria)
+        excused = excused_routes(self.criteria)
+        any_not_met = any(c.status == "not_met" and c.criterion_id not in excused for c in self.criteria)
         discretionary = discretionary_in_play(self.criteria)
         ced = ced_in_play(self.criteria)
 
@@ -141,7 +158,7 @@ class Decision(BaseModel):
             )
         if self.outcome == "approve":
             if any_not_met or gaps:
-                raise ValueError("approve needs every criterion met or not applicable")
+                raise ValueError("approve needs every criterion met or not applicable (except routes another route makes up for)")
             if discretionary:
                 raise ValueError("a discretionary criterion is in play: the MAC decides, so route to human review")
             if ced:

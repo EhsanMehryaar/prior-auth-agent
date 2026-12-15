@@ -6,12 +6,14 @@ The rules are the routing rules in prior_auth_agent_plan.md, checked in this ord
    CED exists for patients who don't qualify under the regular criteria.
 2. A hard criterion fails: deny. Failures that 240.2-D1 covers don't count, and
    100.1-D4 is a hard criterion, so failing it denies a discretionary procedure.
+   240.2-C5 to C8 are alternative routes: a failed one counts only if no other
+   route is met or missing evidence.
 3. Anything discretionary, missing or otherwise unresolved: human review.
 4. Everything met or not applicable, with at least one requirement met: approve.
 """
 
 from src.schemas import CriterionResult, Decision, Outcome
-from src.schemas.decision import ced_in_play, discretionary_in_play, hard_failures
+from src.schemas.decision import ced_in_play, discretionary_in_play, excused_routes, hard_failures
 
 # Placeholder: real confidence scores come with the judge in Week 5.
 PLACEHOLDER_CONFIDENCE = 0.5
@@ -41,7 +43,8 @@ def route(criteria: list[CriterionResult]) -> tuple[Outcome, str]:
     if gaps:
         return "needs_human_review", "Missing evidence: " + _list(gaps)
 
-    unresolved = [c for c in criteria if c.status == "not_met"]
+    excused = excused_routes(criteria)
+    unresolved = [c for c in criteria if c.status == "not_met" and c.criterion_id not in excused]
     if unresolved:
         return "needs_human_review", "Not met, but not grounds for a deny: " + _list(unresolved)
 

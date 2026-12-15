@@ -35,8 +35,9 @@ The full roadmap is in [prior_auth_agent_plan.md](prior_auth_agent_plan.md).
 
 Week 3 done: the linear graph (extract_facts, retrieve_policy, check_criteria, decide) runs on all
 31 synthetic cases with Claude. First baseline: 30/31 outcomes match the gold labels
-([report](evals/reports/week3_baseline.json)). This is one run on cases the prompts were written
-alongside, so it is not a held-out accuracy figure. The full eval harness comes in Week 7.
+([report](evals/reports/week3_baseline.json)); 31/31 after fixing the one miss
+([report](evals/reports/week3_oxygen_routes.json)). These are single runs on cases the prompts and
+rules were written alongside, so they are not held-out accuracy figures. The full eval harness comes in Week 7.
 
 ## Setup
 

@@ -87,3 +87,40 @@ def test_ced_not_met_never_denies_or_approves():
 def test_approve_needs_a_requirement_met():
     assert route([MET])[0] == "approve"
     assert route([_result("240.2-C1", "requirement", "not_applicable")])[0] == "needs_human_review"
+
+
+def _routes(c5, c6, c7, c8, c1="met"):
+    statuses = {"240.2-C1": c1, "240.2-C5": c5, "240.2-C6": c6, "240.2-C7": c7, "240.2-C8": c8}
+    return [_result(cid, "requirement", status) for cid, status in statuses.items()]
+
+
+@pytest.mark.parametrize(
+    "routes, outcome",
+    [
+        (("met", "not_met", "not_met", "not_met"), "approve"),
+        (("not_met", "not_applicable", "not_applicable", "met"), "approve"),
+        # home_oxygen-010 in the first baseline: the reading's conditions are unknown, only C8 fails.
+        (("missing_evidence", "missing_evidence", "missing_evidence", "not_met"), "needs_human_review"),
+        (("not_met", "missing_evidence", "not_applicable", "not_met"), "needs_human_review"),
+        (("not_met", "not_met", "not_met", "not_met"), "deny"),
+        (("not_met", "not_applicable", "not_applicable", "not_met"), "deny"),
+    ],
+)
+def test_oxygen_routes_are_alternatives(routes, outcome):
+    assert make_decision("home_oxygen-001", _routes(*routes)).outcome == outcome
+
+
+@pytest.mark.parametrize("failed, kind", [("240.2-C2", "documentation"), ("240.2-C4", "requirement"), ("240.2-X2", "exclusion")])
+def test_a_met_route_does_not_excuse_other_failures(failed, kind):
+    criteria = _routes("met", "not_met", "not_met", "not_met") + [_result(failed, kind, "not_met")]
+    assert route(criteria)[0] == "deny"
+
+
+def test_no_hypoxemia_at_all_still_denies_with_a_route_missing():
+    assert route(_routes("not_met", "missing_evidence", "not_applicable", "not_met", c1="not_met"))[0] == "deny"
+
+
+def test_schema_rejects_a_deny_based_only_on_an_excused_route():
+    criteria = _routes("missing_evidence", "not_applicable", "not_applicable", "not_met")
+    with pytest.raises(ValueError, match="deny needs"):
+        Decision(case_id="home_oxygen-001", outcome="deny", criteria=criteria, confidence=0.5, rationale="test")
