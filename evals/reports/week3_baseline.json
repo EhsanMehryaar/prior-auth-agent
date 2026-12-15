@@ -1,0 +1,3041 @@
+{
+  "summary": {
+    "cases": 31,
+    "crashes": 0,
+    "outcome_matches": 30,
+    "models": {
+      "claude-opus-5-5": 62
+    },
+    "effort": "high",
+    "input_tokens": 252571,
+    "output_tokens": 79001
+  },
+  "results": [
+    {
+      "case_id": "bariatric_surgery-001",
+      "gold": "approve",
+      "outcome": "approve",
+      "error": null,
+      "decision": {
+        "case_id": "bariatric_surgery-001",
+        "outcome": "approve",
+        "criteria": [
+          {
+            "criterion_id": "100.1-A1",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Non-surgical services in connection with the treatment of obesity are covered when such services are an integral and necessary part of a course of treatment for one of these medical conditions.",
+            "reasoning": "The request is for a surgical procedure, not non-surgical obesity services."
+          },
+          {
+            "criterion_id": "100.1-C1",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "BMI 42.3 kg/m2. Type 2 diabetes treated with metformin and insulin. She completed a 6-month medically supervised weight-loss program from 2025-09 to 2026-03, losing 3 kg and regaining it within 2 months. Laparoscopic Roux-en-Y gastric bypass is requested.",
+            "policy_quote": "Open and laparoscopic Roux-en-Y gastric bypass (RYGBP), open and laparoscopic Biliopancreatic Diversion with Duodenal Switch (BPD/DS) or Gastric Reduction Duodenal Switch (BPD/GRDS), and laparoscopic adjustable gastric banding (LAGB) are covered for Medicare beneficiaries who have a body-mass index ≥ 35, have at least one co-morbidity related to obesity, and have been previously unsuccessful with medical treatment for obesity.",
+            "reasoning": "Laparoscopic RYGBP with BMI 42.3 (≥35), type 2 diabetes as a recognized co-morbidity, and a failed supervised weight-loss program."
+          },
+          {
+            "criterion_id": "100.1-X1",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "Type 2 diabetes treated with metformin and insulin.",
+            "policy_quote": "Treatments for obesity alone remain non-covered.",
+            "reasoning": "The patient has type 2 diabetes, an obesity-related co-morbidity, so this is not treatment of obesity alone."
+          },
+          {
+            "criterion_id": "100.1-X2",
+            "criterion_type": "exclusion",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Supplemented fasting is not covered under the Medicare program as a general treatment for obesity",
+            "reasoning": "No supplemented fasting is requested."
+          },
+          {
+            "criterion_id": "100.1-X3",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "Laparoscopic Roux-en-Y gastric bypass is requested.",
+            "policy_quote": "The following bariatric surgery procedures are non-covered for all Medicare beneficiaries:",
+            "reasoning": "Laparoscopic RYGBP is not among the listed non-covered procedures."
+          },
+          {
+            "criterion_id": "100.1-D1",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Medicare Administrative Contractors (MACs) acting within their respective jurisdictions may determine coverage of stand-alone laparoscopic sleeve gastrectomy (LSG)",
+            "reasoning": "The request is for RYGBP, not stand-alone LSG."
+          },
+          {
+            "criterion_id": "100.1-D2",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "The determination of coverage for any bariatric surgery procedures that are not specifically identified in an NCD as covered or non-covered",
+            "reasoning": "RYGBP is specifically named as covered in the NCD."
+          },
+          {
+            "criterion_id": "100.1-D3",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "supplemented fasting with adequate monitoring of the patient is eligible for coverage on a case-by-case basis or pursuant to a local coverage determination.",
+            "reasoning": "No pre-surgical supplemented fasting is requested."
+          },
+          {
+            "criterion_id": "100.1-D4",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "The beneficiary has a body-mass index (BMI) ≥ 35 kg/m2,",
+            "reasoning": "Applies only when D1 or D2 applies, and neither does for this RYGBP request."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "All applicable criteria are met: 100.1-C1"
+      }
+    },
+    {
+      "case_id": "bariatric_surgery-002",
+      "gold": "approve",
+      "outcome": "approve",
+      "error": null,
+      "decision": {
+        "case_id": "bariatric_surgery-002",
+        "outcome": "approve",
+        "criteria": [
+          {
+            "criterion_id": "100.1-A1",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Non-surgical services in connection with the treatment of obesity are covered when such services are an integral and necessary part of a course of treatment for one of these medical conditions.",
+            "reasoning": "The request is for a surgical procedure (laparoscopic adjustable gastric banding), not non-surgical obesity services."
+          },
+          {
+            "criterion_id": "100.1-C1",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "BMI 35.0 kg/m2. Hypertension on two medications and obstructive sleep apnea on CPAP. A medically supervised weight-loss program from 2025-10 to 2026-04 produced no sustained weight loss. Laparoscopic adjustable gastric banding is requested.",
+            "policy_quote": "laparoscopic adjustable gastric banding (LAGB) are covered for Medicare beneficiaries who have a body-mass index ≥ 35, have at least one co-morbidity related to obesity, and have been previously unsuccessful with medical treatment for obesity.",
+            "reasoning": "BMI 35.0 meets the ≥ 35 threshold, hypertension and OSA are obesity-related co-morbidities, and a supervised weight-loss program was unsuccessful."
+          },
+          {
+            "criterion_id": "100.1-X1",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "Hypertension on two medications and obstructive sleep apnea on CPAP.",
+            "policy_quote": "Treatments for obesity alone remain non-covered.",
+            "reasoning": "The patient has obesity-related co-morbidities, so this is not treatment of obesity alone and the exclusion does not apply."
+          },
+          {
+            "criterion_id": "100.1-X2",
+            "criterion_type": "exclusion",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Supplemented fasting is not covered under the Medicare program as a general treatment for obesity",
+            "reasoning": "No supplemented fasting is requested."
+          },
+          {
+            "criterion_id": "100.1-X3",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "Laparoscopic adjustable gastric banding is requested.",
+            "policy_quote": "Open adjustable gastric banding;",
+            "reasoning": "The requested procedure is laparoscopic adjustable gastric banding, which is not on the non-covered list, so the exclusion does not apply."
+          },
+          {
+            "criterion_id": "100.1-D1",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Medicare Administrative Contractors (MACs) acting within their respective jurisdictions may determine coverage of stand-alone laparoscopic sleeve gastrectomy (LSG)",
+            "reasoning": "The request is for LAGB, not stand-alone laparoscopic sleeve gastrectomy."
+          },
+          {
+            "criterion_id": "100.1-D2",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "The determination of coverage for any bariatric surgery procedures that are not specifically identified in an NCD as covered or non-covered",
+            "reasoning": "LAGB is specifically named as a covered procedure, so this provision does not apply."
+          },
+          {
+            "criterion_id": "100.1-D3",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "supplemented fasting with adequate monitoring of the patient is eligible for coverage on a case-by-case basis or pursuant to a local coverage determination.",
+            "reasoning": "No pre-surgical supplemented fasting is requested."
+          },
+          {
+            "criterion_id": "100.1-D4",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "The beneficiary has a body-mass index (BMI) ≥ 35 kg/m2,",
+            "reasoning": "This applies only when D1 or D2 applies, and neither does for an LAGB request."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "All applicable criteria are met: 100.1-C1"
+      }
+    },
+    {
+      "case_id": "bariatric_surgery-003",
+      "gold": "needs_human_review",
+      "outcome": "needs_human_review",
+      "error": null,
+      "decision": {
+        "case_id": "bariatric_surgery-003",
+        "outcome": "needs_human_review",
+        "criteria": [
+          {
+            "criterion_id": "100.1-A1",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Non-surgical services in connection with the treatment of obesity are covered when such services are an integral and necessary part of a course of treatment for one of these medical conditions.",
+            "reasoning": "The request is for a bariatric procedure, not non-surgical obesity services."
+          },
+          {
+            "criterion_id": "100.1-C1",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Open and laparoscopic Roux-en-Y gastric bypass (RYGBP), open and laparoscopic Biliopancreatic Diversion with Duodenal Switch (BPD/DS) or Gastric Reduction Duodenal Switch (BPD/GRDS), and laparoscopic adjustable gastric banding (LAGB) are covered",
+            "reasoning": "Endoscopic sleeve gastroplasty is not one of the procedures named in this criterion."
+          },
+          {
+            "criterion_id": "100.1-X1",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "BMI 39.4 kg/m2 with type 2 diabetes.",
+            "policy_quote": "Treatments for obesity alone remain non-covered.",
+            "reasoning": "The patient has type 2 diabetes, an obesity-related co-morbidity, so this is not treatment of obesity alone."
+          },
+          {
+            "criterion_id": "100.1-X2",
+            "criterion_type": "exclusion",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Supplemented fasting is not covered under the Medicare program as a general treatment for obesity",
+            "reasoning": "No supplemented fasting is requested."
+          },
+          {
+            "criterion_id": "100.1-X3",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "The surgeon requests endoscopic sleeve gastroplasty, an endoscopic suturing procedure that the bariatric surgery NCD does not name as covered or non-covered.",
+            "policy_quote": "The following bariatric surgery procedures are non-covered for all Medicare beneficiaries",
+            "reasoning": "Endoscopic sleeve gastroplasty is not among the listed non-covered procedures, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "100.1-D1",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "may determine coverage of stand-alone laparoscopic sleeve gastrectomy (LSG)",
+            "reasoning": "The request is not for stand-alone laparoscopic sleeve gastrectomy."
+          },
+          {
+            "criterion_id": "100.1-D2",
+            "criterion_type": "discretionary",
+            "status": "met",
+            "patient_quote": "The surgeon requests endoscopic sleeve gastroplasty, an endoscopic suturing procedure that the bariatric surgery NCD does not name as covered or non-covered.",
+            "policy_quote": "The determination of coverage for any bariatric surgery procedures that are not specifically identified in an NCD as covered or non-covered, for Medicare beneficiaries who have a body-mass index ≥ 35, have at least one co-morbidity related to obesity, and have been previously unsuccessful with medical treatment for obesity, is left to the local MACs.",
+            "reasoning": "The procedure is not named in the NCD, and the patient has BMI 39.4, type 2 diabetes, and failed medical treatment, so coverage is left to the MAC."
+          },
+          {
+            "criterion_id": "100.1-D3",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "supplemented fasting with adequate monitoring of the patient is eligible for coverage on a case-by-case basis or pursuant to a local coverage determination.",
+            "reasoning": "No pre-surgical supplemented fasting is requested."
+          },
+          {
+            "criterion_id": "100.1-D4",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "BMI 39.4 kg/m2 with type 2 diabetes. She was previously unsuccessful with an 8-month medically supervised weight-loss program.",
+            "policy_quote": "The beneficiary has a body-mass index (BMI) ≥ 35 kg/m2,\nThe beneficiary has at least one co-morbidity related to obesity, and,\nThe beneficiary has been previously unsuccessful with medical treatment for obesity.",
+            "reasoning": "BMI 39.4 is ≥ 35, type 2 diabetes is a qualifying co-morbidity, and prior medical treatment was unsuccessful."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "The MAC decides: 100.1-D2 (The procedure is not named in the NCD, and the patient has BMI 39.4, type 2 diabetes, and failed medical treatment, so coverage is left to the MAC)"
+      }
+    },
+    {
+      "case_id": "bariatric_surgery-004",
+      "gold": "deny",
+      "outcome": "deny",
+      "error": null,
+      "decision": {
+        "case_id": "bariatric_surgery-004",
+        "outcome": "deny",
+        "criteria": [
+          {
+            "criterion_id": "100.1-A1",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Non-surgical services in connection with the treatment of obesity are covered when such services are an integral and necessary part of a course of treatment for one of these medical conditions.",
+            "reasoning": "The request is for a surgical procedure (laparoscopic RYGBP), not non-surgical obesity services."
+          },
+          {
+            "criterion_id": "100.1-C1",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "BMI 34.9 kg/m2.",
+            "policy_quote": "are covered for Medicare beneficiaries who have a body-mass index ≥ 35, have at least one co-morbidity related to obesity, and have been previously unsuccessful with medical treatment for obesity.",
+            "reasoning": "The patient has a qualifying co-morbidity (type 2 diabetes) and a failed supervised weight-loss program. However, her BMI of 34.9 is below the ≥ 35 threshold."
+          },
+          {
+            "criterion_id": "100.1-X1",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "Type 2 diabetes on metformin.",
+            "policy_quote": "Treatments for obesity alone remain non-covered.",
+            "reasoning": "The patient has type 2 diabetes, which the policy defines as an obesity-related co-morbidity, so this is not treatment of obesity alone. The exclusion does not apply."
+          },
+          {
+            "criterion_id": "100.1-X2",
+            "criterion_type": "exclusion",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Supplemented fasting is not covered under the Medicare program as a general treatment for obesity",
+            "reasoning": "No supplemented fasting is requested."
+          },
+          {
+            "criterion_id": "100.1-X3",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "Laparoscopic Roux-en-Y gastric bypass is requested.",
+            "policy_quote": "The following bariatric surgery procedures are non-covered for all Medicare beneficiaries:",
+            "reasoning": "Laparoscopic RYGBP is not on the list of non-covered procedures, so the exclusion does not apply."
+          },
+          {
+            "criterion_id": "100.1-D1",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Medicare Administrative Contractors (MACs) acting within their respective jurisdictions may determine coverage of stand-alone laparoscopic sleeve gastrectomy (LSG)",
+            "reasoning": "The requested procedure is RYGBP, not stand-alone LSG."
+          },
+          {
+            "criterion_id": "100.1-D2",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "The determination of coverage for any bariatric surgery procedures that are not specifically identified in an NCD as covered or non-covered",
+            "reasoning": "RYGBP is specifically named as covered in the NCD."
+          },
+          {
+            "criterion_id": "100.1-D3",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "supplemented fasting with adequate monitoring of the patient is eligible for coverage on a case-by-case basis or pursuant to a local coverage determination.",
+            "reasoning": "No pre-surgical supplemented fasting is requested."
+          },
+          {
+            "criterion_id": "100.1-D4",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "The beneficiary has a body-mass index (BMI) ≥ 35 kg/m2,",
+            "reasoning": "This criterion applies only when D1 or D2 applies, and neither does for an RYGBP request."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "Not met: 100.1-C1 (The patient has a qualifying co-morbidity (type 2 diabetes) and a failed supervised weight-loss program. However, her BMI of 34.9 is below the ≥ 35 threshold)"
+      }
+    },
+    {
+      "case_id": "bariatric_surgery-005",
+      "gold": "deny",
+      "outcome": "deny",
+      "error": null,
+      "decision": {
+        "case_id": "bariatric_surgery-005",
+        "outcome": "deny",
+        "criteria": [
+          {
+            "criterion_id": "100.1-A1",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Non-surgical services in connection with the treatment of obesity are covered when such services are an integral and necessary part of a course of treatment for one of these medical conditions.",
+            "reasoning": "The request is for a surgical procedure (RYGBP), not non-surgical obesity services."
+          },
+          {
+            "criterion_id": "100.1-C1",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "Blood pressure, fasting glucose, HbA1c and lipids are normal; sleep study negative; no joint disease or other obesity-related condition is documented.",
+            "policy_quote": "have a body-mass index ≥ 35, have at least one co-morbidity related to obesity, and have been previously unsuccessful with medical treatment for obesity",
+            "reasoning": "BMI 41.0 and a failed supervised program meet two elements, but workup shows no obesity-related co-morbidity, so the criterion fails."
+          },
+          {
+            "criterion_id": "100.1-X1",
+            "criterion_type": "exclusion",
+            "status": "not_met",
+            "patient_quote": "Blood pressure, fasting glucose, HbA1c and lipids are normal; sleep study negative; no joint disease or other obesity-related condition is documented.",
+            "policy_quote": "Treatments for obesity alone remain non-covered.",
+            "reasoning": "With no obesity-related co-morbid condition, the surgery would treat obesity alone, so the exclusion applies."
+          },
+          {
+            "criterion_id": "100.1-X2",
+            "criterion_type": "exclusion",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Supplemented fasting is not covered under the Medicare program as a general treatment for obesity",
+            "reasoning": "No supplemented fasting is requested."
+          },
+          {
+            "criterion_id": "100.1-X3",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "Laparoscopic Roux-en-Y gastric bypass is requested.",
+            "policy_quote": "The following bariatric surgery procedures are non-covered for all Medicare beneficiaries:",
+            "reasoning": "Laparoscopic RYGBP is not among the listed non-covered procedures, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "100.1-D1",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Medicare Administrative Contractors (MACs) acting within their respective jurisdictions may determine coverage of stand-alone laparoscopic sleeve gastrectomy (LSG)",
+            "reasoning": "The request is for RYGBP, not stand-alone LSG."
+          },
+          {
+            "criterion_id": "100.1-D2",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "The determination of coverage for any bariatric surgery procedures that are not specifically identified in an NCD as covered or non-covered",
+            "reasoning": "RYGBP is specifically named as a covered procedure in the NCD."
+          },
+          {
+            "criterion_id": "100.1-D3",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "supplemented fasting with adequate monitoring of the patient is eligible for coverage on a case-by-case basis or pursuant to a local coverage determination",
+            "reasoning": "No pre-surgical supplemented fasting is requested."
+          },
+          {
+            "criterion_id": "100.1-D4",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "The beneficiary has a body-mass index (BMI) ≥ 35 kg/m2,\nThe beneficiary has at least one co-morbidity related to obesity, and,\nThe beneficiary has been previously unsuccessful with medical treatment for obesity.",
+            "reasoning": "Applies only when D1 or D2 applies, and neither does for this RYGBP request."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "Not met: 100.1-C1 (BMI 41.0 and a failed supervised program meet two elements, but workup shows no obesity-related co-morbidity, so the criterion fails); 100.1-X1 (With no obesity-related co-morbid condition, the surgery would treat obesity alone, so the exclusion applies)"
+      }
+    },
+    {
+      "case_id": "bariatric_surgery-006",
+      "gold": "deny",
+      "outcome": "deny",
+      "error": null,
+      "decision": {
+        "case_id": "bariatric_surgery-006",
+        "outcome": "deny",
+        "criteria": [
+          {
+            "criterion_id": "100.1-A1",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Non-surgical services in connection with the treatment of obesity are covered when such services are an integral and necessary part of a course of treatment for one of these medical conditions.",
+            "reasoning": "The request is for an intragastric balloon, which the policy classifies as a bariatric procedure. It is not a non-surgical service integral to treating a causal medical condition."
+          },
+          {
+            "criterion_id": "100.1-C1",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Open and laparoscopic Roux-en-Y gastric bypass (RYGBP), open and laparoscopic Biliopancreatic Diversion with Duodenal Switch (BPD/DS) or Gastric Reduction Duodenal Switch (BPD/GRDS), and laparoscopic adjustable gastric banding (LAGB) are covered",
+            "reasoning": "An intragastric balloon is not one of the procedures named in this criterion."
+          },
+          {
+            "criterion_id": "100.1-X1",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "BMI 38.2 kg/m2 with treated hypertension.",
+            "policy_quote": "Treatments for obesity alone remain non-covered.",
+            "reasoning": "The patient has hypertension, an obesity-related co-morbidity, so this is not treatment of obesity alone."
+          },
+          {
+            "criterion_id": "100.1-X2",
+            "criterion_type": "exclusion",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Supplemented fasting is not covered under the Medicare program as a general treatment for obesity",
+            "reasoning": "No supplemented fasting is requested."
+          },
+          {
+            "criterion_id": "100.1-X3",
+            "criterion_type": "exclusion",
+            "status": "not_met",
+            "patient_quote": "an endoscopically placed intragastric balloon for treatment of obesity is requested.",
+            "policy_quote": "Gastric balloon for treatment of obesity.",
+            "reasoning": "The requested intragastric balloon for treatment of obesity is explicitly non-covered, so the exclusion applies."
+          },
+          {
+            "criterion_id": "100.1-D1",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Medicare Administrative Contractors (MACs) acting within their respective jurisdictions may determine coverage of stand-alone laparoscopic sleeve gastrectomy (LSG)",
+            "reasoning": "The request is not for stand-alone laparoscopic sleeve gastrectomy."
+          },
+          {
+            "criterion_id": "100.1-D2",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "The determination of coverage for any bariatric surgery procedures that are not specifically identified in an NCD as covered or non-covered",
+            "reasoning": "The gastric balloon is specifically identified as non-covered, so this provision does not apply."
+          },
+          {
+            "criterion_id": "100.1-D3",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "supplemented fasting with adequate monitoring of the patient is eligible for coverage on a case-by-case basis or pursuant to a local coverage determination.",
+            "reasoning": "No pre-surgical supplemented fasting is requested."
+          },
+          {
+            "criterion_id": "100.1-D4",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "The beneficiary has a body-mass index (BMI) ≥ 35 kg/m2,",
+            "reasoning": "This applies only when D1 or D2 applies, and neither does here."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "Not met: 100.1-X3 (The requested intragastric balloon for treatment of obesity is explicitly non-covered, so the exclusion applies)"
+      }
+    },
+    {
+      "case_id": "bariatric_surgery-007",
+      "gold": "deny",
+      "outcome": "deny",
+      "error": null,
+      "decision": {
+        "case_id": "bariatric_surgery-007",
+        "outcome": "deny",
+        "criteria": [
+          {
+            "criterion_id": "100.1-A1",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Non-surgical services in connection with the treatment of obesity are covered when such services are an integral and necessary part of a course of treatment for one of these medical conditions.",
+            "reasoning": "The request is for a surgical procedure, not non-surgical obesity services."
+          },
+          {
+            "criterion_id": "100.1-C1",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Open and laparoscopic Roux-en-Y gastric bypass (RYGBP), open and laparoscopic Biliopancreatic Diversion with Duodenal Switch (BPD/DS) or Gastric Reduction Duodenal Switch (BPD/GRDS), and laparoscopic adjustable gastric banding (LAGB) are covered",
+            "reasoning": "Stand-alone laparoscopic sleeve gastrectomy is not one of the procedures named in this criterion."
+          },
+          {
+            "criterion_id": "100.1-X1",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "BMI 33.1 kg/m2 with type 2 diabetes on insulin.",
+            "policy_quote": "Treatments for obesity alone remain non-covered.",
+            "reasoning": "The patient has type 2 diabetes, which the policy defines as an obesity-related co-morbidity, so this is not treatment of obesity alone."
+          },
+          {
+            "criterion_id": "100.1-X2",
+            "criterion_type": "exclusion",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Supplemented fasting is not covered under the Medicare program as a general treatment for obesity",
+            "reasoning": "No supplemented fasting is requested."
+          },
+          {
+            "criterion_id": "100.1-X3",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "Stand-alone laparoscopic sleeve gastrectomy is requested for diabetes control.",
+            "policy_quote": "Laparoscopic sleeve gastrectomy (prior to June 27, 2012);",
+            "reasoning": "The laparoscopic sleeve gastrectomy is requested in 2026, after June 27, 2012, and is not otherwise a listed non-covered procedure."
+          },
+          {
+            "criterion_id": "100.1-D1",
+            "criterion_type": "discretionary",
+            "status": "not_met",
+            "patient_quote": "BMI 33.1 kg/m2 with type 2 diabetes on insulin.",
+            "policy_quote": "may determine coverage of stand-alone laparoscopic sleeve gastrectomy (LSG) for the treatment of co-morbid conditions related to obesity in Medicare beneficiaries only when all of the following conditions a.-c. are satisfied.",
+            "reasoning": "The request is for stand-alone LSG, but the required conditions are not all satisfied because the BMI is below 35."
+          },
+          {
+            "criterion_id": "100.1-D2",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "The determination of coverage for any bariatric surgery procedures that are not specifically identified in an NCD as covered or non-covered",
+            "reasoning": "Laparoscopic sleeve gastrectomy is specifically addressed in the NCD."
+          },
+          {
+            "criterion_id": "100.1-D3",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "supplemented fasting with adequate monitoring of the patient is eligible for coverage on a case-by-case basis or pursuant to a local coverage determination.",
+            "reasoning": "No pre-surgical supplemented fasting is requested."
+          },
+          {
+            "criterion_id": "100.1-D4",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "BMI 33.1 kg/m2 with type 2 diabetes on insulin.",
+            "policy_quote": "The beneficiary has a body-mass index (BMI) ≥ 35 kg/m2,",
+            "reasoning": "The BMI of 33.1 is below the required 35, even though diabetes and an unsuccessful supervised program are documented."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "Not met: 100.1-D4 (The BMI of 33.1 is below the required 35, even though diabetes and an unsuccessful supervised program are documented)"
+      }
+    },
+    {
+      "case_id": "bariatric_surgery-008",
+      "gold": "needs_human_review",
+      "outcome": "needs_human_review",
+      "error": null,
+      "decision": {
+        "case_id": "bariatric_surgery-008",
+        "outcome": "needs_human_review",
+        "criteria": [
+          {
+            "criterion_id": "100.1-A1",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Non-surgical services in connection with the treatment of obesity are covered when such services are an integral and necessary part of a course of treatment for one of these medical conditions.",
+            "reasoning": "The request is for a surgical procedure, so this non-surgical services provision does not apply."
+          },
+          {
+            "criterion_id": "100.1-C1",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Open and laparoscopic Roux-en-Y gastric bypass (RYGBP), open and laparoscopic Biliopancreatic Diversion with Duodenal Switch (BPD/DS) or Gastric Reduction Duodenal Switch (BPD/GRDS), and laparoscopic adjustable gastric banding (LAGB) are covered",
+            "reasoning": "Stand-alone laparoscopic sleeve gastrectomy is not one of the procedures named in this criterion."
+          },
+          {
+            "criterion_id": "100.1-X1",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "BMI 44.0 kg/m2 with type 2 diabetes and hypertension.",
+            "policy_quote": "Treatments for obesity alone remain non-covered.",
+            "reasoning": "The patient has obesity-related co-morbidities (type 2 diabetes, hypertension), so this is not treatment of obesity alone."
+          },
+          {
+            "criterion_id": "100.1-X2",
+            "criterion_type": "exclusion",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Supplemented fasting is not covered under the Medicare program as a general treatment for obesity",
+            "reasoning": "No supplemented fasting is requested."
+          },
+          {
+            "criterion_id": "100.1-X3",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "Stand-alone laparoscopic sleeve gastrectomy is requested.",
+            "policy_quote": "Laparoscopic sleeve gastrectomy (prior to June 27, 2012);",
+            "reasoning": "The request is a laparoscopic sleeve gastrectomy dated 2026, after June 27, 2012, and is not any other listed non-covered procedure."
+          },
+          {
+            "criterion_id": "100.1-D1",
+            "criterion_type": "discretionary",
+            "status": "met",
+            "patient_quote": "Stand-alone laparoscopic sleeve gastrectomy is requested.",
+            "policy_quote": "Medicare Administrative Contractors (MACs) acting within their respective jurisdictions may determine coverage of stand-alone laparoscopic sleeve gastrectomy (LSG) for the treatment of co-morbid conditions related to obesity",
+            "reasoning": "The request rests on this provision for stand-alone LSG after June 27, 2012, and the conditions in 100.1-D4 are satisfied; coverage is at MAC discretion."
+          },
+          {
+            "criterion_id": "100.1-D2",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "The determination of coverage for any bariatric surgery procedures that are not specifically identified in an NCD as covered or non-covered",
+            "reasoning": "Stand-alone LSG is specifically addressed in the NCD, so this provision does not apply."
+          },
+          {
+            "criterion_id": "100.1-D3",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "supplemented fasting with adequate monitoring of the patient is eligible for coverage on a case-by-case basis or pursuant to a local coverage determination.",
+            "reasoning": "No pre-surgical supplemented fasting is requested."
+          },
+          {
+            "criterion_id": "100.1-D4",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "BMI 44.0 kg/m2 with type 2 diabetes and hypertension. A 6-month medically supervised weight-loss program from 2025-11 to 2026-05 was unsuccessful.",
+            "policy_quote": "The beneficiary has a body-mass index (BMI) ≥ 35 kg/m2,\nThe beneficiary has at least one co-morbidity related to obesity, and,\nThe beneficiary has been previously unsuccessful with medical treatment for obesity.",
+            "reasoning": "BMI 44.0 is ≥ 35, type 2 diabetes is a recognized co-morbidity, and prior supervised medical weight loss was unsuccessful."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "The MAC decides: 100.1-D1 (The request rests on this provision for stand-alone LSG after June 27, 2012, and the conditions in 100.1-D4 are satisfied; coverage is at MAC discretion)"
+      }
+    },
+    {
+      "case_id": "bariatric_surgery-009",
+      "gold": "needs_human_review",
+      "outcome": "needs_human_review",
+      "error": null,
+      "decision": {
+        "case_id": "bariatric_surgery-009",
+        "outcome": "needs_human_review",
+        "criteria": [
+          {
+            "criterion_id": "100.1-A1",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Non-surgical services in connection with the treatment of obesity are covered when such services are an integral and necessary part of a course of treatment for one of these medical conditions.",
+            "reasoning": "The request is for a surgical procedure (laparoscopic RYGBP), not a non-surgical obesity service."
+          },
+          {
+            "criterion_id": "100.1-C1",
+            "criterion_type": "requirement",
+            "status": "missing_evidence",
+            "patient_quote": "BMI 40.2 kg/m2 with hypertension on three medications. The referral does not mention any previous diet, medication or supervised weight-loss attempt.",
+            "policy_quote": "have been previously unsuccessful with medical treatment for obesity",
+            "reasoning": "BMI 40.2 meets the ≥ 35 threshold and hypertension is an obesity-related co-morbidity. However, the record does not document any prior unsuccessful medical treatment for obesity."
+          },
+          {
+            "criterion_id": "100.1-X1",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "BMI 40.2 kg/m2 with hypertension on three medications.",
+            "policy_quote": "Treatments for obesity alone remain non-covered.",
+            "reasoning": "The patient has hypertension as an obesity-related co-morbidity, so this is not treatment of obesity alone."
+          },
+          {
+            "criterion_id": "100.1-X2",
+            "criterion_type": "exclusion",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Supplemented fasting is not covered under the Medicare program as a general treatment for obesity",
+            "reasoning": "No supplemented fasting is requested."
+          },
+          {
+            "criterion_id": "100.1-X3",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "Laparoscopic Roux-en-Y gastric bypass is requested.",
+            "policy_quote": "The following bariatric surgery procedures are non-covered for all Medicare beneficiaries:",
+            "reasoning": "Laparoscopic RYGBP is not among the listed non-covered procedures."
+          },
+          {
+            "criterion_id": "100.1-D1",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Medicare Administrative Contractors (MACs) acting within their respective jurisdictions may determine coverage of stand-alone laparoscopic sleeve gastrectomy (LSG)",
+            "reasoning": "The request is for RYGBP, not stand-alone LSG."
+          },
+          {
+            "criterion_id": "100.1-D2",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "The determination of coverage for any bariatric surgery procedures that are not specifically identified in an NCD as covered or non-covered",
+            "reasoning": "RYGBP is specifically named as covered in the NCD."
+          },
+          {
+            "criterion_id": "100.1-D3",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "supplemented fasting with adequate monitoring of the patient is eligible for coverage on a case-by-case basis or pursuant to a local coverage determination",
+            "reasoning": "No pre-surgery supplemented fasting is requested."
+          },
+          {
+            "criterion_id": "100.1-D4",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "The beneficiary has a body-mass index (BMI) ≥ 35 kg/m2,",
+            "reasoning": "This applies only when D1 or D2 applies, and neither does for an RYGBP request."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "Missing evidence: 100.1-C1 (BMI 40.2 meets the ≥ 35 threshold and hypertension is an obesity-related co-morbidity. However, the record does not document any prior unsuccessful medical treatment for obesity)"
+      }
+    },
+    {
+      "case_id": "bariatric_surgery-010",
+      "gold": "needs_human_review",
+      "outcome": "needs_human_review",
+      "error": null,
+      "decision": {
+        "case_id": "bariatric_surgery-010",
+        "outcome": "needs_human_review",
+        "criteria": [
+          {
+            "criterion_id": "100.1-A1",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "68-year-old woman with heart failure, obstructive sleep apnea and a large incisional hernia",
+            "policy_quote": "Non-surgical services in connection with the treatment of obesity are covered when such services are an integral and necessary part of a course of treatment for one of these medical conditions.",
+            "reasoning": "Her obesity coexists with cardiac and respiratory disease that raise her surgical risk. The requested fasting is a necessary part of her treatment course to lower that risk before surgery."
+          },
+          {
+            "criterion_id": "100.1-C1",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Open and laparoscopic Roux-en-Y gastric bypass (RYGBP), open and laparoscopic Biliopancreatic Diversion with Duodenal Switch (BPD/DS) or Gastric Reduction Duodenal Switch (BPD/GRDS), and laparoscopic adjustable gastric banding (LAGB) are covered",
+            "reasoning": "The request is for supplemented fasting, not one of the named bariatric procedures."
+          },
+          {
+            "criterion_id": "100.1-X1",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "68-year-old woman with heart failure, obstructive sleep apnea and a large incisional hernia",
+            "policy_quote": "Treatments for obesity alone remain non-covered.",
+            "reasoning": "The request is not for obesity alone, because the patient has obesity-related cardiac and respiratory co-morbidities. The exclusion does not apply."
+          },
+          {
+            "criterion_id": "100.1-X2",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "A 10-week supplemented fasting program with weekly physician monitoring of electrolytes and cardiac status is requested to reduce weight before the hernia repair.",
+            "policy_quote": "Supplemented fasting is not covered under the Medicare program as a general treatment for obesity",
+            "reasoning": "The fasting is requested as preparation for surgery, not as a general obesity treatment. The exclusion does not apply."
+          },
+          {
+            "criterion_id": "100.1-X3",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "A 10-week supplemented fasting program with weekly physician monitoring of electrolytes and cardiac status is requested",
+            "policy_quote": "The following bariatric surgery procedures are non-covered for all Medicare beneficiaries",
+            "reasoning": "None of the listed non-covered procedures is requested."
+          },
+          {
+            "criterion_id": "100.1-D1",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "may determine coverage of stand-alone laparoscopic sleeve gastrectomy (LSG) for the treatment of co-morbid conditions related to obesity",
+            "reasoning": "The request is not for a sleeve gastrectomy."
+          },
+          {
+            "criterion_id": "100.1-D2",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "The determination of coverage for any bariatric surgery procedures that are not specifically identified in an NCD as covered or non-covered",
+            "reasoning": "The request is not for an unnamed bariatric surgery procedure."
+          },
+          {
+            "criterion_id": "100.1-D3",
+            "criterion_type": "discretionary",
+            "status": "met",
+            "patient_quote": "The surgeon and cardiologist judge her anesthetic risk too high for hernia repair at her current weight, and conservative dieting has not been fast enough. A 10-week supplemented fasting program with weekly physician monitoring of electrolytes and cardiac status is requested to reduce weight before the hernia repair.",
+            "policy_quote": "Where weight loss is necessary before surgery in order to ameliorate the complications posed by obesity when it coexists with pathological conditions such as cardiac and respiratory diseases, diabetes, or hypertension (and other more conservative techniques to achieve this end are not regarded as appropriate), supplemented fasting with adequate monitoring of the patient is eligible for coverage on a case-by-case basis",
+            "reasoning": "Weight loss is needed before surgery in a patient with heart failure and sleep apnea, and conservative dieting is inadequate. Weekly monitoring is planned, so case-by-case discretionary coverage applies."
+          },
+          {
+            "criterion_id": "100.1-D4",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "The beneficiary has a body-mass index (BMI) ≥ 35 kg/m2,",
+            "reasoning": "This criterion applies only when D1 or D2 applies, and neither does here."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "The MAC decides: 100.1-D3 (Weight loss is needed before surgery in a patient with heart failure and sleep apnea, and conservative dieting is inadequate. Weekly monitoring is planned, so case-by-case discretionary coverage applies)"
+      }
+    },
+    {
+      "case_id": "cpap-001",
+      "gold": "approve",
+      "outcome": "approve",
+      "error": null,
+      "decision": {
+        "case_id": "cpap-001",
+        "outcome": "approve",
+        "criteria": [
+          {
+            "criterion_id": "240.4-C1",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "66-year-old woman seen in sleep clinic on 2026-10-02 for loud snoring and witnessed apneas.",
+            "policy_quote": "Coverage of CPAP is initially limited to a 12-week period to identify beneficiaries diagnosed with OSA as subsequently described who benefit from CPAP.",
+            "reasoning": "The patient is an adult, and the request is for the initial 12-week CPAP trial that the policy allows."
+          },
+          {
+            "criterion_id": "240.4-C2",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "Patient attended a CPAP education session with the supplier on 2026-10-18 and demonstrated correct mask fitting and device use.",
+            "policy_quote": "The provider of CPAP must conduct education of the beneficiary prior to the use of the CPAP device to ensure that the beneficiary has been educated in the proper use of the device.",
+            "reasoning": "The supplier educated the patient on device use before the CPAP trial."
+          },
+          {
+            "criterion_id": "240.4-C3",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "Unattended home sleep test with a Type III device was ordered by the treating physician and read under physician supervision on 2026-10-14: AHI 11 events per hour over 6.1 hours of recorded sleep.",
+            "policy_quote": "A positive diagnosis of OSA for the coverage of CPAP must include a clinical evaluation and a positive:",
+            "reasoning": "A clinical evaluation is documented, and a positive Type III unattended home sleep test was performed."
+          },
+          {
+            "criterion_id": "240.4-C4",
+            "criterion_type": "documentation",
+            "status": "met",
+            "patient_quote": "Unattended home sleep test with a Type III device was ordered by the treating physician and read under physician supervision on 2026-10-14",
+            "policy_quote": "The sleep test must have been previously ordered by the beneficiary’s treating physician and furnished under appropriate physician supervision.",
+            "reasoning": "The treating physician ordered the test, and it was read under physician supervision."
+          },
+          {
+            "criterion_id": "240.4-C5",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "Clinical evaluation documents excessive daytime sleepiness (Epworth 14) and treated hypertension.",
+            "policy_quote": "AHI or RDI greater than or equal to 5 events and less than or equal to 14 events per hour with documented symptoms of excessive daytime sleepiness, impaired cognition, mood disorders or insomnia, or documented hypertension, ischemic heart disease, or history of stroke.",
+            "reasoning": "The AHI of 11 falls within the 5-14 range, and both excessive daytime sleepiness and hypertension are documented."
+          },
+          {
+            "criterion_id": "240.4-C6",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": "AHI 11 events per hour over 6.1 hours of recorded sleep",
+            "policy_quote": "If the AHI or RDI is calculated based on less than 2 hours of continuous recorded sleep, the total number of recorded events to calculate the AHI or RDI during sleep testing must be at a minimum the number of events that would have been required in a 2-hour period.",
+            "reasoning": "The test recorded 6.1 hours of sleep, so the provision for recordings under 2 hours does not apply."
+          },
+          {
+            "criterion_id": "240.4-C8",
+            "criterion_type": "ced",
+            "status": "not_applicable",
+            "patient_quote": "Not enrolled in any clinical study.",
+            "policy_quote": "Medicare provides the following limited coverage for CPAP in adult beneficiaries who do not qualify for CPAP coverage based on criteria 1-7 above.",
+            "reasoning": "The patient is not enrolled in a study, and she qualifies under the standard criteria."
+          },
+          {
+            "criterion_id": "240.4-X1",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "Unattended home sleep test with a Type III device was ordered by the treating physician",
+            "policy_quote": "other diagnostic tests for the diagnosis of OSA, other than those noted above for prescribing CPAP, are not sufficient for the coverage of CPAP.",
+            "reasoning": "The diagnosis rests on a Type III HST, which is an approved test, so the exclusion does not apply."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "All applicable criteria are met: 240.4-C1, 240.4-C2, 240.4-C3, 240.4-C5"
+      }
+    },
+    {
+      "case_id": "cpap-002",
+      "gold": "approve",
+      "outcome": "approve",
+      "error": null,
+      "decision": {
+        "case_id": "cpap-002",
+        "outcome": "approve",
+        "criteria": [
+          {
+            "criterion_id": "240.4-C1",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "71-year-old man referred to sleep medicine on 2026-09-08 for loud snoring, witnessed apneas and morning headaches.",
+            "policy_quote": "Coverage of CPAP is initially limited to a 12-week period to identify beneficiaries diagnosed with OSA as subsequently described who benefit from CPAP.",
+            "reasoning": "The patient is an adult with OSA shown on attended PSG (AHI 32.4). The request is for the initial 12-week trial."
+          },
+          {
+            "criterion_id": "240.4-C2",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "his wife, who lives with him, attended the CPAP education session with the supplier on 2026-10-01 and demonstrated correct setup and mask fitting.",
+            "policy_quote": "A caregiver, for example a family member, may be compensatory, if consistently available in the beneficiary's home and willing and able to safely operate the CPAP device.",
+            "reasoning": "The supplier gave education before use. The patient's wife lives with him and showed she can operate the device, which compensates for his mild cognitive impairment."
+          },
+          {
+            "criterion_id": "240.4-C3",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "Clinical evaluation completed by the sleep physician. Attended polysomnography in the hospital sleep laboratory",
+            "policy_quote": "A positive diagnosis of OSA for the coverage of CPAP must include a clinical evaluation and a positive:\nattended PSG performed in a sleep laboratory",
+            "reasoning": "A clinical evaluation was done and the attended PSG in a sleep laboratory was positive."
+          },
+          {
+            "criterion_id": "240.4-C4",
+            "criterion_type": "documentation",
+            "status": "met",
+            "patient_quote": "ordered by the treating physician and performed under physician supervision on 2026-09-22",
+            "policy_quote": "The sleep test must have been previously ordered by the beneficiary’s treating physician and furnished under appropriate physician supervision.",
+            "reasoning": "The notes document that the treating physician ordered the PSG and that it was done under physician supervision."
+          },
+          {
+            "criterion_id": "240.4-C5",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "AHI 32.4 events per hour over 6.8 hours of recorded sleep.",
+            "policy_quote": "AHI or RDI greater than or equal to 15 events per hour",
+            "reasoning": "An AHI of 32.4 events per hour meets the threshold of 15 or more."
+          },
+          {
+            "criterion_id": "240.4-C6",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": "AHI 32.4 events per hour over 6.8 hours of recorded sleep.",
+            "policy_quote": "If the AHI or RDI is calculated based on less than 2 hours of continuous recorded sleep, the total number of recorded events to calculate the AHI or RDI during sleep testing must be at a minimum the number of events that would have been required in a 2-hour period.",
+            "reasoning": "There were 6.8 hours of recorded sleep, so the rule for less than 2 hours does not apply."
+          },
+          {
+            "criterion_id": "240.4-C8",
+            "criterion_type": "ced",
+            "status": "not_applicable",
+            "patient_quote": "Not enrolled in any clinical study.",
+            "policy_quote": "A clinical study seeking Medicare payment for CPAP provided to a beneficiary who is an enrolled subject in that study must address one or more of the following questions",
+            "reasoning": "The patient is not enrolled in a study and qualifies under the standard criteria."
+          },
+          {
+            "criterion_id": "240.4-X1",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "Attended polysomnography in the hospital sleep laboratory",
+            "policy_quote": "other diagnostic tests for the diagnosis of OSA, other than those noted above for prescribing CPAP, are not sufficient for the coverage of CPAP.",
+            "reasoning": "The diagnosis rests on attended PSG, an accepted test, so this exclusion does not apply."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "All applicable criteria are met: 240.4-C1, 240.4-C2, 240.4-C3, 240.4-C5"
+      }
+    },
+    {
+      "case_id": "cpap-003",
+      "gold": "approve",
+      "outcome": "approve",
+      "error": null,
+      "decision": {
+        "case_id": "cpap-003",
+        "outcome": "approve",
+        "criteria": [
+          {
+            "criterion_id": "240.4-C1",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "58-year-old woman evaluated in sleep clinic on 2026-10-20 after her partner reported loud snoring and pauses in breathing.",
+            "policy_quote": "Coverage of CPAP is initially limited to a 12-week period to identify beneficiaries diagnosed with OSA as subsequently described who benefit from CPAP.",
+            "reasoning": "The patient is an adult with OSA shown by a positive sleep test. The request is for the initial 12-week trial."
+          },
+          {
+            "criterion_id": "240.4-C2",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "Patient completed CPAP education with the supplier on 2026-11-10 and demonstrated correct device use.",
+            "policy_quote": "The provider of CPAP must conduct education of the beneficiary prior to the use of the CPAP device to ensure that the beneficiary has been educated in the proper use of the device.",
+            "reasoning": "The supplier educated the patient before device use, and she demonstrated correct use."
+          },
+          {
+            "criterion_id": "240.4-C3",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "Unattended home sleep test with a Type II device was ordered by the treating physician and furnished under physician supervision on 2026-11-02: AHI 15.0 events per hour over 5.9 hours of recorded sleep.",
+            "policy_quote": "A positive diagnosis of OSA for the coverage of CPAP must include a clinical evaluation and a positive:\nattended PSG performed in a sleep laboratory; or\nunattended HST with a Type II home sleep monitoring device",
+            "reasoning": "A clinical evaluation took place on 2026-10-20, followed by a positive unattended Type II home sleep test."
+          },
+          {
+            "criterion_id": "240.4-C4",
+            "criterion_type": "documentation",
+            "status": "met",
+            "patient_quote": "Unattended home sleep test with a Type II device was ordered by the treating physician and furnished under physician supervision on 2026-11-02",
+            "policy_quote": "The sleep test must have been previously ordered by the beneficiary’s treating physician and furnished under appropriate physician supervision.",
+            "reasoning": "The notes document that the treating physician ordered the test and that it was furnished under physician supervision."
+          },
+          {
+            "criterion_id": "240.4-C5",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "AHI 15.0 events per hour over 5.9 hours of recorded sleep.",
+            "policy_quote": "AHI or RDI greater than or equal to 15 events per hour",
+            "reasoning": "An AHI of 15.0 meets the threshold of 15 or more events per hour, so documented symptoms or comorbidities are not needed."
+          },
+          {
+            "criterion_id": "240.4-C6",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": "AHI 15.0 events per hour over 5.9 hours of recorded sleep.",
+            "policy_quote": "If the AHI or RDI is calculated based on less than 2 hours of continuous recorded sleep, the total number of recorded events to calculate the AHI or RDI during sleep testing must be at a minimum the number of events that would have been required in a 2-hour period.",
+            "reasoning": "Recorded sleep was 5.9 hours, which exceeds 2 hours, so the minimum event-count provision does not apply."
+          },
+          {
+            "criterion_id": "240.4-C8",
+            "criterion_type": "ced",
+            "status": "not_applicable",
+            "patient_quote": "Not enrolled in any clinical study.",
+            "policy_quote": "A clinical study seeking Medicare payment for CPAP provided to a beneficiary who is an enrolled subject in that study must address one or more of the following questions",
+            "reasoning": "The patient is not enrolled in a clinical study."
+          },
+          {
+            "criterion_id": "240.4-X1",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "Unattended home sleep test with a Type II device was ordered by the treating physician and furnished under physician supervision on 2026-11-02",
+            "policy_quote": "other diagnostic tests for the diagnosis of OSA, other than those noted above for prescribing CPAP, are not sufficient for the coverage of CPAP.",
+            "reasoning": "The diagnosis used a Type II home sleep test, which is an accepted test, so the exclusion does not apply."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "All applicable criteria are met: 240.4-C1, 240.4-C2, 240.4-C3, 240.4-C5"
+      }
+    },
+    {
+      "case_id": "cpap-004",
+      "gold": "deny",
+      "outcome": "deny",
+      "error": null,
+      "decision": {
+        "case_id": "cpap-004",
+        "outcome": "deny",
+        "criteria": [
+          {
+            "criterion_id": "240.4-C1",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "63-year-old man seen in sleep clinic on 2026-09-15",
+            "policy_quote": "The use of CPAP is covered under Medicare when used in adult patients with OSA. Coverage of CPAP is initially limited to a 12-week period",
+            "reasoning": "The patient is an adult, his sleep test shows an AHI of 14, and the request is for an initial 12-week trial. Whether the severity qualifies is assessed under C5."
+          },
+          {
+            "criterion_id": "240.4-C2",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "Patient completed CPAP education with the supplier on 2026-10-06.",
+            "policy_quote": "The provider of CPAP must conduct education of the beneficiary prior to the use of the CPAP device to ensure that the beneficiary has been educated in the proper use of the device.",
+            "reasoning": "The supplier provided CPAP education before the device is used."
+          },
+          {
+            "criterion_id": "240.4-C3",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "Clinical evaluation found an Epworth score of 5; ... Unattended home sleep test with a Type III device was ordered by the treating physician and read under physician supervision on 2026-09-29: AHI 14 events per hour",
+            "policy_quote": "A positive diagnosis of OSA for the coverage of CPAP must include a clinical evaluation and a positive:\nattended PSG performed in a sleep laboratory; or\nunattended HST with a Type II home sleep monitoring device; or\nunattended HST with a Type III home sleep monitoring device",
+            "reasoning": "A clinical evaluation was done, and an unattended Type III HST showed an AHI of 14, which is in the OSA range."
+          },
+          {
+            "criterion_id": "240.4-C4",
+            "criterion_type": "documentation",
+            "status": "met",
+            "patient_quote": "Unattended home sleep test with a Type III device was ordered by the treating physician and read under physician supervision",
+            "policy_quote": "The sleep test must have been previously ordered by the beneficiary’s treating physician and furnished under appropriate physician supervision.",
+            "reasoning": "The treating physician ordered the test, and it was read under physician supervision."
+          },
+          {
+            "criterion_id": "240.4-C5",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "AHI 14 events per hour over 6.4 hours of recorded sleep ... he denies daytime sleepiness, mood or cognitive changes, and insomnia. Blood pressure is normal, with no history of hypertension, ischemic heart disease or stroke.",
+            "policy_quote": "AHI or RDI greater than or equal to 15 events per hour, or\nAHI or RDI greater than or equal to 5 events and less than or equal to 14 events per hour with documented symptoms of excessive daytime sleepiness, impaired cognition, mood disorders or insomnia, or documented hypertension, ischemic heart disease, or history of stroke.",
+            "reasoning": "An AHI of 14 is below 15. The patient has none of the required symptoms or comorbidities that would qualify an AHI of 5-14."
+          },
+          {
+            "criterion_id": "240.4-C6",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": "AHI 14 events per hour over 6.4 hours of recorded sleep",
+            "policy_quote": "If the AHI or RDI is calculated based on less than 2 hours of continuous recorded sleep, the total number of recorded events to calculate the AHI or RDI during sleep testing must be at a minimum the number of events that would have been required in a 2-hour period.",
+            "reasoning": "The recording covered 6.4 hours of sleep, so the under-2-hour rule does not apply."
+          },
+          {
+            "criterion_id": "240.4-C8",
+            "criterion_type": "ced",
+            "status": "not_applicable",
+            "patient_quote": "Not enrolled in any clinical study.",
+            "policy_quote": "A clinical study seeking Medicare payment for CPAP provided to a beneficiary who is an enrolled subject in that study must address one or more of the following questions",
+            "reasoning": "The patient is not enrolled in a clinical study."
+          },
+          {
+            "criterion_id": "240.4-X1",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "Unattended home sleep test with a Type III device",
+            "policy_quote": "other diagnostic tests for the diagnosis of OSA, other than those noted above for prescribing CPAP, are not sufficient for the coverage of CPAP.",
+            "reasoning": "The diagnosis relied on a Type III HST, which is an accepted test, so the exclusion does not apply."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "Not met: 240.4-C5 (An AHI of 14 is below 15. The patient has none of the required symptoms or comorbidities that would qualify an AHI of 5-14)"
+      }
+    },
+    {
+      "case_id": "cpap-005",
+      "gold": "deny",
+      "outcome": "deny",
+      "error": null,
+      "decision": {
+        "case_id": "cpap-005",
+        "outcome": "deny",
+        "criteria": [
+          {
+            "criterion_id": "240.4-C1",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "AHI 3.2 events per hour over 7.1 hours of recorded sleep, below the diagnostic threshold for obstructive sleep apnea.",
+            "policy_quote": "The use of CPAP is covered under Medicare when used in adult patients with OSA.",
+            "reasoning": "The patient is an adult, but she does not have a diagnosis of OSA. Her sleep study was below the diagnostic threshold."
+          },
+          {
+            "criterion_id": "240.4-C2",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "patient completed CPAP education with the supplier on 2026-08-28",
+            "policy_quote": "The provider of CPAP must conduct education of the beneficiary prior to the use of the CPAP device to ensure that the beneficiary has been educated in the proper use of the device.",
+            "reasoning": "The supplier educated the patient before the device was used."
+          },
+          {
+            "criterion_id": "240.4-C3",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "AHI 3.2 events per hour over 7.1 hours of recorded sleep, below the diagnostic threshold for obstructive sleep apnea.",
+            "policy_quote": "A positive diagnosis of OSA for the coverage of CPAP must include a clinical evaluation and a positive:\nattended PSG performed in a sleep laboratory",
+            "reasoning": "A clinical evaluation and an attended lab PSG were done. The PSG was not positive for OSA."
+          },
+          {
+            "criterion_id": "240.4-C4",
+            "criterion_type": "documentation",
+            "status": "met",
+            "patient_quote": "Attended polysomnography in a sleep laboratory, ordered by the treating physician and performed under physician supervision on 2026-08-20",
+            "policy_quote": "The sleep test must have been previously ordered by the beneficiary’s treating physician and furnished under appropriate physician supervision.",
+            "reasoning": "The PSG was ordered by the treating physician and performed under physician supervision."
+          },
+          {
+            "criterion_id": "240.4-C5",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "AHI 3.2 events per hour over 7.1 hours of recorded sleep",
+            "policy_quote": "AHI or RDI greater than or equal to 5 events and less than or equal to 14 events per hour with documented symptoms of excessive daytime sleepiness",
+            "reasoning": "An AHI of 3.2 is below the 5 events per hour minimum, so the documented sleepiness does not qualify her."
+          },
+          {
+            "criterion_id": "240.4-C6",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": "AHI 3.2 events per hour over 7.1 hours of recorded sleep",
+            "policy_quote": "If the AHI or RDI is calculated based on less than 2 hours of continuous recorded sleep, the total number of recorded events to calculate the AHI or RDI during sleep testing must be at a minimum the number of events that would have been required in a 2-hour period.",
+            "reasoning": "The study recorded 7.1 hours of sleep, so the short-recording rule for under 2 hours does not apply."
+          },
+          {
+            "criterion_id": "240.4-C8",
+            "criterion_type": "ced",
+            "status": "not_applicable",
+            "patient_quote": "Not enrolled in any clinical study.",
+            "policy_quote": "A clinical study seeking Medicare payment for CPAP provided to a beneficiary who is an enrolled subject in that study must address one or more of the following questions",
+            "reasoning": "The patient is not enrolled in a clinical study, so this coverage path does not apply."
+          },
+          {
+            "criterion_id": "240.4-X1",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "Attended polysomnography in a sleep laboratory, ordered by the treating physician and performed under physician supervision on 2026-08-20",
+            "policy_quote": "other diagnostic tests for the diagnosis of OSA, other than those noted above for prescribing CPAP, are not sufficient for the coverage of CPAP.",
+            "reasoning": "The diagnostic test used was an attended lab PSG, which the policy accepts. This exclusion therefore does not apply."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "Not met: 240.4-C1 (The patient is an adult, but she does not have a diagnosis of OSA. Her sleep study was below the diagnostic threshold); 240.4-C3 (A clinical evaluation and an attended lab PSG were done. The PSG was not positive for OSA); 240.4-C5 (An AHI of 3.2 is below the 5 events per hour minimum, so the documented sleepiness does not qualify her)"
+      }
+    },
+    {
+      "case_id": "cpap-006",
+      "gold": "deny",
+      "outcome": "deny",
+      "error": null,
+      "decision": {
+        "case_id": "cpap-006",
+        "outcome": "deny",
+        "criteria": [
+          {
+            "criterion_id": "240.4-C1",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "67-year-old man seen on 2026-10-05 for snoring, witnessed apneas and daytime sleepiness",
+            "policy_quote": "Coverage of CPAP is initially limited to a 12-week period to identify beneficiaries diagnosed with OSA as subsequently described who benefit from CPAP.",
+            "reasoning": "The patient is an adult, and the request is for an initial 12-week trial. Whether OSA is validly diagnosed is assessed under 240.4-C3."
+          },
+          {
+            "criterion_id": "240.4-C2",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "Patient completed CPAP education with the supplier on 2026-10-19.",
+            "policy_quote": "The provider of CPAP must conduct education of the beneficiary prior to the use of the CPAP device to ensure that the beneficiary has been educated in the proper use of the device.",
+            "reasoning": "The supplier educated the patient before device use."
+          },
+          {
+            "criterion_id": "240.4-C3",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "The test on 2026-10-12 used a Type IV home device recording only 2 channels (airflow and oximetry)",
+            "policy_quote": "unattended HST with a Type IV home sleep monitoring device that measures at least 3 channels.",
+            "reasoning": "A clinical evaluation was done, but the Type IV HST recorded only 2 channels. That does not meet the minimum of 3 channels, so it cannot establish a positive diagnosis."
+          },
+          {
+            "criterion_id": "240.4-C4",
+            "criterion_type": "documentation",
+            "status": "met",
+            "patient_quote": "Clinical evaluation completed by the treating physician, who ordered a home sleep test furnished under physician supervision.",
+            "policy_quote": "The sleep test must have been previously ordered by the beneficiary’s treating physician and furnished under appropriate physician supervision.",
+            "reasoning": "The treating physician ordered the test, and it was furnished under physician supervision."
+          },
+          {
+            "criterion_id": "240.4-C5",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "AHI 22 events per hour over 6.0 hours of recorded sleep",
+            "policy_quote": "AHI or RDI greater than or equal to 15 events per hour",
+            "reasoning": "The AHI of 22 comes from a non-qualifying 2-channel Type IV test, so it cannot satisfy the threshold."
+          },
+          {
+            "criterion_id": "240.4-C6",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": "AHI 22 events per hour over 6.0 hours of recorded sleep",
+            "policy_quote": "If the AHI or RDI is calculated based on less than 2 hours of continuous recorded sleep, the total number of recorded events to calculate the AHI or RDI during sleep testing must be at a minimum the number of events that would have been required in a 2-hour period.",
+            "reasoning": "Recorded sleep was 6.0 hours, well over 2 hours, so this provision does not apply."
+          },
+          {
+            "criterion_id": "240.4-C8",
+            "criterion_type": "ced",
+            "status": "not_applicable",
+            "patient_quote": "Not enrolled in any clinical study.",
+            "policy_quote": "A clinical study seeking Medicare payment for CPAP provided to a beneficiary who is an enrolled subject in that study must address one or more of the following questions",
+            "reasoning": "The patient is not enrolled in a clinical study."
+          },
+          {
+            "criterion_id": "240.4-X1",
+            "criterion_type": "exclusion",
+            "status": "not_met",
+            "patient_quote": "The test on 2026-10-12 used a Type IV home device recording only 2 channels (airflow and oximetry)",
+            "policy_quote": "other diagnostic tests for the diagnosis of OSA, other than those noted above for prescribing CPAP, are not sufficient for the coverage of CPAP.",
+            "reasoning": "The diagnosis relies on a 2-channel Type IV device, which is not one of the qualifying tests. The exclusion therefore applies."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "Not met: 240.4-C3 (A clinical evaluation was done, but the Type IV HST recorded only 2 channels. That does not meet the minimum of 3 channels, so it cannot establish a positive diagnosis); 240.4-C5 (The AHI of 22 comes from a non-qualifying 2-channel Type IV test, so it cannot satisfy the threshold); 240.4-X1 (The diagnosis relies on a 2-channel Type IV device, which is not one of the qualifying tests. The exclusion therefore applies)"
+      }
+    },
+    {
+      "case_id": "cpap-007",
+      "gold": "deny",
+      "outcome": "deny",
+      "error": null,
+      "decision": {
+        "case_id": "cpap-007",
+        "outcome": "deny",
+        "criteria": [
+          {
+            "criterion_id": "240.4-C1",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "SYNTHETIC CASE. 74-year-old man evaluated on 2026-07-14 for snoring reported by his daughter.",
+            "policy_quote": "Coverage of CPAP is initially limited to a 12-week period to identify beneficiaries diagnosed with OSA as subsequently described who benefit from CPAP.",
+            "reasoning": "The patient is an adult and the request is for the initial 12-week trial. Whether OSA is qualifyingly diagnosed is assessed under C3, C5 and C6."
+          },
+          {
+            "criterion_id": "240.4-C2",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "Patient completed CPAP education with the supplier on 2026-08-05.",
+            "policy_quote": "The provider of CPAP must conduct education of the beneficiary prior to the use of the CPAP device to ensure that the beneficiary has been educated in the proper use of the device.",
+            "reasoning": "The supplier educated the patient before device use."
+          },
+          {
+            "criterion_id": "240.4-C3",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "Clinical evaluation found an Epworth score of 4; ... Attended polysomnography in a sleep laboratory, ordered by the treating physician and performed under physician supervision on 2026-07-28.",
+            "policy_quote": "A positive diagnosis of OSA for the coverage of CPAP must include a clinical evaluation and a positive:\nattended PSG performed in a sleep laboratory",
+            "reasoning": "A clinical evaluation and an attended in-lab PSG were performed, which is an accepted test type. Whether the result qualifies is addressed under C5 and C6."
+          },
+          {
+            "criterion_id": "240.4-C4",
+            "criterion_type": "documentation",
+            "status": "met",
+            "patient_quote": "Attended polysomnography in a sleep laboratory, ordered by the treating physician and performed under physician supervision on 2026-07-28.",
+            "policy_quote": "The sleep test must have been previously ordered by the beneficiary’s treating physician and furnished under appropriate physician supervision.",
+            "reasoning": "The treating physician ordered the PSG, and it was performed under physician supervision."
+          },
+          {
+            "criterion_id": "240.4-C5",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "The patient slept poorly: 24 apneas and hypopneas were recorded over 1.2 hours of continuous recorded sleep, an AHI of 20 events per hour.",
+            "policy_quote": "AHI or RDI greater than or equal to 15 events per hour, or\nAHI or RDI greater than or equal to 5 events and less than or equal to 14 events per hour with documented symptoms of excessive daytime sleepiness, impaired cognition, mood disorders or insomnia, or documented hypertension, ischemic heart disease, or history of stroke.",
+            "reasoning": "The AHI of 20 comes from under 2 hours of sleep without enough events (C6 fails), so it cannot meet the ≥15 threshold. The patient also has no documented symptoms or comorbidities that would support the 5–14 route."
+          },
+          {
+            "criterion_id": "240.4-C6",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "24 apneas and hypopneas were recorded over 1.2 hours of continuous recorded sleep, an AHI of 20 events per hour. The study was not repeated.",
+            "policy_quote": "If the AHI or RDI is calculated based on less than 2 hours of continuous recorded sleep, the total number of recorded events to calculate the AHI or RDI during sleep testing must be at a minimum the number of events that would have been required in a 2-hour period.",
+            "reasoning": "Only 24 events were recorded in 1.2 hours. An AHI of 15 over 2 hours requires 30 events, so the event-count minimum is not reached."
+          },
+          {
+            "criterion_id": "240.4-C8",
+            "criterion_type": "ced",
+            "status": "not_applicable",
+            "patient_quote": "Not enrolled in any clinical study.",
+            "policy_quote": "A clinical study seeking Medicare payment for CPAP provided to a beneficiary who is an enrolled subject in that study must address one or more of the following questions",
+            "reasoning": "The patient is not enrolled in a clinical study."
+          },
+          {
+            "criterion_id": "240.4-X1",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "Attended polysomnography in a sleep laboratory, ordered by the treating physician and performed under physician supervision on 2026-07-28.",
+            "policy_quote": "other diagnostic tests for the diagnosis of OSA, other than those noted above for prescribing CPAP, are not sufficient for the coverage of CPAP.",
+            "reasoning": "The diagnostic test was an attended in-lab PSG, an accepted test type, so the exclusion does not apply."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "Not met: 240.4-C5 (The AHI of 20 comes from under 2 hours of sleep without enough events (C6 fails), so it cannot meet the ≥15 threshold. The patient also has no documented symptoms or comorbidities that would support the 5–14 route); 240.4-C6 (Only 24 events were recorded in 1.2 hours. An AHI of 15 over 2 hours requires 30 events, so the event-count minimum is not reached)"
+      }
+    },
+    {
+      "case_id": "cpap-008",
+      "gold": "needs_human_review",
+      "outcome": "needs_human_review",
+      "error": null,
+      "decision": {
+        "case_id": "cpap-008",
+        "outcome": "needs_human_review",
+        "criteria": [
+          {
+            "criterion_id": "240.4-C1",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "60-year-old woman seen on 2026-11-03 for snoring and morning headaches; clinical evaluation documents treated hypertension.",
+            "policy_quote": "Coverage of CPAP is initially limited to a 12-week period to identify beneficiaries diagnosed with OSA as subsequently described who benefit from CPAP.",
+            "reasoning": "The patient is an adult, and the request is for the initial 12-week CPAP trial."
+          },
+          {
+            "criterion_id": "240.4-C2",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "Patient completed CPAP education with the supplier on 2026-11-16.",
+            "policy_quote": "The provider of CPAP must conduct education of the beneficiary prior to the use of the CPAP device to ensure that the beneficiary has been educated in the proper use of the device.",
+            "reasoning": "The supplier completed CPAP education before the device was used."
+          },
+          {
+            "criterion_id": "240.4-C3",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "A home sleep test report with a Type III device dated 2026-11-09 shows AHI 27 events per hour over 6.6 hours of recorded sleep.",
+            "policy_quote": "unattended HST with a Type III home sleep monitoring device",
+            "reasoning": "A clinical evaluation on 2026-11-03 was followed by a positive Type III home sleep test."
+          },
+          {
+            "criterion_id": "240.4-C4",
+            "criterion_type": "documentation",
+            "status": "missing_evidence",
+            "patient_quote": "The report does not say who ordered the test or whether it was read under physician supervision.",
+            "policy_quote": "The sleep test must have been previously ordered by the beneficiary’s treating physician and furnished under appropriate physician supervision.",
+            "reasoning": "The record does not show who ordered the sleep test or whether it was furnished under physician supervision."
+          },
+          {
+            "criterion_id": "240.4-C5",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "A home sleep test report with a Type III device dated 2026-11-09 shows AHI 27 events per hour over 6.6 hours of recorded sleep.",
+            "policy_quote": "AHI or RDI greater than or equal to 15 events per hour",
+            "reasoning": "An AHI of 27 events/h meets the threshold of 15 or more events per hour."
+          },
+          {
+            "criterion_id": "240.4-C6",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": "AHI 27 events per hour over 6.6 hours of recorded sleep",
+            "policy_quote": "If the AHI or RDI is calculated based on less than 2 hours of continuous recorded sleep, the total number of recorded events to calculate the AHI or RDI during sleep testing must be at a minimum the number of events that would have been required in a 2-hour period.",
+            "reasoning": "The test recorded 6.6 hours of sleep, which is more than 2 hours, so this provision does not apply."
+          },
+          {
+            "criterion_id": "240.4-C8",
+            "criterion_type": "ced",
+            "status": "not_applicable",
+            "patient_quote": "Not enrolled in any clinical study.",
+            "policy_quote": "A clinical study seeking Medicare payment for CPAP provided to a beneficiary who is an enrolled subject in that study must address one or more of the following questions",
+            "reasoning": "The patient is not enrolled in a clinical study."
+          },
+          {
+            "criterion_id": "240.4-X1",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "A home sleep test report with a Type III device dated 2026-11-09 shows AHI 27 events per hour over 6.6 hours of recorded sleep.",
+            "policy_quote": "other diagnostic tests for the diagnosis of OSA, other than those noted above for prescribing CPAP, are not sufficient for the coverage of CPAP.",
+            "reasoning": "The diagnosis used a Type III HST, which is a listed test, so the exclusion does not apply."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "Missing evidence: 240.4-C4 (The record does not show who ordered the sleep test or whether it was furnished under physician supervision)"
+      }
+    },
+    {
+      "case_id": "cpap-009",
+      "gold": "needs_human_review",
+      "outcome": "needs_human_review",
+      "error": null,
+      "decision": {
+        "case_id": "cpap-009",
+        "outcome": "needs_human_review",
+        "criteria": [
+          {
+            "criterion_id": "240.4-C1",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "66-year-old man seen on 2026-10-26 for daytime sleepiness (Epworth 15) and witnessed apneas.",
+            "policy_quote": "Coverage of CPAP is initially limited to a 12-week period to identify beneficiaries diagnosed with OSA as subsequently described who benefit from CPAP.",
+            "reasoning": "The patient is an adult and the request is for an initial 12-week CPAP trial. Whether the OSA diagnosis qualifies is assessed under 240.4-C3."
+          },
+          {
+            "criterion_id": "240.4-C2",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "Patient completed CPAP education with the supplier on 2026-11-11.",
+            "policy_quote": "The provider of CPAP must conduct education of the beneficiary prior to the use of the CPAP device to ensure that the beneficiary has been educated in the proper use of the device.",
+            "reasoning": "The supplier educated the patient before the device was used."
+          },
+          {
+            "criterion_id": "240.4-C3",
+            "criterion_type": "requirement",
+            "status": "missing_evidence",
+            "patient_quote": "The referral letter states only that a sleep study on 2026-11-04 showed AHI 19 events per hour; the device type, number of channels and recording time are not documented.",
+            "policy_quote": "A positive diagnosis of OSA for the coverage of CPAP must include a clinical evaluation and a positive:\nattended PSG performed in a sleep laboratory; or\nunattended HST with a Type II home sleep monitoring device; or\nunattended HST with a Type III home sleep monitoring device; or\nunattended HST with a Type IV home sleep monitoring device that measures at least 3 channels.",
+            "reasoning": "A clinical evaluation was done, but the sleep study type and channel count are not documented. The record cannot show the test was a qualifying PSG or HST."
+          },
+          {
+            "criterion_id": "240.4-C4",
+            "criterion_type": "documentation",
+            "status": "met",
+            "patient_quote": "Clinical evaluation completed by the treating physician, who ordered a sleep study furnished under physician supervision.",
+            "policy_quote": "The sleep test must have been previously ordered by the beneficiary’s treating physician and furnished under appropriate physician supervision.",
+            "reasoning": "The treating physician ordered the sleep test, and it was furnished under physician supervision."
+          },
+          {
+            "criterion_id": "240.4-C5",
+            "criterion_type": "requirement",
+            "status": "missing_evidence",
+            "patient_quote": "The referral letter states only that a sleep study on 2026-11-04 showed AHI 19 events per hour; the device type, number of channels and recording time are not documented.",
+            "policy_quote": "AHI or RDI greater than or equal to 15 events per hour",
+            "reasoning": "AHI 19 meets the 15/h threshold, but it is not documented that the value came from a qualifying test type. Whether the threshold is satisfied cannot be confirmed."
+          },
+          {
+            "criterion_id": "240.4-C6",
+            "criterion_type": "requirement",
+            "status": "missing_evidence",
+            "patient_quote": "the device type, number of channels and recording time are not documented.",
+            "policy_quote": "If the AHI or RDI is calculated based on less than 2 hours of continuous recorded sleep, the total number of recorded events to calculate the AHI or RDI during sleep testing must be at a minimum the number of events that would have been required in a 2-hour period.",
+            "reasoning": "The recording time is not documented. It is unknown whether the 2-hour rule applies or is satisfied."
+          },
+          {
+            "criterion_id": "240.4-C8",
+            "criterion_type": "ced",
+            "status": "not_applicable",
+            "patient_quote": "Not enrolled in any clinical study.",
+            "policy_quote": "A clinical study seeking Medicare payment for CPAP provided to a beneficiary who is an enrolled subject in that study must address one or more of the following questions",
+            "reasoning": "The patient is not enrolled in a clinical study."
+          },
+          {
+            "criterion_id": "240.4-X1",
+            "criterion_type": "exclusion",
+            "status": "missing_evidence",
+            "patient_quote": "the device type, number of channels and recording time are not documented.",
+            "policy_quote": "other diagnostic tests for the diagnosis of OSA, other than those noted above for prescribing CPAP, are not sufficient for the coverage of CPAP.",
+            "reasoning": "Because the test type is undocumented, the record cannot show whether a non-qualifying diagnostic test was used."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "Missing evidence: 240.4-C3 (A clinical evaluation was done, but the sleep study type and channel count are not documented. The record cannot show the test was a qualifying PSG or HST); 240.4-C5 (AHI 19 meets the 15/h threshold, but it is not documented that the value came from a qualifying test type. Whether the threshold is satisfied cannot be confirmed); 240.4-C6 (The recording time is not documented. It is unknown whether the 2-hour rule applies or is satisfied); 240.4-X1 (Because the test type is undocumented, the record cannot show whether a non-qualifying diagnostic test was used)"
+      }
+    },
+    {
+      "case_id": "cpap-010",
+      "gold": "needs_human_review",
+      "outcome": "needs_human_review",
+      "error": null,
+      "decision": {
+        "case_id": "cpap-010",
+        "outcome": "needs_human_review",
+        "criteria": [
+          {
+            "criterion_id": "240.4-C1",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "Clinical evaluation identified risk factors for obstructive sleep apnea, but no PSG or home sleep test has been performed.",
+            "policy_quote": "The use of CPAP is covered under Medicare when used in adult patients with OSA.",
+            "reasoning": "The patient is an adult, but OSA has not been diagnosed. Only risk factors were identified, and no confirmatory sleep test was done."
+          },
+          {
+            "criterion_id": "240.4-C2",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "Patient completed CPAP education with the supplier on 2026-09-16.",
+            "policy_quote": "The provider of CPAP must conduct education of the beneficiary prior to the use of the CPAP device to ensure that the beneficiary has been educated in the proper use of the device.",
+            "reasoning": "The supplier documented CPAP education before the device was used."
+          },
+          {
+            "criterion_id": "240.4-C3",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "Clinical evaluation identified risk factors for obstructive sleep apnea, but no PSG or home sleep test has been performed.",
+            "policy_quote": "A positive diagnosis of OSA for the coverage of CPAP must include a clinical evaluation and a positive:\nattended PSG performed in a sleep laboratory; or",
+            "reasoning": "A clinical evaluation was done, but there is no positive PSG or qualifying home sleep test."
+          },
+          {
+            "criterion_id": "240.4-C4",
+            "criterion_type": "documentation",
+            "status": "not_met",
+            "patient_quote": "no PSG or home sleep test has been performed",
+            "policy_quote": "The sleep test must have been previously ordered by the beneficiary’s treating physician and furnished under appropriate physician supervision.",
+            "reasoning": "No sleep test was ordered or furnished."
+          },
+          {
+            "criterion_id": "240.4-C5",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "no PSG or home sleep test has been performed",
+            "policy_quote": "An initial 12-week period of CPAP is covered in adult patients with OSA if either of the following criterion using the AHI or RDI are met:",
+            "reasoning": "With no sleep testing, there is no AHI or RDI to meet either threshold."
+          },
+          {
+            "criterion_id": "240.4-C6",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "If the AHI or RDI is calculated based on less than 2 hours of continuous recorded sleep, the total number of recorded events to calculate the AHI or RDI during sleep testing must be at a minimum the number of events that would have been required in a 2-hour period.",
+            "reasoning": "No sleep test was performed, so there is no recorded sleep duration to assess."
+          },
+          {
+            "criterion_id": "240.4-C8",
+            "criterion_type": "ced",
+            "status": "met",
+            "patient_quote": "She is enrolled as a subject in a clinical study comparing a clinical trial of CPAP with home sleep testing for identifying patients who will respond to CPAP.",
+            "policy_quote": "Medicare provides the following limited coverage for CPAP in adult beneficiaries who do not qualify for CPAP coverage based on criteria 1-7 above.",
+            "reasoning": "She does not qualify under criteria 1-7. She is enrolled in a study that compares a clinical trial of CPAP with home sleep testing, which addresses the first CED question."
+          },
+          {
+            "criterion_id": "240.4-X1",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "She is enrolled as a subject in a clinical study comparing a clinical trial of CPAP with home sleep testing for identifying patients who will respond to CPAP.",
+            "policy_quote": "other diagnostic tests for the diagnosis of OSA, other than those noted above for prescribing CPAP, are not sufficient for the coverage of CPAP.",
+            "reasoning": "The request does not rely on a non-qualifying diagnostic test. It rests on CED study enrollment, so the exclusion does not block coverage."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "CED coverage can't be verified by the agent: 240.4-C8 (She does not qualify under criteria 1-7. She is enrolled in a study that compares a clinical trial of CPAP with home sleep testing, which addresses the first CED question)"
+      }
+    },
+    {
+      "case_id": "home_oxygen-001",
+      "gold": "approve",
+      "outcome": "approve",
+      "error": null,
+      "decision": {
+        "case_id": "home_oxygen-001",
+        "outcome": "approve",
+        "criteria": [
+          {
+            "criterion_id": "240.2-C1",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "PaO2 52 mm Hg at rest, breathing room air.",
+            "policy_quote": "Oxygen therapy and oxygen equipment is covered in the home for acute or chronic conditions, short- or long- term, when the patient exhibits hypoxemia as defined below.",
+            "reasoning": "A PaO2 of 52 mm Hg at rest on room air meets the Group I definition of hypoxemia."
+          },
+          {
+            "criterion_id": "240.2-C2",
+            "criterion_type": "documentation",
+            "status": "met",
+            "patient_quote": "Arterial blood gas ordered and evaluated by the treating physician and performed by the hospital laboratory on 2026-11-07",
+            "policy_quote": "This prohibition does not extend to the results of blood gas tests conducted by a hospital certified to do such tests.",
+            "reasoning": "The treating physician ordered and evaluated the ABG, and a hospital laboratory performed it, not a DME supplier."
+          },
+          {
+            "criterion_id": "240.2-C3",
+            "criterion_type": "documentation",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "When the arterial blood gas and the oximetry studies are both used to document the need for home oxygen therapy and the results are conflicting, the arterial blood gas study is the preferred source of documenting medical need.",
+            "reasoning": "Only an arterial blood gas was used, so there are no conflicting oximetry results."
+          },
+          {
+            "criterion_id": "240.2-C4",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "performed by the hospital laboratory on 2026-11-07, one day before discharge",
+            "policy_quote": "For an inpatient hospital patient the time of need is within 2 days of discharge.",
+            "reasoning": "The qualifying test was done one day before discharge, which is within the 2-day window for inpatients."
+          },
+          {
+            "criterion_id": "240.2-C5",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "PaO2 52 mm Hg at rest, breathing room air.",
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg, or an arterial oxygen saturation at or below 88%, taken at rest, breathing room air;or",
+            "reasoning": "PaO2 52 mm Hg is at or below 55 mm Hg and was measured at rest on room air."
+          },
+          {
+            "criterion_id": "240.2-C6",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "In either of these cases, coverage is provided only for use of oxygen during sleep, and then only one type of unit will be covered.",
+            "reasoning": "The patient qualifies through the resting route (C5), so the sleep route does not apply."
+          },
+          {
+            "criterion_id": "240.2-C7",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg or an arterial oxygen saturation at or below 88%, taken during exercise",
+            "reasoning": "The patient qualifies through the resting route (C5), so the exercise route does not apply."
+          },
+          {
+            "criterion_id": "240.2-C8",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Group II: Coverage is available for patients whose arterial PO2 is 56-59 mm Hg or whose arterial blood oxygen saturation is 89%",
+            "reasoning": "The patient qualifies under Group I (C5), so the Group II route does not apply."
+          },
+          {
+            "criterion_id": "240.2-X1",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Angina pectoris in the absence of hypoxemia.",
+            "reasoning": "The patient has no angina and has documented hypoxemia, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-X2",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "PaO2 52 mm Hg at rest, breathing room air.",
+            "policy_quote": "Breathlessness without cor pulmonale or evidence of hypoxemia.",
+            "reasoning": "Hypoxemia is documented, so the exclusion for breathlessness without hypoxemia does not apply."
+          },
+          {
+            "criterion_id": "240.2-X3",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Severe peripheral vascular disease resulting in clinically evident desaturation in one or more extremities.",
+            "reasoning": "The notes state there is no peripheral vascular disease, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-X4",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Terminal illnesses unless they affect the ability to breathe.",
+            "reasoning": "The notes state there is no terminal illness, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-D1",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "The MAC may determine reasonable and necessary coverage of oxygen therapy and oxygen equipment in the home for patients who are not described in subsection B or precluded by subsection C of this NCD.",
+            "reasoning": "The patient is described in subsection B (Group I), so MAC discretion for other conditions is not needed."
+          },
+          {
+            "criterion_id": "240.2-D2",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "MACs may also allow beneficiaries who are mobile in the home and would benefit from the use of a portable oxygen system in the home to qualify for coverage of a portable oxygen system",
+            "reasoning": "Only a stationary concentrator is requested, not a portable system."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "All applicable criteria are met: 240.2-C1, 240.2-C4, 240.2-C5"
+      }
+    },
+    {
+      "case_id": "home_oxygen-002",
+      "gold": "approve",
+      "outcome": "approve",
+      "error": null,
+      "decision": {
+        "case_id": "home_oxygen-002",
+        "outcome": "approve",
+        "criteria": [
+          {
+            "criterion_id": "240.2-C1",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "SpO2 89% at rest, breathing room air. Echocardiogram on 2026-10-05 shows pulmonary hypertension with an estimated pulmonary artery systolic pressure of 52 mm Hg.",
+            "policy_quote": "Oxygen therapy and oxygen equipment is covered in the home for acute or chronic conditions, short- or long- term, when the patient exhibits hypoxemia as defined below.",
+            "reasoning": "The patient meets the Group II hypoxemia definition: a saturation of 89% with pulmonary hypertension on echocardiogram."
+          },
+          {
+            "criterion_id": "240.2-C2",
+            "criterion_type": "documentation",
+            "status": "met",
+            "patient_quote": "Pulse oximetry ordered and evaluated by the treating physician and performed under her supervision in clinic that day",
+            "policy_quote": "A measurement of arterial oxygen saturation obtained by ear or pulse oximetry, however, is also acceptable when ordered and evaluated by the treating practitioner and performed under his or her supervision",
+            "reasoning": "The treating physician ordered and evaluated the oximetry, and it was performed under her supervision in clinic, not by a DME supplier."
+          },
+          {
+            "criterion_id": "240.2-C3",
+            "criterion_type": "documentation",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "When the arterial blood gas and the oximetry studies are both used to document the need for home oxygen therapy and the results are conflicting, the arterial blood gas study is the preferred source of documenting medical need.",
+            "reasoning": "No arterial blood gas was performed, so there are no conflicting results to reconcile."
+          },
+          {
+            "criterion_id": "240.2-C4",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "seen in pulmonary clinic on 2026-10-12 for worsening dyspnea and ankle swelling. Pulse oximetry ordered and evaluated by the treating physician and performed under her supervision in clinic that day",
+            "policy_quote": "For those patients whose initial oxygen prescription does not originate during an inpatient hospital stay, the time of need is during the period when the treating practitioner notes signs and symptoms of illness that can be relieved by oxygen in the patient who is to be treated at home.",
+            "reasoning": "This is an outpatient prescription, and the test was done during the clinic visit where the physician documented symptoms that home oxygen is expected to relieve."
+          },
+          {
+            "criterion_id": "240.2-C5",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg, or an arterial oxygen saturation at or below 88%, taken at rest, breathing room air;or",
+            "reasoning": "The patient qualifies through the alternative Group II route (C8). Separately, the 89% resting saturation does not meet the 88% or lower threshold."
+          },
+          {
+            "criterion_id": "240.2-C6",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg, or an arterial oxygen saturation at or below 88%, taken during sleep",
+            "reasoning": "This alternative route is not needed because the patient qualifies under Group II (C8)."
+          },
+          {
+            "criterion_id": "240.2-C7",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg or an arterial oxygen saturation at or below 88%, taken during exercise",
+            "reasoning": "This alternative route is not needed because the patient qualifies under Group II (C8)."
+          },
+          {
+            "criterion_id": "240.2-C8",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "SpO2 89% at rest, breathing room air. Echocardiogram on 2026-10-05 shows pulmonary hypertension with an estimated pulmonary artery systolic pressure of 52 mm Hg.",
+            "policy_quote": "Coverage is available for patients whose arterial PO2 is 56-59 mm Hg or whose arterial blood oxygen saturation is 89%, if there is:\nDependent edema suggesting congestive heart failure; or,\nPulmonary hypertension or cor pulmonale, determined by measurement of pulmonary artery pressure, gated blood pool scan, echocardiogram",
+            "reasoning": "The saturation is exactly 89%, and pulmonary hypertension is documented by echocardiogram."
+          },
+          {
+            "criterion_id": "240.2-X1",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Angina pectoris in the absence of hypoxemia.",
+            "reasoning": "There is no angina, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-X2",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "SpO2 89% at rest, breathing room air. Echocardiogram on 2026-10-05 shows pulmonary hypertension",
+            "policy_quote": "Breathlessness without cor pulmonale or evidence of hypoxemia.",
+            "reasoning": "The breathlessness is accompanied by documented qualifying hypoxemia and pulmonary hypertension, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-X3",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Severe peripheral vascular disease resulting in clinically evident desaturation in one or more extremities.",
+            "reasoning": "There is no peripheral vascular disease, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-X4",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Terminal illnesses unless they affect the ability to breathe.",
+            "reasoning": "There is no terminal illness, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-D1",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "The MAC may determine reasonable and necessary coverage of oxygen therapy and oxygen equipment in the home for patients who are not described in subsection B or precluded by subsection C of this NCD.",
+            "reasoning": "The patient is described in subsection B (Group II), so the request does not rest on this discretionary provision."
+          },
+          {
+            "criterion_id": "240.2-D2",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "MACs may also allow beneficiaries who are mobile in the home and would benefit from the use of a portable oxygen system in the home to qualify for coverage of a portable oxygen system",
+            "reasoning": "Only a stationary concentrator is requested; no portable system is requested."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "All applicable criteria are met: 240.2-C1, 240.2-C4, 240.2-C8"
+      }
+    },
+    {
+      "case_id": "home_oxygen-003",
+      "gold": "approve",
+      "outcome": "approve",
+      "error": null,
+      "decision": {
+        "case_id": "home_oxygen-003",
+        "outcome": "approve",
+        "criteria": [
+          {
+            "criterion_id": "240.2-C1",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "Overnight oximetry ordered and evaluated by the treating physician and performed by an independent diagnostic testing facility on 2026-09-20 shows SpO2 at or below 86% for 74 minutes during sleep, breathing room air.",
+            "policy_quote": "Oxygen therapy and oxygen equipment is covered in the home for acute or chronic conditions, short- or long- term, when the patient exhibits hypoxemia as defined below.",
+            "reasoning": "The patient meets the Group I sleep-related hypoxemia definition (240.2-C6), so hypoxemia as defined is shown."
+          },
+          {
+            "criterion_id": "240.2-C2",
+            "criterion_type": "documentation",
+            "status": "met",
+            "patient_quote": "Overnight oximetry ordered and evaluated by the treating physician and performed by an independent diagnostic testing facility on 2026-09-20",
+            "policy_quote": "A measurement of arterial oxygen saturation obtained by ear or pulse oximetry, however, is also acceptable when ordered and evaluated by the treating practitioner and performed under his or her supervision or when performed by a qualified provider or supplier of laboratory services.",
+            "reasoning": "The qualifying oximetry was ordered and evaluated by the treating physician and performed by an independent diagnostic testing facility, not a DME supplier."
+          },
+          {
+            "criterion_id": "240.2-C3",
+            "criterion_type": "documentation",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "When the arterial blood gas and the oximetry studies are both used to document the need for home oxygen therapy and the results are conflicting, the arterial blood gas study is the preferred source of documenting medical need.",
+            "reasoning": "No arterial blood gas was performed, so there are no conflicting results to reconcile."
+          },
+          {
+            "criterion_id": "240.2-C4",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "75-year-old man with COPD reporting nocturnal restlessness and morning headaches, seen on 2026-09-14. ... The physician notes the nocturnal symptoms are expected to improve with oxygen at home.",
+            "policy_quote": "For those patients whose initial oxygen prescription does not originate during an inpatient hospital stay, the time of need is during the period when the treating practitioner notes signs and symptoms of illness that can be relieved by oxygen in the patient who is to be treated at home.",
+            "reasoning": "The overnight oximetry was done during the period of symptoms the physician expects oxygen at home to relieve."
+          },
+          {
+            "criterion_id": "240.2-C5",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg, or an arterial oxygen saturation at or below 88%, taken at rest, breathing room air;or",
+            "reasoning": "The patient qualifies through the sleep route (240.2-C6), so this alternative route is not applicable."
+          },
+          {
+            "criterion_id": "240.2-C6",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "Clinic pulse oximetry while awake at rest on room air: SpO2 92%. Overnight oximetry ordered and evaluated by the treating physician and performed by an independent diagnostic testing facility on 2026-09-20 shows SpO2 at or below 86% for 74 minutes during sleep, breathing room air.",
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg, or an arterial oxygen saturation at or below 88%, taken during sleep for a patient who demonstrates an arterial PO2 at or above 56 mm Hg, or an arterial oxygen saturation at or above 89%, while awake",
+            "reasoning": "Awake saturation is 92% (≥89%) and sleep saturation is ≤86% (≤88%). The request is a stationary unit for use during sleep only, which is consistent with this route."
+          },
+          {
+            "criterion_id": "240.2-C7",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg or an arterial oxygen saturation at or below 88%, taken during exercise [defined as either the functional performance of the patient or a formal exercise test], for a patient who demonstrates an arterial PO2 at or above 56 mm Hg, or an arterial oxygen saturation at or above 89%, during the day while at rest.",
+            "reasoning": "The patient qualifies through the sleep route, so the exercise route is not applicable."
+          },
+          {
+            "criterion_id": "240.2-C8",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Group II: Coverage is available for patients whose arterial PO2 is 56-59 mm Hg or whose arterial blood oxygen saturation is 89%, if there is:",
+            "reasoning": "The patient qualifies under Group I (240.2-C6), so Group II is not applicable."
+          },
+          {
+            "criterion_id": "240.2-X1",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Angina pectoris in the absence of hypoxemia.",
+            "reasoning": "There is no angina, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-X2",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "shows SpO2 at or below 86% for 74 minutes during sleep, breathing room air.",
+            "policy_quote": "Breathlessness without cor pulmonale or evidence of hypoxemia.",
+            "reasoning": "Hypoxemia is documented, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-X3",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Severe peripheral vascular disease resulting in clinically evident desaturation in one or more extremities.",
+            "reasoning": "There is no peripheral vascular disease, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-X4",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Terminal illnesses unless they affect the ability to breathe.",
+            "reasoning": "There is no terminal illness, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-D1",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "The MAC may determine reasonable and necessary coverage of oxygen therapy and oxygen equipment in the home for patients who are not described in subsection B or precluded by subsection C of this NCD.",
+            "reasoning": "The request rests on Group I criteria in subsection B, not on another condition."
+          },
+          {
+            "criterion_id": "240.2-D2",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "MACs may also allow beneficiaries who are mobile in the home and would benefit from the use of a portable oxygen system in the home to qualify for coverage of a portable oxygen system",
+            "reasoning": "Only a stationary concentrator for use during sleep is requested; no portable system."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "All applicable criteria are met: 240.2-C1, 240.2-C4, 240.2-C6"
+      }
+    },
+    {
+      "case_id": "home_oxygen-004",
+      "gold": "approve",
+      "outcome": "approve",
+      "error": null,
+      "decision": {
+        "case_id": "home_oxygen-004",
+        "outcome": "approve",
+        "criteria": [
+          {
+            "criterion_id": "240.2-C1",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "SpO2 89% at rest on room air, falling to 88% while walking on room air.",
+            "policy_quote": "Oxygen therapy and oxygen equipment is covered in the home for acute or chronic conditions, short- or long- term, when the patient exhibits hypoxemia as defined below.",
+            "reasoning": "The patient shows hypoxemia as defined by the Group I exercise route (88% during exertion on room air, 89% at rest)."
+          },
+          {
+            "criterion_id": "240.2-C2",
+            "criterion_type": "documentation",
+            "status": "met",
+            "patient_quote": "Pulse oximetry ordered and evaluated by the treating physician and performed under his supervision during a 6-minute walk test that day",
+            "policy_quote": "A measurement of arterial oxygen saturation obtained by ear or pulse oximetry, however, is also acceptable when ordered and evaluated by the treating practitioner and performed under his or her supervision",
+            "reasoning": "The oximetry was ordered, evaluated and supervised by the treating physician, not performed by a DME supplier."
+          },
+          {
+            "criterion_id": "240.2-C3",
+            "criterion_type": "documentation",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "When the arterial blood gas and the oximetry studies are both used to document the need for home oxygen therapy and the results are conflicting, the arterial blood gas study is the preferred source of documenting medical need.",
+            "reasoning": "No arterial blood gas was performed, so there are no conflicting results to reconcile."
+          },
+          {
+            "criterion_id": "240.2-C4",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "The physician notes that oxygen during exertion is expected to relieve her symptoms at home.",
+            "policy_quote": "For those patients whose initial oxygen prescription does not originate during an inpatient hospital stay, the time of need is during the period when the treating practitioner notes signs and symptoms of illness that can be relieved by oxygen in the patient who is to be treated at home.",
+            "reasoning": "This was an outpatient clinic test done while the physician documented symptoms expected to be relieved by home oxygen, so it was performed at the time of need."
+          },
+          {
+            "criterion_id": "240.2-C5",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg, or an arterial oxygen saturation at or below 88%, taken at rest, breathing room air;or",
+            "reasoning": "The patient qualifies through the exercise route (C7), so this alternative route is not applicable."
+          },
+          {
+            "criterion_id": "240.2-C6",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg, or an arterial oxygen saturation at or below 88%, taken during sleep for a patient who demonstrates an arterial PO2 at or above 56 mm Hg, or an arterial oxygen saturation at or above 89%, while awake",
+            "reasoning": "The patient qualifies through the exercise route (C7), so the sleep route is not applicable."
+          },
+          {
+            "criterion_id": "240.2-C7",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "SpO2 89% at rest on room air, falling to 88% while walking on room air. Repeated on 2 L/min oxygen, SpO2 during the walk stayed at 94%.",
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg or an arterial oxygen saturation at or below 88%, taken during exercise [defined as either the functional performance of the patient or a formal exercise test], for a patient who demonstrates an arterial PO2 at or above 56 mm Hg, or an arterial oxygen saturation at or above 89%, during the day while at rest. In this case, supplemental oxygen is provided for during exercise if the use of oxygen improves the hypoxemia that was demonstrated during exercise when the patient was breathing room air.",
+            "reasoning": "Exercise saturation of 88% on room air meets the at-or-below-88% threshold and resting saturation of 89% meets the at-or-above-89% threshold. Oxygen raised exercise saturation to 94%, showing improvement."
+          },
+          {
+            "criterion_id": "240.2-C8",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Group II: Coverage is available for patients whose arterial PO2 is 56-59 mm Hg or whose arterial blood oxygen saturation is 89%, if there is:",
+            "reasoning": "The patient qualifies through the Group I exercise route (C7), so Group II is not applicable."
+          },
+          {
+            "criterion_id": "240.2-X1",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Angina pectoris in the absence of hypoxemia.",
+            "reasoning": "The patient has no angina, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-X2",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "SpO2 89% at rest on room air, falling to 88% while walking on room air.",
+            "policy_quote": "Breathlessness without cor pulmonale or evidence of hypoxemia.",
+            "reasoning": "The patient's breathlessness is accompanied by documented exertional hypoxemia, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-X3",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Severe peripheral vascular disease resulting in clinically evident desaturation in one or more extremities.",
+            "reasoning": "The patient has no peripheral vascular disease, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-X4",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Terminal illnesses unless they affect the ability to breathe.",
+            "reasoning": "The patient has no terminal illness, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-D1",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "The MAC may determine reasonable and necessary coverage of oxygen therapy and oxygen equipment in the home for patients who are not described in subsection B or precluded by subsection C of this NCD.",
+            "reasoning": "The request rests on the Group I exercise criteria in subsection B, not on another condition."
+          },
+          {
+            "criterion_id": "240.2-D2",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "MACs may also allow beneficiaries who are mobile in the home and would benefit from the use of a portable oxygen system in the home to qualify for coverage of a portable oxygen system either (1) by itself, or, (2) to use in addition to a stationary oxygen system.",
+            "reasoning": "The request is for exertional oxygen under the national criteria and does not rest on this discretionary portable-system provision."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "All applicable criteria are met: 240.2-C1, 240.2-C4, 240.2-C7"
+      }
+    },
+    {
+      "case_id": "home_oxygen-005",
+      "gold": "deny",
+      "outcome": "deny",
+      "error": null,
+      "decision": {
+        "case_id": "home_oxygen-005",
+        "outcome": "deny",
+        "criteria": [
+          {
+            "criterion_id": "240.2-C1",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "an arterial blood gas run by the hospital laboratory showed PaO2 57 mm Hg with SaO2 90%. No dependent edema; echocardiogram on 2026-11-10 is normal with no pulmonary hypertension; hematocrit 45%.",
+            "policy_quote": "when the patient exhibits hypoxemia as defined below",
+            "reasoning": "The preferred ABG values do not meet Group I at rest. Group II fails because there is no edema, no pulmonary hypertension and hematocrit is only 45%."
+          },
+          {
+            "criterion_id": "240.2-C2",
+            "criterion_type": "documentation",
+            "status": "met",
+            "patient_quote": "Tests ordered and evaluated by the treating physician on the same morning",
+            "policy_quote": "Initial claims for oxygen therapy for hypoxemic patients must be based on the results of a clinical test that has been ordered and evaluated by the treating practitioner.",
+            "reasoning": "The treating physician ordered and evaluated the tests. The ABG was run by the hospital laboratory, not a DME supplier."
+          },
+          {
+            "criterion_id": "240.2-C3",
+            "criterion_type": "documentation",
+            "status": "met",
+            "patient_quote": "pulse oximetry in clinic showed SpO2 88%, while an arterial blood gas run by the hospital laboratory showed PaO2 57 mm Hg with SaO2 90%",
+            "policy_quote": "When the arterial blood gas and the oximetry studies are both used to document the need for home oxygen therapy and the results are conflicting, the arterial blood gas study is the preferred source of documenting medical need.",
+            "reasoning": "Oximetry (88%) and ABG (PaO2 57, SaO2 90%) conflict, so the ABG is used as the preferred source of documentation."
+          },
+          {
+            "criterion_id": "240.2-C4",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "seen on 2026-11-16 for fatigue and dyspnea. Tests ordered and evaluated by the treating physician on the same morning",
+            "policy_quote": "the time of need is during the period when the treating practitioner notes signs and symptoms of illness that can be relieved by oxygen in the patient who is to be treated at home",
+            "reasoning": "Testing was done during the outpatient visit at which the symptoms were noted."
+          },
+          {
+            "criterion_id": "240.2-C5",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "an arterial blood gas run by the hospital laboratory showed PaO2 57 mm Hg with SaO2 90%",
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg, or an arterial oxygen saturation at or below 88%, taken at rest, breathing room air",
+            "reasoning": "The preferred ABG shows PaO2 57 and SaO2 90%, both above the thresholds. The conflicting oximetry value of 88% is superseded by the ABG."
+          },
+          {
+            "criterion_id": "240.2-C6",
+            "criterion_type": "requirement",
+            "status": "missing_evidence",
+            "patient_quote": null,
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg, or an arterial oxygen saturation at or below 88%, taken during sleep",
+            "reasoning": "No sleep oxygen testing is recorded."
+          },
+          {
+            "criterion_id": "240.2-C7",
+            "criterion_type": "requirement",
+            "status": "missing_evidence",
+            "patient_quote": null,
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg or an arterial oxygen saturation at or below 88%, taken during exercise",
+            "reasoning": "No exercise oxygen testing is recorded."
+          },
+          {
+            "criterion_id": "240.2-C8",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "No dependent edema; echocardiogram on 2026-11-10 is normal with no pulmonary hypertension; hematocrit 45%.",
+            "policy_quote": "Coverage is available for patients whose arterial PO2 is 56-59 mm Hg or whose arterial blood oxygen saturation is 89%, if there is:\nDependent edema suggesting congestive heart failure; or,\nPulmonary hypertension or cor pulmonale",
+            "reasoning": "PaO2 57 falls in the 56-59 range, but none of the required qualifying conditions is present."
+          },
+          {
+            "criterion_id": "240.2-X1",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Angina pectoris in the absence of hypoxemia.",
+            "reasoning": "There is no angina, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-X2",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "arterial blood gas run by the hospital laboratory showed PaO2 57 mm Hg with SaO2 90%",
+            "policy_quote": "Breathlessness without cor pulmonale or evidence of hypoxemia.",
+            "reasoning": "Measured hypoxemia (PaO2 57) is present, though not at qualifying levels. The request is therefore not for breathlessness without evidence of hypoxemia."
+          },
+          {
+            "criterion_id": "240.2-X3",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Severe peripheral vascular disease resulting in clinically evident desaturation in one or more extremities.",
+            "reasoning": "There is no peripheral vascular disease, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-X4",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Terminal illnesses unless they affect the ability to breathe.",
+            "reasoning": "There is no terminal illness, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-D1",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "The MAC may determine reasonable and necessary coverage of oxygen therapy and oxygen equipment in the home for patients who are not described in subsection B or precluded by subsection C of this NCD.",
+            "reasoning": "The request does not rest on another condition. The patient simply misses the oxygen thresholds."
+          },
+          {
+            "criterion_id": "240.2-D2",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "MACs may also allow beneficiaries who are mobile in the home and would benefit from the use of a portable oxygen system in the home to qualify for coverage of a portable oxygen system",
+            "reasoning": "A stationary concentrator is requested, not a portable system."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "Not met: 240.2-C1 (The preferred ABG values do not meet Group I at rest. Group II fails because there is no edema, no pulmonary hypertension and hematocrit is only 45%); 240.2-C5 (The preferred ABG shows PaO2 57 and SaO2 90%, both above the thresholds. The conflicting oximetry value of 88% is superseded by the ABG); 240.2-C8 (PaO2 57 falls in the 56-59 range, but none of the required qualifying conditions is present)"
+      }
+    },
+    {
+      "case_id": "home_oxygen-006",
+      "gold": "deny",
+      "outcome": "deny",
+      "error": null,
+      "decision": {
+        "case_id": "home_oxygen-006",
+        "outcome": "deny",
+        "criteria": [
+          {
+            "criterion_id": "240.2-C1",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "The only oxygen test on file is a pulse oximetry reading of SpO2 86% at rest on room air, taken on 2026-10-03 by a technician from the DME supplier during the equipment delivery visit.",
+            "policy_quote": "when the patient exhibits hypoxemia as defined below.",
+            "reasoning": "The only reading comes from a DME supplier test, which does not qualify. Hypoxemia is therefore not established under Group I or Group II."
+          },
+          {
+            "criterion_id": "240.2-C2",
+            "criterion_type": "documentation",
+            "status": "not_met",
+            "patient_quote": "taken on 2026-10-03 by a technician from the DME supplier during the equipment delivery visit. No arterial blood gas or other oximetry was performed.",
+            "policy_quote": "A durable medical equipment (DME) supplier is not considered a qualified provider or supplier of laboratory services for purposes of this National Coverage Determination (NCD).",
+            "reasoning": "The only oximetry was done by the DME supplier, which the policy does not accept. No qualifying test was ordered and evaluated by the treating practitioner."
+          },
+          {
+            "criterion_id": "240.2-C3",
+            "criterion_type": "documentation",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "When the arterial blood gas and the oximetry studies are both used to document the need for home oxygen therapy and the results are conflicting, the arterial blood gas study is the preferred source of documenting medical need.",
+            "reasoning": "No arterial blood gas was performed, so there are no conflicting results to resolve."
+          },
+          {
+            "criterion_id": "240.2-C4",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "No arterial blood gas or other oximetry was performed.",
+            "policy_quote": "Required qualifying arterial blood gas or oximetry studies must be performed at the time of need.",
+            "reasoning": "No qualifying study exists, because the only reading was done by the DME supplier. The timing requirement therefore cannot be satisfied."
+          },
+          {
+            "criterion_id": "240.2-C5",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "The only oxygen test on file is a pulse oximetry reading of SpO2 86% at rest on room air, taken on 2026-10-03 by a technician from the DME supplier during the equipment delivery visit.",
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg, or an arterial oxygen saturation at or below 88%, taken at rest, breathing room air;or",
+            "reasoning": "The 86% value comes from a non-qualifying DME supplier test, so it cannot satisfy the threshold."
+          },
+          {
+            "criterion_id": "240.2-C6",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "No arterial blood gas or other oximetry was performed.",
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg, or an arterial oxygen saturation at or below 88%, taken during sleep",
+            "reasoning": "No sleep oximetry or blood gas was performed. This route is not satisfied."
+          },
+          {
+            "criterion_id": "240.2-C7",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "No arterial blood gas or other oximetry was performed.",
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg or an arterial oxygen saturation at or below 88%, taken during exercise",
+            "reasoning": "No exercise oximetry or blood gas was performed. This route is not satisfied."
+          },
+          {
+            "criterion_id": "240.2-C8",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "The only oxygen test on file is a pulse oximetry reading of SpO2 86% at rest on room air, taken on 2026-10-03 by a technician from the DME supplier during the equipment delivery visit.",
+            "policy_quote": "Group II: Coverage is available for patients whose arterial PO2 is 56-59 mm Hg or whose arterial blood oxygen saturation is 89%",
+            "reasoning": "The only value is 86%, not 89%, and it comes from a non-qualifying test."
+          },
+          {
+            "criterion_id": "240.2-X1",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Angina pectoris in the absence of hypoxemia.",
+            "reasoning": "The patient has no angina, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-X2",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "pulse oximetry reading of SpO2 86% at rest on room air",
+            "policy_quote": "Breathlessness without cor pulmonale or evidence of hypoxemia.",
+            "reasoning": "There is evidence of hypoxemia (86%), even though the test does not qualify for documentation. The exclusion for breathlessness without hypoxemia does not appear to apply."
+          },
+          {
+            "criterion_id": "240.2-X3",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Severe peripheral vascular disease resulting in clinically evident desaturation in one or more extremities.",
+            "reasoning": "The patient has no peripheral vascular disease, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-X4",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Terminal illnesses unless they affect the ability to breathe.",
+            "reasoning": "The patient has no terminal illness, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-D1",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "The MAC may determine reasonable and necessary coverage of oxygen therapy and oxygen equipment in the home for patients who are not described in subsection B or precluded by subsection C of this NCD.",
+            "reasoning": "The request rests on COPD hypoxemia, not on another condition."
+          },
+          {
+            "criterion_id": "240.2-D2",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "MACs may also allow beneficiaries who are mobile in the home and would benefit from the use of a portable oxygen system in the home to qualify for coverage of a portable oxygen system",
+            "reasoning": "A stationary concentrator is requested, not a portable system."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "Not met: 240.2-C1 (The only reading comes from a DME supplier test, which does not qualify. Hypoxemia is therefore not established under Group I or Group II); 240.2-C2 (The only oximetry was done by the DME supplier, which the policy does not accept. No qualifying test was ordered and evaluated by the treating practitioner); 240.2-C4 (No qualifying study exists, because the only reading was done by the DME supplier. The timing requirement therefore cannot be satisfied); 240.2-C5 (The 86% value comes from a non-qualifying DME supplier test, so it cannot satisfy the threshold); 240.2-C6 (No sleep oximetry or blood gas was performed. This route is not satisfied); 240.2-C7 (No exercise oximetry or blood gas was performed. This route is not satisfied); 240.2-C8 (The only value is 86%, not 89%, and it comes from a non-qualifying test)"
+      }
+    },
+    {
+      "case_id": "home_oxygen-007",
+      "gold": "deny",
+      "outcome": "deny",
+      "error": null,
+      "decision": {
+        "case_id": "home_oxygen-007",
+        "outcome": "deny",
+        "criteria": [
+          {
+            "criterion_id": "240.2-C1",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "no oxygen test was repeated before discharge",
+            "policy_quote": "Oxygen therapy and oxygen equipment is covered in the home for acute or chronic conditions, short- or long- term, when the patient exhibits hypoxemia as defined below.",
+            "reasoning": "The only test was done 6 days before discharge, so it is not a qualifying test. Hypoxemia as defined by the policy is not shown by a qualifying study."
+          },
+          {
+            "criterion_id": "240.2-C2",
+            "criterion_type": "documentation",
+            "status": "met",
+            "patient_quote": "Arterial blood gas ordered and evaluated by the treating physician and performed by the hospital laboratory on 2026-08-05",
+            "policy_quote": "Initial claims for oxygen therapy for hypoxemic patients must be based on the results of a clinical test that has been ordered and evaluated by the treating practitioner.",
+            "reasoning": "The ABG was ordered and evaluated by the treating physician and performed by the hospital laboratory, not a DME supplier."
+          },
+          {
+            "criterion_id": "240.2-C3",
+            "criterion_type": "documentation",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "When the arterial blood gas and the oximetry studies are both used to document the need for home oxygen therapy and the results are conflicting, the arterial blood gas study is the preferred source of documenting medical need.",
+            "reasoning": "Only an arterial blood gas was performed, so there are no conflicting results."
+          },
+          {
+            "criterion_id": "240.2-C4",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "performed by the hospital laboratory on 2026-08-05 showed PaO2 54 mm Hg at rest, breathing room air. He improved and was discharged on 2026-08-11; no oxygen test was repeated before discharge.",
+            "policy_quote": "For an inpatient hospital patient the time of need is within 2 days of discharge.",
+            "reasoning": "The ABG was done 6 days before discharge, outside the 2-day window, and no test was repeated."
+          },
+          {
+            "criterion_id": "240.2-C5",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "showed PaO2 54 mm Hg at rest, breathing room air",
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg, or an arterial oxygen saturation at or below 88%, taken at rest, breathing room air;or",
+            "reasoning": "The PaO2 of 54 would meet the threshold, but it comes from a test outside the time of need. A non-qualifying test cannot satisfy the threshold."
+          },
+          {
+            "criterion_id": "240.2-C6",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg, or an arterial oxygen saturation at or below 88%, taken during sleep",
+            "reasoning": "No sleep oxygen testing was done, and the request does not rest on this route."
+          },
+          {
+            "criterion_id": "240.2-C7",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg or an arterial oxygen saturation at or below 88%, taken during exercise",
+            "reasoning": "No exercise oxygen testing was done, and the request does not rest on this route."
+          },
+          {
+            "criterion_id": "240.2-C8",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "showed PaO2 54 mm Hg at rest, breathing room air",
+            "policy_quote": "Group II: Coverage is available for patients whose arterial PO2 is 56-59 mm Hg or whose arterial blood oxygen saturation is 89%",
+            "reasoning": "The only PaO2 is 54, outside the 56-59 range, and it comes from a non-qualifying test."
+          },
+          {
+            "criterion_id": "240.2-X1",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Angina pectoris in the absence of hypoxemia.",
+            "reasoning": "The patient has no angina, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-X2",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "showed PaO2 54 mm Hg at rest, breathing room air",
+            "policy_quote": "Breathlessness without cor pulmonale or evidence of hypoxemia.",
+            "reasoning": "The request is not for breathlessness alone, and the record contains evidence of hypoxemia."
+          },
+          {
+            "criterion_id": "240.2-X3",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Severe peripheral vascular disease resulting in clinically evident desaturation in one or more extremities.",
+            "reasoning": "There is no peripheral vascular disease, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-X4",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Terminal illnesses unless they affect the ability to breathe.",
+            "reasoning": "There is no terminal illness, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-D1",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "The MAC may determine reasonable and necessary coverage of oxygen therapy and oxygen equipment in the home for patients who are not described in subsection B or precluded by subsection C of this NCD.",
+            "reasoning": "The request rests on hypoxemia from COPD and pneumonia, not on another condition."
+          },
+          {
+            "criterion_id": "240.2-D2",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "MACs may also allow beneficiaries who are mobile in the home and would benefit from the use of a portable oxygen system in the home to qualify for coverage of a portable oxygen system",
+            "reasoning": "Only a stationary concentrator is requested, not a portable system."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "Not met: 240.2-C1 (The only test was done 6 days before discharge, so it is not a qualifying test. Hypoxemia as defined by the policy is not shown by a qualifying study); 240.2-C4 (The ABG was done 6 days before discharge, outside the 2-day window, and no test was repeated); 240.2-C5 (The PaO2 of 54 would meet the threshold, but it comes from a test outside the time of need. A non-qualifying test cannot satisfy the threshold); 240.2-C8 (The only PaO2 is 54, outside the 56-59 range, and it comes from a non-qualifying test)"
+      }
+    },
+    {
+      "case_id": "home_oxygen-008",
+      "gold": "deny",
+      "outcome": "deny",
+      "error": null,
+      "decision": {
+        "case_id": "home_oxygen-008",
+        "outcome": "deny",
+        "criteria": [
+          {
+            "criterion_id": "240.2-C1",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "showed SpO2 96% at rest on room air and 94% during a 6-minute walk",
+            "policy_quote": "Oxygen therapy and oxygen equipment is covered in the home for acute or chronic conditions, short- or long- term, when the patient exhibits hypoxemia as defined below.",
+            "reasoning": "Saturations of 96% at rest and 94% with exercise do not meet the Group I or Group II definitions of hypoxemia."
+          },
+          {
+            "criterion_id": "240.2-C2",
+            "criterion_type": "documentation",
+            "status": "met",
+            "patient_quote": "Pulse oximetry ordered and evaluated by the treating physician and performed under his supervision that day",
+            "policy_quote": "A measurement of arterial oxygen saturation obtained by ear or pulse oximetry, however, is also acceptable when ordered and evaluated by the treating practitioner and performed under his or her supervision",
+            "reasoning": "The treating physician ordered and evaluated the oximetry, and it was performed under his supervision. It was not a DME supplier test."
+          },
+          {
+            "criterion_id": "240.2-C3",
+            "criterion_type": "documentation",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "When the arterial blood gas and the oximetry studies are both used to document the need for home oxygen therapy and the results are conflicting, the arterial blood gas study is the preferred source of documenting medical need.",
+            "reasoning": "No arterial blood gas was performed, so there is no conflict between studies."
+          },
+          {
+            "criterion_id": "240.2-C4",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "64-year-old woman seen on 2026-09-22 for episodes of breathlessness. Pulse oximetry ordered and evaluated by the treating physician and performed under his supervision that day",
+            "policy_quote": "the time of need is during the period when the treating practitioner notes signs and symptoms of illness that can be relieved by oxygen in the patient who is to be treated at home.",
+            "reasoning": "Testing was done on the visit date when the physician documented the symptoms, so its timing matches the time of need. The results themselves do not qualify."
+          },
+          {
+            "criterion_id": "240.2-C5",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "SpO2 96% at rest on room air",
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg, or an arterial oxygen saturation at or below 88%, taken at rest, breathing room air;or",
+            "reasoning": "Resting room-air saturation of 96% is above the 88% threshold."
+          },
+          {
+            "criterion_id": "240.2-C6",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg, or an arterial oxygen saturation at or below 88%, taken during sleep for a patient who demonstrates an arterial PO2 at or above 56 mm Hg, or an arterial oxygen saturation at or above 89%, while awake",
+            "reasoning": "No sleep oximetry was performed, and the request is not based on nocturnal hypoxemia."
+          },
+          {
+            "criterion_id": "240.2-C7",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "94% during a 6-minute walk",
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg or an arterial oxygen saturation at or below 88%, taken during exercise",
+            "reasoning": "Exercise saturation of 94% is above the 88% threshold."
+          },
+          {
+            "criterion_id": "240.2-C8",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "SpO2 96% at rest on room air and 94% during a 6-minute walk. Echocardiogram on 2026-09-15 is normal, with no sign of cor pulmonale.",
+            "policy_quote": "Group II: Coverage is available for patients whose arterial PO2 is 56-59 mm Hg or whose arterial blood oxygen saturation is 89%",
+            "reasoning": "Saturation is not 89%, and the echocardiogram shows no cor pulmonale, so Group II is not met."
+          },
+          {
+            "criterion_id": "240.2-X1",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Angina pectoris in the absence of hypoxemia.",
+            "reasoning": "The patient has no angina, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-X2",
+            "criterion_type": "exclusion",
+            "status": "not_met",
+            "patient_quote": "The physician requests intermittent home oxygen to relieve the breathlessness.",
+            "policy_quote": "Breathlessness without cor pulmonale or evidence of hypoxemia. Although intermittent oxygen use is sometimes prescribed to relieve this condition, it is potentially harmful and psychologically addicting; or,",
+            "reasoning": "Intermittent oxygen is requested for breathlessness, with normal saturations and no cor pulmonale on echo. This exclusion applies."
+          },
+          {
+            "criterion_id": "240.2-X3",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Severe peripheral vascular disease resulting in clinically evident desaturation in one or more extremities.",
+            "reasoning": "The patient has no peripheral vascular disease, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-X4",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Terminal illnesses unless they affect the ability to breathe.",
+            "reasoning": "The patient has no terminal illness, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-D1",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "The MAC may determine reasonable and necessary coverage of oxygen therapy and oxygen equipment in the home for patients who are not described in subsection B or precluded by subsection C of this NCD.",
+            "reasoning": "The request does not rest on another qualifying condition; the patient simply misses the oxygen thresholds. She is also precluded by subsection C."
+          },
+          {
+            "criterion_id": "240.2-D2",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "MACs may also allow beneficiaries who are mobile in the home and would benefit from the use of a portable oxygen system in the home to qualify for coverage of a portable oxygen system",
+            "reasoning": "No portable oxygen system is requested."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "Not met: 240.2-C1 (Saturations of 96% at rest and 94% with exercise do not meet the Group I or Group II definitions of hypoxemia); 240.2-C5 (Resting room-air saturation of 96% is above the 88% threshold); 240.2-C7 (Exercise saturation of 94% is above the 88% threshold); 240.2-C8 (Saturation is not 89%, and the echocardiogram shows no cor pulmonale, so Group II is not met); 240.2-X2 (Intermittent oxygen is requested for breathlessness, with normal saturations and no cor pulmonale on echo. This exclusion applies)"
+      }
+    },
+    {
+      "case_id": "home_oxygen-009",
+      "gold": "needs_human_review",
+      "outcome": "needs_human_review",
+      "error": null,
+      "decision": {
+        "case_id": "home_oxygen-009",
+        "outcome": "needs_human_review",
+        "criteria": [
+          {
+            "criterion_id": "240.2-C1",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "Arterial blood gas ordered and evaluated by the treating physician and performed by the hospital laboratory that day showed PaO2 53 mm Hg at rest, breathing room air.",
+            "policy_quote": "Oxygen therapy and oxygen equipment is covered in the home for acute or chronic conditions, short- or long- term, when the patient exhibits hypoxemia as defined below.",
+            "reasoning": "A resting room-air PaO2 of 53 mm Hg meets the Group I hypoxemia definition."
+          },
+          {
+            "criterion_id": "240.2-C2",
+            "criterion_type": "documentation",
+            "status": "met",
+            "patient_quote": "Arterial blood gas ordered and evaluated by the treating physician and performed by the hospital laboratory that day",
+            "policy_quote": "Initial claims for oxygen therapy for hypoxemic patients must be based on the results of a clinical test that has been ordered and evaluated by the treating practitioner.",
+            "reasoning": "The treating physician ordered and evaluated the ABG. A hospital laboratory, not a DME supplier, performed it."
+          },
+          {
+            "criterion_id": "240.2-C3",
+            "criterion_type": "documentation",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "When the arterial blood gas and the oximetry studies are both used to document the need for home oxygen therapy and the results are conflicting, the arterial blood gas study is the preferred source of documenting medical need.",
+            "reasoning": "Only an ABG was performed, so there are no conflicting oximetry results."
+          },
+          {
+            "criterion_id": "240.2-C4",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "The physician notes oxygen is expected to relieve his dyspnea at home.",
+            "policy_quote": "the time of need is during the period when the treating practitioner notes signs and symptoms of illness that can be relieved by oxygen in the patient who is to be treated at home.",
+            "reasoning": "The ABG was done at the outpatient visit where the physician documented dyspnea that oxygen is expected to relieve at home."
+          },
+          {
+            "criterion_id": "240.2-C5",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "showed PaO2 53 mm Hg at rest, breathing room air",
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg, or an arterial oxygen saturation at or below 88%, taken at rest, breathing room air;or",
+            "reasoning": "A PaO2 of 53 mm Hg at rest on room air is at or below 55 mm Hg."
+          },
+          {
+            "criterion_id": "240.2-C6",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "taken during sleep for a patient who demonstrates an arterial PO2 at or above 56 mm Hg, or an arterial oxygen saturation at or above 89%, while awake",
+            "reasoning": "The patient qualifies through the resting route (C5), so this alternative route does not apply."
+          },
+          {
+            "criterion_id": "240.2-C7",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "taken during exercise [defined as either the functional performance of the patient or a formal exercise test], for a patient who demonstrates an arterial PO2 at or above 56 mm Hg",
+            "reasoning": "The patient qualifies through the resting route (C5), so this alternative route does not apply."
+          },
+          {
+            "criterion_id": "240.2-C8",
+            "criterion_type": "requirement",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "Group II: Coverage is available for patients whose arterial PO2 is 56-59 mm Hg or whose arterial blood oxygen saturation is 89%",
+            "reasoning": "The patient qualifies under Group I (C5), so this alternative route does not apply."
+          },
+          {
+            "criterion_id": "240.2-X1",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Angina pectoris in the absence of hypoxemia.",
+            "reasoning": "The patient has no angina and has documented hypoxemia, so the exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-X2",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "showed PaO2 53 mm Hg at rest, breathing room air",
+            "policy_quote": "Breathlessness without cor pulmonale or evidence of hypoxemia.",
+            "reasoning": "Hypoxemia is documented, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-X3",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Severe peripheral vascular disease resulting in clinically evident desaturation in one or more extremities.",
+            "reasoning": "The notes record no peripheral vascular disease, so the exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-X4",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Terminal illnesses unless they affect the ability to breathe.",
+            "reasoning": "The notes record no terminal illness, so the exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-D1",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "The MAC may determine reasonable and necessary coverage of oxygen therapy and oxygen equipment in the home for patients who are not described in subsection B or precluded by subsection C of this NCD.",
+            "reasoning": "The patient is described in subsection B, and the request does not rest on another condition."
+          },
+          {
+            "criterion_id": "240.2-D2",
+            "criterion_type": "discretionary",
+            "status": "met",
+            "patient_quote": "He walks independently around his two-storey house throughout the day, and a stationary concentrator plus a portable oxygen system for use in the home are requested.",
+            "policy_quote": "MACs may also allow beneficiaries who are mobile in the home and would benefit from the use of a portable oxygen system in the home to qualify for coverage of a portable oxygen system either (1) by itself, or, (2) to use in addition to a stationary oxygen system.",
+            "reasoning": "A portable system is requested in addition to a stationary unit for a patient who is mobile in the home, so this provision applies and is supported."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "The MAC decides: 240.2-D2 (A portable system is requested in addition to a stationary unit for a patient who is mobile in the home, so this provision applies and is supported)"
+      }
+    },
+    {
+      "case_id": "home_oxygen-010",
+      "gold": "needs_human_review",
+      "outcome": "deny",
+      "error": null,
+      "decision": {
+        "case_id": "home_oxygen-010",
+        "outcome": "deny",
+        "criteria": [
+          {
+            "criterion_id": "240.2-C1",
+            "criterion_type": "requirement",
+            "status": "missing_evidence",
+            "patient_quote": "The physician's note records pulse oximetry of SpO2 86%, ordered and read by the physician, but does not say whether the reading was taken at rest, during exertion or sleep, or whether she was breathing room air or supplemental oxygen.",
+            "policy_quote": "when the patient exhibits hypoxemia as defined below",
+            "reasoning": "SpO2 86% is low, but without the testing conditions it cannot be confirmed as hypoxemia defined in Group I or Group II."
+          },
+          {
+            "criterion_id": "240.2-C2",
+            "criterion_type": "documentation",
+            "status": "met",
+            "patient_quote": "The physician's note records pulse oximetry of SpO2 86%, ordered and read by the physician",
+            "policy_quote": "A measurement of arterial oxygen saturation obtained by ear or pulse oximetry, however, is also acceptable when ordered and evaluated by the treating practitioner and performed under his or her supervision",
+            "reasoning": "The pulse oximetry was ordered and read by the treating physician during her home visit, not by a DME supplier."
+          },
+          {
+            "criterion_id": "240.2-C3",
+            "criterion_type": "documentation",
+            "status": "not_applicable",
+            "patient_quote": "No arterial blood gas is on file.",
+            "policy_quote": "When the arterial blood gas and the oximetry studies are both used to document the need for home oxygen therapy and the results are conflicting, the arterial blood gas study is the preferred source of documenting medical need.",
+            "reasoning": "Only oximetry is on file, so there is no conflict between an ABG and oximetry to resolve."
+          },
+          {
+            "criterion_id": "240.2-C4",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "seen at home by her treating physician on 2026-10-14 for dyspnea and leg swelling",
+            "policy_quote": "the time of need is during the period when the treating practitioner notes signs and symptoms of illness that can be relieved by oxygen in the patient who is to be treated at home",
+            "reasoning": "The test was taken during the outpatient visit at which the physician noted dyspnea, which is a symptom oxygen may relieve."
+          },
+          {
+            "criterion_id": "240.2-C5",
+            "criterion_type": "requirement",
+            "status": "missing_evidence",
+            "patient_quote": "does not say whether the reading was taken at rest, during exertion or sleep, or whether she was breathing room air or supplemental oxygen",
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg, or an arterial oxygen saturation at or below 88%, taken at rest, breathing room air;or",
+            "reasoning": "86% is at or below 88%, but the record does not show that the reading was taken at rest on room air."
+          },
+          {
+            "criterion_id": "240.2-C6",
+            "criterion_type": "requirement",
+            "status": "missing_evidence",
+            "patient_quote": "does not say whether the reading was taken at rest, during exertion or sleep",
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg, or an arterial oxygen saturation at or below 88%, taken during sleep for a patient who demonstrates an arterial PO2 at or above 56 mm Hg, or an arterial oxygen saturation at or above 89%, while awake",
+            "reasoning": "There is no documentation of a sleep reading or of a qualifying awake reading."
+          },
+          {
+            "criterion_id": "240.2-C7",
+            "criterion_type": "requirement",
+            "status": "missing_evidence",
+            "patient_quote": "does not say whether the reading was taken at rest, during exertion or sleep",
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg or an arterial oxygen saturation at or below 88%, taken during exercise [defined as either the functional performance of the patient or a formal exercise test]",
+            "reasoning": "There is no documentation of an exercise reading, a resting reading of 89% or higher, or improvement on oxygen."
+          },
+          {
+            "criterion_id": "240.2-C8",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "The physician's note records pulse oximetry of SpO2 86%",
+            "policy_quote": "Group II: Coverage is available for patients whose arterial PO2 is 56-59 mm Hg or whose arterial blood oxygen saturation is 89%",
+            "reasoning": "The only recorded saturation is 86%, which is not the 89% that Group II requires, and its testing conditions are unknown."
+          },
+          {
+            "criterion_id": "240.2-X1",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Angina pectoris in the absence of hypoxemia.",
+            "reasoning": "The patient has no angina, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-X2",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "The physician's note records pulse oximetry of SpO2 86%",
+            "policy_quote": "Breathlessness without cor pulmonale or evidence of hypoxemia.",
+            "reasoning": "The dyspnea is accompanied by a low SpO2 reading, which is evidence of hypoxemia, so the request does not rest on breathlessness alone."
+          },
+          {
+            "criterion_id": "240.2-X3",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Severe peripheral vascular disease resulting in clinically evident desaturation in one or more extremities.",
+            "reasoning": "The patient has no peripheral vascular disease, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-X4",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Terminal illnesses unless they affect the ability to breathe.",
+            "reasoning": "The patient has no terminal illness, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-D1",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "The MAC may determine reasonable and necessary coverage of oxygen therapy and oxygen equipment in the home for patients who are not described in subsection B or precluded by subsection C of this NCD.",
+            "reasoning": "The request rests on hypoxemia under the standard criteria, not on another condition."
+          },
+          {
+            "criterion_id": "240.2-D2",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "MACs may also allow beneficiaries who are mobile in the home and would benefit from the use of a portable oxygen system in the home to qualify for coverage of a portable oxygen system",
+            "reasoning": "A stationary concentrator is requested, not a portable system."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "Not met: 240.2-C8 (The only recorded saturation is 86%, which is not the 89% that Group II requires, and its testing conditions are unknown)"
+      }
+    },
+    {
+      "case_id": "home_oxygen-011",
+      "gold": "needs_human_review",
+      "outcome": "needs_human_review",
+      "error": null,
+      "decision": {
+        "case_id": "home_oxygen-011",
+        "outcome": "needs_human_review",
+        "criteria": [
+          {
+            "criterion_id": "240.2-C1",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "PaO2 61 mm Hg with SaO2 91% at rest, breathing room air; overnight oximetry and a 6-minute walk test the same week did not fall to 88% or below",
+            "policy_quote": "when the patient exhibits hypoxemia as defined below",
+            "reasoning": "None of her resting, sleep or exercise values meet the Group I or Group II hypoxemia definitions."
+          },
+          {
+            "criterion_id": "240.2-C2",
+            "criterion_type": "documentation",
+            "status": "met",
+            "patient_quote": "Arterial blood gas ordered and evaluated by the treating physician and performed by the hospital laboratory on 2026-11-24",
+            "policy_quote": "Initial claims for oxygen therapy for hypoxemic patients must be based on the results of a clinical test that has been ordered and evaluated by the treating practitioner.",
+            "reasoning": "The ABG was ordered and evaluated by the treating physician and performed by a hospital laboratory, not a DME supplier."
+          },
+          {
+            "criterion_id": "240.2-C3",
+            "criterion_type": "documentation",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "When the arterial blood gas and the oximetry studies are both used to document the need for home oxygen therapy and the results are conflicting, the arterial blood gas study is the preferred source of documenting medical need.",
+            "reasoning": "The ABG and oximetry results do not conflict; all are non-qualifying."
+          },
+          {
+            "criterion_id": "240.2-C4",
+            "criterion_type": "requirement",
+            "status": "met",
+            "patient_quote": "Arterial blood gas ordered and evaluated by the treating physician and performed by the hospital laboratory on 2026-11-24",
+            "policy_quote": "the time of need is during the period when the treating practitioner notes signs and symptoms of illness that can be relieved by oxygen in the patient who is to be treated at home.",
+            "reasoning": "The outpatient ABG was performed three days before the request, during the period of worsening right heart strain noted by the physician."
+          },
+          {
+            "criterion_id": "240.2-C5",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "PaO2 61 mm Hg with SaO2 91% at rest, breathing room air",
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg, or an arterial oxygen saturation at or below 88%, taken at rest, breathing room air",
+            "reasoning": "Resting room-air PaO2 61 mm Hg and SaO2 91% are above the Group I thresholds."
+          },
+          {
+            "criterion_id": "240.2-C6",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "overnight oximetry and a 6-minute walk test the same week did not fall to 88% or below",
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg, or an arterial oxygen saturation at or below 88%, taken during sleep",
+            "reasoning": "Overnight oximetry was performed and did not reach 88% or below."
+          },
+          {
+            "criterion_id": "240.2-C7",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "overnight oximetry and a 6-minute walk test the same week did not fall to 88% or below",
+            "policy_quote": "An arterial PO2 at or below 55 mm Hg or an arterial oxygen saturation at or below 88%, taken during exercise",
+            "reasoning": "The 6-minute walk test did not show desaturation to 88% or below."
+          },
+          {
+            "criterion_id": "240.2-C8",
+            "criterion_type": "requirement",
+            "status": "not_met",
+            "patient_quote": "PaO2 61 mm Hg with SaO2 91% at rest, breathing room air",
+            "policy_quote": "Group II: Coverage is available for patients whose arterial PO2 is 56-59 mm Hg or whose arterial blood oxygen saturation is 89%",
+            "reasoning": "Although she has catheter-proven pulmonary hypertension, PaO2 61 and SaO2 91% fall outside the Group II range."
+          },
+          {
+            "criterion_id": "240.2-X1",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Angina pectoris in the absence of hypoxemia.",
+            "reasoning": "No angina is documented, so this exclusion does not apply."
+          },
+          {
+            "criterion_id": "240.2-X2",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "Right heart catheterization on 2026-06-10 showed a mean pulmonary artery pressure of 48 mm Hg.",
+            "policy_quote": "Breathlessness without cor pulmonale or evidence of hypoxemia.",
+            "reasoning": "The request is not for breathlessness alone; she has documented pulmonary hypertension with right heart strain."
+          },
+          {
+            "criterion_id": "240.2-X3",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Severe peripheral vascular disease resulting in clinically evident desaturation in one or more extremities.",
+            "reasoning": "No peripheral vascular disease is documented."
+          },
+          {
+            "criterion_id": "240.2-X4",
+            "criterion_type": "exclusion",
+            "status": "met",
+            "patient_quote": "No history of angina, peripheral vascular disease or terminal illness.",
+            "policy_quote": "Terminal illnesses unless they affect the ability to breathe.",
+            "reasoning": "No terminal illness is documented."
+          },
+          {
+            "criterion_id": "240.2-D1",
+            "criterion_type": "discretionary",
+            "status": "met",
+            "patient_quote": "The physician's letter asks the MAC to cover home oxygen for her pulmonary arterial hypertension, citing worsening right heart strain, although she does not meet the Group I or Group II criteria.",
+            "policy_quote": "The MAC may determine reasonable and necessary coverage of oxygen therapy and oxygen equipment in the home for patients who are not described in subsection B or precluded by subsection C of this NCD.",
+            "reasoning": "The request rests on another condition (PAH); she is not described in subsection B nor precluded by subsection C, so it falls to MAC discretion."
+          },
+          {
+            "criterion_id": "240.2-D2",
+            "criterion_type": "discretionary",
+            "status": "not_applicable",
+            "patient_quote": null,
+            "policy_quote": "MACs may also allow beneficiaries who are mobile in the home and would benefit from the use of a portable oxygen system in the home to qualify for coverage of a portable oxygen system",
+            "reasoning": "Only a stationary concentrator is requested."
+          }
+        ],
+        "confidence": 0.5,
+        "rationale": "The MAC decides: 240.2-D1 (The request rests on another condition (PAH); she is not described in subsection B nor precluded by subsection C, so it falls to MAC discretion)"
+      }
+    }
+  ]
+}

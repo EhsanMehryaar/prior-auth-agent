@@ -33,8 +33,10 @@ The full roadmap is in [prior_auth_agent_plan.md](prior_auth_agent_plan.md).
 
 ## Status
 
-Week 3 in progress: the linear graph (extract_facts, retrieve_policy, check_criteria, decide)
-is wired and tested with a fake LLM. The real LLM client is next.
+Week 3 done: the linear graph (extract_facts, retrieve_policy, check_criteria, decide) runs on all
+31 synthetic cases with Claude. First baseline: 30/31 outcomes match the gold labels
+([report](evals/reports/week3_baseline.json)). This is one run on cases the prompts were written
+alongside, so it is not a held-out accuracy figure. The full eval harness comes in Week 7.
 
 ## Setup
 
@@ -46,6 +48,7 @@ cp .env.example .env   # then fill in your keys
 uv run python -m src.retrieval.ingest   # rebuild data/policies/chunks.jsonl
 uv run python -m src.retrieval.vector   # optional: build the local Chroma index
 uv run pytest
+uv run python -m src.agent.run cpap-001   # calls the Claude API; --all runs every case
 ```
 
 The first Chroma build downloads its local embedding model (about 80 MB).

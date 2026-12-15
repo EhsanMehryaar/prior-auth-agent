@@ -5,7 +5,7 @@ import json
 import pytest
 
 from src.agent.graph import build_graph
-from src.agent.run import CASES, all_case_ids, gold_outcome, load_request, run_cases
+from src.agent.run import CASES, all_case_ids, gold_outcome, load_request, run_cases, summarize
 from src.schemas import Case, CriteriaFindings, CriterionFinding, Decision, ExtractedFacts
 
 
@@ -75,5 +75,7 @@ def test_run_cases_reports_crashes_and_keeps_going(capsys):
             raise RuntimeError("boom")
         return findings
 
-    assert run_cases(build_graph(GoldLLM(fail_on_cpap)), ["cpap-001", "home_oxygen-011"]) == (1, 1)
-    assert "1/2 ran without crashing, 1/2 match" in capsys.readouterr().out
+    results = run_cases(build_graph(GoldLLM(fail_on_cpap)), ["cpap-001", "home_oxygen-011"])
+    assert summarize(results) == {"cases": 2, "crashes": 1, "outcome_matches": 1}
+    assert "boom" in results[0]["error"]
+    assert "CRASHED" in capsys.readouterr().out
