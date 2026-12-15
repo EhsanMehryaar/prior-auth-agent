@@ -96,12 +96,23 @@ Week 7 (in progress): an eval harness, a regression gate in CI and optional trac
 whether each quote is word for word and supports its claim (graded by a second Claude model), policy search recall@5,
 calls, time and cost per case, and a tag for every mistake. Each answer from Claude is recorded. CI replays the
 recording through the current code with no API key, and fails if a number drops below [evals/gate.json](evals/gate.json)
-or if a prompt, policy or case changed without a new run. The first recorded run is still to come, so the gate fails until then.
+or if a prompt, policy or case changed without a new run.
+
+First run on all 100 cases, Sonnet 5.5, one run ([report](evals/reports/week7_first_run.md)). The 69 held-out cases were
+new to the agent, and nothing was tuned on them first. Claude wrote them and Ehsan approved the labels.
+
+| Matching gold | 31 dev cases | 69 held-out cases |
+|---|---|---|
+| Outcomes before the critic | 28 | 64 |
+| Outcomes after the critic | 31 | 67 |
+| Criterion statuses | 306 of 324 | 658 of 707 |
+| Citations that support the claim, graded by Opus 5.5 | 201 of 216 | 458 of 494 |
+
+The two misses: bariatric_surgery-029 was denied although its only possible co-morbidity is still being tested, and no
+person would have seen it. home_oxygen-026 got a wrong approval, but the judge gave it 4% confidence, so it paused for a
+person. The gate allows no silent wrong decision, so **it currently fails** on the first one.
 
 With Langfuse keys in `.env`, every run is traced: steps, prompts, answers, tokens and cost.
-
-69 more cases are drafted in [data/cases/drafts](data/cases/drafts/README.md) and wait for review. Once approved they
-are the held-out set.
 
 ## Setup
 

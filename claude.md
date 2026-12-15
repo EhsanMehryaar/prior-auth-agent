@@ -36,4 +36,4 @@ a policy citation for every criterion. Roadmap: @docs/PLAN.md
   Pass `durability="sync"` to `invoke`/`stream` when a run must survive a kill.
 - Changing a prompt, policy, case, schema or decided outcome makes the recorded answers in evals/recordings/ out of
   date, so the CI gate fails until evals are run again.
-- data/cases/drafts/ holds unreviewed cases. Don't run the agent on them or tune prompts on them.
+- Only the first 31 gold cases may be used for tuning (DEV_CASES in evals/metrics.py). The other 69 are held out.
