@@ -46,8 +46,8 @@ judge → [confident]  → final_decision
 - **Core:** Python, LangGraph, Pydantic, one LLM API (Claude; Sonnet 5.5 is the default model, decided by Ehsan 2026-12-15)
 - **Retrieval:** Chroma or pgvector, rank_bm25, a reranker (a cross-encoder or Cohere)
 - **Observability:** Langfuse
-- **App:** FastAPI (backend), Streamlit (reviewer UI)
-- **Engineering:** pytest, GitHub Actions (CI + eval gate), Docker
+- **App:** Streamlit (reviewer UI), hosted on Streamlit Community Cloud
+- **Engineering:** pytest, GitHub Actions (CI + eval gate)
 
 ---
 
@@ -60,7 +60,6 @@ prior-auth-agent/
   src/agent/            # graph.py, nodes/, state.py, prompts/
   src/retrieval/        # ingest.py, hybrid.py, rerank.py
   src/schemas/          # Pydantic models: Case, Criterion, Decision
-  src/api/              # FastAPI
   app/                  # Streamlit reviewer UI
   evals/                # run_evals.py, metrics.py, reports/
   tests/
