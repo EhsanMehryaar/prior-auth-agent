@@ -15,7 +15,7 @@ from src.agent.llm import ENV_FILE, StructuredLLM
 from src.schemas import CriterionResult, Decision, HumanReview, PriorAuthRequest
 from src.schemas.decision import ced_in_play, discretionary_in_play, excused_routes, hard_failures
 
-SAVED_RUN = Path(__file__).resolve().parents[1] / "evals" / "reports" / "week5_critic.json"
+SAVED_RUN = Path(__file__).resolve().parents[1] / "evals" / "reports" / "week6_sonnet.json"
 
 
 @dataclass(frozen=True)

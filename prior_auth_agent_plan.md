@@ -102,7 +102,7 @@ These come from how the policies were chunked in Week 1. Each criterion result c
 - [x] Week 3: Linear graph runs on all cases (31/31 ran; outcomes matching gold: 30/31 at first, 31/31 after the oxygen route rule)
 - [ ] Week 4: Hybrid retrieval + reranking + Streamlit UI, deployed (search and UI built 2026-12-15; deployment still to do)
 - [x] Week 5: Critic/judge loop + human-in-the-loop checkpoint (outcomes before and after the critic: Sonnet 27 to 31, Opus 31 to 31; pause and resume tested with a simulated low confidence)
-- [ ] Week 6: Retries, output repair, step limits, fault injection
+- [x] Week 6: Retries, output repair, step limits, fault injection (all 31 cases survive the injected faults; Sonnet run 31/31)
 - [ ] Week 7: Eval harness + Langfuse tracing + CI regression gate (~100 cases)
 - [ ] Week 8: README, blog post, demo video
 

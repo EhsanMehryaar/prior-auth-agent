@@ -73,7 +73,7 @@ did. Confidence never fell below 0.80, so the low-confidence pause has only been
 The critic follows the same written rules as the first check, and the cases were written alongside those rules, so
 these are not held-out figures.
 
-Week 6 (full evaluation run still to do): the agent recovers from failures, or hands the case to a person.
+Week 6: the agent recovers from failures, or hands the case to a person.
 
 | What goes wrong | What happens |
 |---|---|
@@ -85,6 +85,10 @@ Week 6 (full evaluation run still to do): the agent recovers from failures, or h
 
 [tests/test_faults.py](tests/test_faults.py) injects these faults under the real client, with Claude faked. With
 temporary faults, all 31 cases still reach the gold outcome. With a lasting one, all 31 pause and none is decided.
+
+The full run on Sonnet 5.5, now the default model, still matches all 31 gold outcomes (28 before the critic) and
+302 of 324 criterion statuses ([report](evals/reports/week6_sonnet.json)). It needed 0 retries and 0 repairs, so
+the recovery paths are proven only by the injected faults.
 
 ## Setup
 
