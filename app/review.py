@@ -9,6 +9,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from langgraph.types import Command
 
+from src.agent import tracing
 from src.agent.checkpoint import open_checkpoints
 from src.agent.graph import build_graph, thread
 from src.agent.llm import ENV_FILE, StructuredLLM
@@ -84,7 +85,9 @@ def stream_run(llm: StructuredLLM, request: PriorAuthRequest, resume: bool = Fal
     Starts over and replaces the case's earlier run, unless resume is set: then an
     interrupted run continues after its last finished step.
     """
-    with open_checkpoints() as saver:
+    tracing.turn_on()
+    trace = tracing.observe("prior-auth case", "agent", metadata={"case_id": request.case_id})
+    with trace, open_checkpoints() as saver:
         if not resume:
             saver.delete_thread(request.case_id)
         for update in build_graph(llm, saver).stream(

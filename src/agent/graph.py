@@ -29,6 +29,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
 from pydantic import ValidationError
 
+from src.agent import tracing
 from src.agent.checkpoint import serializer
 from src.agent.decide import make_decision, pause_reasons, route
 from src.agent.llm import StepFailed, StructuredLLM, describe
@@ -212,10 +213,13 @@ def build_graph(llm: StructuredLLM | None, checkpointer: BaseCheckpointSaver | N
 
         def run(state: AgentState) -> dict:
             ask = Asker(llm, MAX_CALLS - state.get("calls", 0))
-            try:
-                update = node(state, ask)
-            except StepFailed as e:
-                update = {"failure": StepFailure(step=node.__name__, reason=str(e))}
+            with tracing.observe(node.__name__) as span:
+                try:
+                    update = node(state, ask)
+                except StepFailed as e:
+                    update = {"failure": StepFailure(step=node.__name__, reason=str(e))}
+                    span.update(level="ERROR", status_message=str(e))
+                span.update(output=update, metadata={"calls": ask.calls, "repairs": ask.repairs})
             return {**update, "calls": ask.calls, "repairs": [f"{node.__name__}: {r}" for r in ask.repairs]}
 
         run.__name__ = node.__name__

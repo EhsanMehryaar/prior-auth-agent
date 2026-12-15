@@ -13,6 +13,7 @@ from typing import TypeVar
 
 from pydantic import BaseModel
 
+from src.agent import tracing, usage
 from src.agent.llm import BadAnswer, Repair, StepFailed, StructuredLLM, describe
 
 T = TypeVar("T", bound=BaseModel)
@@ -40,7 +41,7 @@ class Asker:
                 raise StepFailed(f"This case reached its limit of {MAX_CALLS} calls to Claude.")
             self.calls += 1
             try:
-                answer = self.llm.complete(system, user, schema, repair)
+                answer = self._complete(system, user, schema, repair)
                 try:
                     check(answer)
                 except ValueError as e:
@@ -52,3 +53,25 @@ class Asker:
                 self.repairs.append(str(e))
                 # A cut-off or empty answer has nothing to fix, so ask again from the start.
                 repair = Repair(e.answer, REPAIR_PROMPT.read_text().replace("{problem}", str(e))) if e.answer else None
+
+    def _complete(self, system: str, user: str, schema: type[T], repair: Repair | None) -> T:
+        """One call, traced with its prompt, answer, tokens and cost."""
+        prompt = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+        if repair:
+            prompt += [{"role": "assistant", "content": repair.answer}, {"role": "user", "content": repair.message}]
+        with tracing.observe(schema.__name__, "generation", input=prompt) as generation, usage.collect() as calls:
+            try:
+                answer = self.llm.complete(system, user, schema, repair)
+                generation.update(output=answer.model_dump(mode="json"))
+                return answer
+            except BadAnswer as e:
+                generation.update(output=e.answer, level="WARNING", status_message=str(e))
+                raise
+            finally:
+                for call in calls:  # at most one
+                    generation.update(
+                        model=call.model,
+                        usage_details={"input": call.input_tokens, "output": call.output_tokens},
+                        cost_details={"total": call.cost} if call.cost is not None else None,
+                        metadata={"seconds": call.seconds, "retries": call.retries},
+                    )

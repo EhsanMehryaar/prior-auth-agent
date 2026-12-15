@@ -2,6 +2,7 @@
 
 import os
 import threading
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol, TypeVar
@@ -10,6 +11,8 @@ import anthropic
 from anthropic.types.beta import BetaMessage
 from dotenv import load_dotenv
 from pydantic import BaseModel, ValidationError
+
+from src.agent import usage
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -27,6 +30,10 @@ MAX_WAIT = 60.0  # if the server asks for a longer wait than this, stop retrying
 
 class StepFailed(Exception):
     """A step gave up for good. The message is shown to the reviewer."""
+
+
+class Declined(StepFailed):
+    """Claude refused to answer, which says something about the agent, unlike an outage."""
 
 
 class BadAnswer(Exception):
@@ -70,6 +77,7 @@ class ClaudeLLM:
         messages = [{"role": "user", "content": user}]
         if repair:
             messages += [{"role": "assistant", "content": repair.answer}, {"role": "user", "content": repair.message}]
+        started = time.monotonic()
         try:
             # create, not parse: parse raises on a malformed answer and loses its text and token counts.
             raw = self.client.beta.messages.with_raw_response.create(
@@ -98,13 +106,22 @@ class ClaudeLLM:
             raise StepFailed(f"Claude's service kept failing, even after retries ({e.status_code}).") from e
         if not isinstance(response, BetaMessage) or not response.usage:
             raise BadAnswer("the reply did not come from Claude")  # such as a proxy's error page
+        usage.note(
+            usage.Call(
+                model=response.model,
+                input_tokens=response.usage.input_tokens,
+                output_tokens=response.usage.output_tokens,
+                seconds=round(time.monotonic() - started, 2),
+                retries=raw.retries_taken,
+            )
+        )
         with self._lock:
             self.retries += raw.retries_taken
             self.input_tokens += response.usage.input_tokens
             self.output_tokens += response.usage.output_tokens
             self.models[response.model] = self.models.get(response.model, 0) + 1
         if response.stop_reason == "refusal":
-            raise StepFailed("Claude declined to answer this step.")
+            raise Declined("Claude declined to answer this step.")
         if response.stop_reason != "end_turn":
             raise BadAnswer(f"the answer was cut off (stop_reason: {response.stop_reason})")
         answer = next((b.text for b in reversed(response.content) if b.type == "text"), "")

@@ -12,6 +12,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from src.agent import tracing, usage
 from src.agent.decide import route
 from src.agent.graph import build_graph, thread, why_paused
 from src.agent.llm import EFFORT, MODEL, get_llm
@@ -40,6 +41,28 @@ def gold_statuses(case_id: str) -> dict[str, str]:
 
 
 def run_case(graph, case_id: str) -> dict:
+    """Run one case, adding what it took (see usage.py) and tracing it if tracing is on."""
+    with tracing.observe("prior-auth case", "agent", metadata={"case_id": case_id}) as trace, usage.collect() as calls:
+        result = _run_case(graph, case_id)
+        trace.update(
+            input=load_request(case_id).model_dump(mode="json"),
+            output={k: result.get(k) for k in ("outcome", "paused", "pause_reasons", "failure", "error")},
+        )
+        trace.score_trace(
+            name="outcome_matches_gold", value=float(result["outcome"] == result["gold"]), data_type="BOOLEAN"
+        )
+    return {
+        **result,
+        "input_tokens": sum(c.input_tokens for c in calls),
+        "output_tokens": sum(c.output_tokens for c in calls),
+        "seconds": round(sum(c.seconds for c in calls), 1),  # spent waiting for Claude
+        "cost": usage.total_cost(calls),
+        "models": sorted({c.model for c in calls}),
+        "retries": sum(c.retries for c in calls),
+    }
+
+
+def _run_case(graph, case_id: str) -> dict:
     """Run one case up to its end or its pause. A crash is recorded, not raised, so one bad case doesn't hide the rest.
 
     outcome is the agent's own decision. paused says whether a person would have to decide.
@@ -139,7 +162,9 @@ def main() -> int:
         llm = get_llm(args.model)
     except RuntimeError as e:
         parser.error(str(e))
+    tracing.turn_on()
     results = run_cases(build_graph(llm), known if args.all else args.case_ids)
+    tracing.turn_off()
     summary = {
         **summarize(results),
         "models": llm.models,
