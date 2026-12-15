@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from src.agent.graph import build_graph
-from src.agent.llm import EFFORT, get_llm
+from src.agent.llm import EFFORT, MODEL, get_llm
 from src.schemas import PriorAuthRequest
 
 CASES = Path(__file__).resolve().parents[2] / "data" / "cases"
@@ -72,6 +72,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("case_ids", nargs="*")
     parser.add_argument("--all", action="store_true", help="run every case in data/cases/")
+    parser.add_argument("--model", default=MODEL, help=f"Claude model id (default: {MODEL})")
     parser.add_argument("--out", type=Path, help="save the summary and every decision as JSON")
     args = parser.parse_args()
     if args.all == bool(args.case_ids):
@@ -81,7 +82,7 @@ def main() -> int:
     if unknown:
         parser.error(f"unknown case ids: {', '.join(unknown)}")
     try:
-        llm = get_llm()
+        llm = get_llm(args.model)
     except RuntimeError as e:
         parser.error(str(e))
     results = run_cases(build_graph(llm), known if args.all else args.case_ids)

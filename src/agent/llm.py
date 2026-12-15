@@ -26,8 +26,9 @@ class StructuredLLM(Protocol):
 class ClaudeLLM:
     """Claude with structured output. Counts tokens and which models answered, across threads."""
 
-    def __init__(self, client: anthropic.Anthropic):
+    def __init__(self, client: anthropic.Anthropic, model: str = MODEL):
         self.client = client
+        self.model = model
         self.input_tokens = 0
         self.output_tokens = 0
         self.models: dict[str, int] = {}
@@ -35,7 +36,7 @@ class ClaudeLLM:
 
     def complete(self, system: str, user: str, schema: type[T]) -> T:
         response = self.client.beta.messages.parse(
-            model=MODEL,
+            model=self.model,
             max_tokens=MAX_TOKENS,
             system=system,
             messages=[{"role": "user", "content": user}],
@@ -54,8 +55,8 @@ class ClaudeLLM:
         return response.parsed_output
 
 
-def get_llm() -> ClaudeLLM:
+def get_llm(model: str = MODEL) -> ClaudeLLM:
     load_dotenv(ENV_FILE)
     if not os.environ.get("ANTHROPIC_API_KEY"):
         raise RuntimeError("ANTHROPIC_API_KEY is not set. Copy .env.example to .env and fill it in.")
-    return ClaudeLLM(anthropic.Anthropic())
+    return ClaudeLLM(anthropic.Anthropic(), model)
