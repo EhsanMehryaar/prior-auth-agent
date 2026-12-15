@@ -12,11 +12,11 @@ The rules are the routing rules in prior_auth_agent_plan.md, checked in this ord
 4. Everything met or not applicable, with at least one requirement met: approve.
 """
 
-from src.schemas import CriterionResult, Decision, Outcome
+from src.schemas import CriterionResult, CriticIssue, Decision, Outcome
 from src.schemas.decision import ced_in_play, discretionary_in_play, excused_routes, hard_failures
 
-# Placeholder: real confidence scores come with the judge in Week 5.
-PLACEHOLDER_CONFIDENCE = 0.5
+# Below this, a person decides. Chosen before any eval run, not tuned on the gold cases.
+MIN_CONFIDENCE = 0.7
 
 
 def _list(criteria: list[CriterionResult]) -> str:
@@ -54,12 +54,25 @@ def route(criteria: list[CriterionResult]) -> tuple[Outcome, str]:
     return "approve", "All applicable criteria are met: " + ", ".join(c.criterion_id for c in met)
 
 
-def make_decision(case_id: str, criteria: list[CriterionResult]) -> Decision:
+def make_decision(case_id: str, criteria: list[CriterionResult], confidence: float) -> Decision:
     outcome, rationale = route(criteria)
     return Decision(
         case_id=case_id,
         outcome=outcome,
         criteria=criteria,
-        confidence=PLACEHOLDER_CONFIDENCE,
+        confidence=confidence,
         rationale=rationale,
     )
+
+
+def pause_reasons(decision: Decision, open_issues: list[CriticIssue]) -> list[str]:
+    """Why a person has to decide this case. Empty means the agent may close it."""
+    reasons = []
+    if decision.outcome == "needs_human_review":
+        reasons.append(decision.rationale)
+    if open_issues:
+        ids = ", ".join(sorted({i.criterion_id for i in open_issues}))
+        reasons.append(f"The critic still disagrees on {ids}.")
+    if decision.confidence < MIN_CONFIDENCE:
+        reasons.append(f"Confidence is {decision.confidence:.0%}, below the {MIN_CONFIDENCE:.0%} limit.")
+    return reasons

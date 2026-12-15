@@ -12,7 +12,8 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from src.agent.graph import build_graph
+from src.agent.decide import pause_reasons, route
+from src.agent.graph import build_graph, thread
 from src.agent.llm import EFFORT, MODEL, get_llm
 from src.schemas import PriorAuthRequest
 
@@ -33,14 +34,34 @@ def gold_outcome(case_id: str) -> str:
     return json.loads((CASES / f"{case_id}.gold.json").read_text())["outcome"]
 
 
+def gold_statuses(case_id: str) -> dict[str, str]:
+    criteria = json.loads((CASES / f"{case_id}.gold.json").read_text())["criteria"]
+    return {c["criterion_id"]: c["status"] for c in criteria}
+
+
 def run_case(graph, case_id: str) -> dict:
-    """Run one case. A crash is recorded, not raised, so one bad case doesn't hide the rest."""
+    """Run one case up to its end or its pause. A crash is recorded, not raised, so one bad case doesn't hide the rest.
+
+    outcome is the agent's own decision. paused says whether a person would have to decide.
+    """
     result = {"case_id": case_id, "gold": gold_outcome(case_id), "outcome": None, "error": None, "decision": None}
     try:
-        decision = graph.invoke({"request": load_request(case_id)})["decision"]
+        state = graph.invoke({"request": load_request(case_id)}, thread(case_id))
     except Exception as e:
         return {**result, "error": f"{type(e).__name__}: {e}"}
-    return {**result, "outcome": decision.outcome, "decision": decision.model_dump(mode="json")}
+    decision = state["decision"]
+    return {
+        **result,
+        "outcome": decision.outcome,
+        "outcome_before_critic": route(state["first_criteria"])[0],
+        "paused": "final" not in state,
+        "pause_reasons": pause_reasons(decision, state["reviews"][-1].issues),
+        "revisions": len(state["reviews"]) - 1,
+        "reviews": [r.model_dump(mode="json") for r in state["reviews"]],
+        "judgement": state["judgement"].model_dump(mode="json"),
+        "first_statuses": {c.criterion_id: c.status for c in state["first_criteria"]},
+        "decision": decision.model_dump(mode="json"),
+    }
 
 
 def run_cases(graph, case_ids: list[str], workers: int = 4) -> list[dict]:
@@ -54,17 +75,40 @@ def run_cases(graph, case_ids: list[str], workers: int = 4) -> list[dict]:
             else:
                 mark = "ok  " if r["outcome"] == r["gold"] else "DIFF"
                 print(
-                    f"{r['case_id']:24} {mark} {r['outcome']:20} gold: {r['gold']:20} {r['decision']['rationale']}",
+                    f"{r['case_id']:24} {mark} {r['outcome']:20} gold: {r['gold']:20} "
+                    f"confidence: {r['decision']['confidence']:.2f}  revisions: {r['revisions']}  "
+                    f"{'paused' if r['paused'] else 'closed'}",
                     flush=True,
                 )
     return results
 
 
+def _status_matches(results: list[dict], statuses) -> int:
+    """Criterion statuses that match the gold labels, where statuses(result) gives the agent's."""
+    return sum(
+        statuses(r).get(criterion_id) == status
+        for r in results
+        for criterion_id, status in gold_statuses(r["case_id"]).items()
+    )
+
+
 def summarize(results: list[dict]) -> dict:
+    ran = [r for r in results if r["error"] is None]
     return {
         "cases": len(results),
-        "crashes": sum(r["error"] is not None for r in results),
-        "outcome_matches": sum(r["outcome"] == r["gold"] for r in results),
+        "crashes": len(results) - len(ran),
+        "outcome_matches": sum(r["outcome"] == r["gold"] for r in ran),
+        "outcome_matches_before_critic": sum(r["outcome_before_critic"] == r["gold"] for r in ran),
+        "statuses": sum(len(gold_statuses(r["case_id"])) for r in results),
+        "status_matches": _status_matches(
+            ran, lambda r: {c["criterion_id"]: c["status"] for c in r["decision"]["criteria"]}
+        ),
+        "status_matches_before_critic": _status_matches(ran, lambda r: r["first_statuses"]),
+        "revised_cases": sum(r["revisions"] > 0 for r in ran),
+        "paused": sum(r["paused"] for r in ran),
+        # The two ways pausing can go wrong: closing a wrong decision, or stopping a clear-cut case.
+        "closed_wrong": sum(not r["paused"] and r["outcome"] != r["gold"] for r in ran),
+        "paused_without_need": sum(r["paused"] and r["gold"] != "needs_human_review" for r in ran),
     }
 
 

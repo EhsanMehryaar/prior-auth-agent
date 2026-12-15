@@ -6,6 +6,8 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
+from src.agent.checkpoint import open_checkpoints
+from src.agent.quotes import quote_in_policy, quote_in_record
 from src.agent.run import CASES, all_case_ids, load_request
 from src.retrieval.ingest import load_chunks
 from src.schemas import Decision
@@ -19,6 +21,12 @@ import review  # noqa: E402
 
 def _gold(case_id) -> Decision:
     return Decision.model_validate_json((CASES / f"{case_id}.gold.json").read_text())
+
+
+@pytest.fixture(autouse=True)
+def checkpoints(monkeypatch, tmp_path):
+    """Keep test runs out of the real checkpoint file."""
+    monkeypatch.setattr(review, "open_checkpoints", lambda: open_checkpoints(tmp_path / "runs.sqlite"))
 
 
 @pytest.fixture
@@ -54,8 +62,28 @@ def _click_run(monkeypatch, llm):
 
 def test_live_run_replaces_the_saved_result(monkeypatch):
     at = _click_run(monkeypatch, GoldLLM())
-    assert any("Live run from this session" in c.value for c in at.caption)
-    assert at.success[0].value == "**Approve**"
+    assert any("Live run." in c.value for c in at.caption)
+    assert [b.value for b in at.success] == ["**Closed by the agent: approve**", "**Approve**"]
+
+
+def _button(at, label):
+    return next(b for b in at.button if b.label == label)
+
+
+def test_a_low_confidence_case_pauses_and_the_reviewer_closes_it(monkeypatch):
+    at = _click_run(monkeypatch, GoldLLM(confidence=0.4))
+    assert any("Paused" in m.value for m in at.markdown)
+    assert any("Confidence is 40%" in t.value for t in at.text)
+
+    _button(at, "Approve").click().run()
+    assert at.error[0].value == "Add a short reason first."
+
+    note = next(t for t in at.text_input if t.label == "Why?")
+    note.set_value("Checked the sleep study.")
+    _button(at, "Approve").click().run()
+    assert not at.exception
+    assert at.success[0].value == "**Closed by a reviewer: approve**"
+    assert any("Checked the sleep study." in t.value for t in at.text)
 
 
 def test_failed_live_run_says_so_and_keeps_the_saved_result(monkeypatch):
@@ -98,8 +126,8 @@ def test_drivers_explain_every_outcome(case_id):
 
 def test_quote_checks():
     request = load_request("cpap-001")
-    assert review.quote_in_record("AHI 11 events\n per hour", request)
-    assert not review.quote_in_record("AHI 12 events per hour", request)
+    assert quote_in_record("AHI 11 events\n per hour", request)
+    assert not quote_in_record("AHI 12 events per hour", request)
     chunk = load_chunks()[0]
-    assert review.quote_in_policy(chunk.text[:80], chunk)
-    assert not review.quote_in_policy("made up", chunk)
+    assert quote_in_policy(chunk.text[:80], chunk)
+    assert not quote_in_policy("made up", chunk)

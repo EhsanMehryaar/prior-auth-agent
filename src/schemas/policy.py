@@ -3,7 +3,7 @@
 from datetime import date
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, HttpUrl
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, field_serializer
 
 # requirement: the patient must meet it.  exclusion: rules coverage out.
 # documentation: what the record must show.  definition: how terms and readings are defined.
@@ -26,6 +26,10 @@ class PolicyChunk(BaseModel):
     source_url: HttpUrl
     effective_date: date
     text: str = Field(min_length=1)
+
+    @field_serializer("source_url")
+    def _url_as_text(self, url: HttpUrl) -> str:
+        return str(url)  # checkpoints can't store a URL object
 
     @property
     def search_text(self) -> str:

@@ -11,6 +11,7 @@ from src.schemas.case import (
 )
 from src.schemas.decision import CriteriaFindings, CriterionFinding, CriterionResult, CriterionStatus, Decision, Outcome
 from src.schemas.policy import CriterionType, PolicyChunk
+from src.schemas.review import CriticIssue, CriticReview, FinalDecision, FinalOutcome, HumanReview, Judgement
 
 __all__ = [
     "Case",
@@ -19,10 +20,16 @@ __all__ = [
     "CriterionResult",
     "CriterionStatus",
     "CriterionType",
+    "CriticIssue",
+    "CriticReview",
     "Decision",
     "Demographics",
     "Diagnosis",
     "ExtractedFacts",
+    "FinalDecision",
+    "FinalOutcome",
+    "HumanReview",
+    "Judgement",
     "Measurement",
     "Outcome",
     "PolicyChunk",

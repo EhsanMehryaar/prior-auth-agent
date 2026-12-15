@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from src.agent.decide import make_decision, route
-from src.schemas import CriterionResult, Decision
+from src.agent.decide import MIN_CONFIDENCE, make_decision, pause_reasons, route
+from src.schemas import CriterionResult, CriticIssue, Decision
 
 CASES = Path(__file__).resolve().parents[1] / "data" / "cases"
 GOLD_IDS = sorted(p.name.removesuffix(".gold.json") for p in CASES.glob("*.gold.json"))
@@ -32,7 +32,7 @@ MET = _result("240.2-C2", "requirement", "met")
 @pytest.mark.parametrize("case_id", GOLD_IDS)
 def test_rules_turn_gold_criteria_into_the_gold_outcome(case_id):
     gold = _gold(case_id)
-    assert make_decision(case_id, gold.criteria).outcome == gold.outcome
+    assert make_decision(case_id, gold.criteria, 0.9).outcome == gold.outcome
 
 
 @pytest.mark.parametrize("criterion_type", ["requirement", "exclusion", "documentation"])
@@ -107,7 +107,7 @@ def _routes(c5, c6, c7, c8, c1="met"):
     ],
 )
 def test_oxygen_routes_are_alternatives(routes, outcome):
-    assert make_decision("home_oxygen-001", _routes(*routes)).outcome == outcome
+    assert make_decision("home_oxygen-001", _routes(*routes), 0.9).outcome == outcome
 
 
 @pytest.mark.parametrize("failed, kind", [("240.2-C2", "documentation"), ("240.2-C4", "requirement"), ("240.2-X2", "exclusion")])
@@ -124,3 +124,21 @@ def test_schema_rejects_a_deny_based_only_on_an_excused_route():
     criteria = _routes("missing_evidence", "not_applicable", "not_applicable", "not_met")
     with pytest.raises(ValueError, match="deny needs"):
         Decision(case_id="home_oxygen-001", outcome="deny", criteria=criteria, confidence=0.5, rationale="test")
+
+
+ISSUE = CriticIssue(criterion_id="240.2-C2", problem="wrong_status", explanation="test")
+
+
+@pytest.mark.parametrize(
+    "criteria, confidence, issues, pauses",
+    [
+        ([MET], MIN_CONFIDENCE, [], False),
+        ([MET], MIN_CONFIDENCE - 0.01, [], True),
+        ([MET], 1.0, [ISSUE], True),
+        ([_result("240.2-C2", "requirement", "not_met")], 1.0, [], False),
+        ([_result("240.2-C2", "requirement", "missing_evidence")], 1.0, [], True),
+    ],
+)
+def test_only_clear_cases_close_without_a_person(criteria, confidence, issues, pauses):
+    decision = make_decision("home_oxygen-001", criteria, confidence)
+    assert bool(pause_reasons(decision, issues)) == pauses

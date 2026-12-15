@@ -2,16 +2,20 @@
 
 import json
 import os
+from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
 from dotenv import load_dotenv
+from langgraph.types import Command
 
-from src.agent.llm import ENV_FILE
-from src.schemas import CriterionResult, Decision, PolicyChunk, PriorAuthRequest
+from src.agent.checkpoint import open_checkpoints
+from src.agent.graph import build_graph, thread
+from src.agent.llm import ENV_FILE, StructuredLLM
+from src.schemas import CriterionResult, Decision, HumanReview, PriorAuthRequest
 from src.schemas.decision import ced_in_play, discretionary_in_play, excused_routes, hard_failures
 
-SAVED_RUN = Path(__file__).resolve().parents[1] / "evals" / "reports" / "week4_run.json"
+SAVED_RUN = Path(__file__).resolve().parents[1] / "evals" / "reports" / "week5_critic.json"
 
 
 @dataclass(frozen=True)
@@ -19,6 +23,7 @@ class SavedResult:
     decision: Decision | None
     gold: str
     error: str | None
+    scored: bool  # False for runs from before the judge, whose confidence is a placeholder
 
 
 def load_saved_run(path: Path = SAVED_RUN) -> dict[str, SavedResult]:
@@ -30,6 +35,7 @@ def load_saved_run(path: Path = SAVED_RUN) -> dict[str, SavedResult]:
             decision=Decision.model_validate(r["decision"]) if r["decision"] else None,
             gold=r["gold"],
             error=r["error"],
+            scored="judgement" in r,
         )
         for r in json.loads(path.read_text())["results"]
     }
@@ -66,16 +72,27 @@ def excused(decision: Decision) -> set[str]:
     return excused_routes(decision.criteria)
 
 
-def _squash(text: str) -> str:
-    return " ".join(text.split())
+def load_run(case_id: str) -> dict:
+    """The case's live run from the checkpoint file: finished, paused, or empty if there is none."""
+    with open_checkpoints() as saver:
+        return build_graph(None, saver).get_state(thread(case_id)).values
 
 
-def quote_in_record(quote: str, request: PriorAuthRequest) -> bool:
-    """Is the quote word for word in the notes or the request form?"""
-    service = request.requested_service
-    sources = (request.notes, service.item, service.ordering_practitioner or "")
-    return any(_squash(quote) in _squash(source) for source in sources)
+def stream_run(llm: StructuredLLM, request: PriorAuthRequest) -> Iterator[str]:
+    """Run a case from the start, yielding each step as it finishes. Replaces the case's earlier run."""
+    with open_checkpoints() as saver:
+        saver.delete_thread(request.case_id)
+        for update in build_graph(llm, saver).stream(
+            {"request": request}, thread(request.case_id), stream_mode="updates"
+        ):
+            yield from update
 
 
-def quote_in_policy(quote: str, chunk: PolicyChunk) -> bool:
-    return _squash(quote) in _squash(chunk.text)
+def is_paused(run: dict) -> bool:
+    return "decision" in run and "final" not in run
+
+
+def answer(case_id: str, review: HumanReview) -> None:
+    """Resume a paused case with the reviewer's decision. Needs no LLM."""
+    with open_checkpoints() as saver:
+        build_graph(None, saver).invoke(Command(resume=review.model_dump()), thread(case_id))

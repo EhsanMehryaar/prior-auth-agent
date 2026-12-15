@@ -8,20 +8,23 @@ Opens on saved results, so it needs no API key. With ANTHROPIC_API_KEY set it ca
 import streamlit as st
 
 from review import (
+    answer,
     drivers,
     excused,
     in_display_order,
+    is_paused,
     live_runs_available,
+    load_run,
     load_saved_run,
-    quote_in_policy,
-    quote_in_record,
+    stream_run,
 )
-from src.agent.graph import build_graph
+from src.agent.decide import pause_reasons
 from src.agent.llm import get_llm
+from src.agent.quotes import quote_in_policy, quote_in_record
 from src.agent.run import all_case_ids, gold_outcome, load_request
 from src.retrieval.hybrid import hybrid_search
 from src.retrieval.ingest import load_chunks
-from src.schemas import CriterionResult, Decision, PolicyChunk, PriorAuthRequest
+from src.schemas import CriterionResult, Decision, HumanReview, PolicyChunk, PriorAuthRequest
 
 SERVICES = {"cpap": "CPAP", "home_oxygen": "Home oxygen", "bariatric_surgery": "Bariatric surgery"}
 OUTCOMES = {"approve": "Approve", "deny": "Deny", "needs_human_review": "Needs human review"}
@@ -32,11 +35,16 @@ STATUSES = {
     "missing_evidence": ":orange-badge[Missing evidence]",
     "not_applicable": ":gray-badge[Not applicable]",
 }
+RUN_HELP = "Calls the Claude API: about 15 cents and around 30 seconds. Replaces this case's earlier live run."
 STEPS = {
     "extract_facts": "Read the facts from the notes",
     "retrieve_policy": "Collected the policy criteria",
     "check_criteria": "Checked each criterion",
-    "decide": "Applied the decision rules",
+    "critic": "Looked for mistakes in the findings",
+    "revise_criteria": "Revised the findings the critic questioned",
+    "judge": "Applied the decision rules and scored confidence",
+    "finalize": "Closed the case",
+    "__interrupt__": "Paused for a reviewer",
 }
 
 
@@ -49,14 +57,46 @@ def policy_source(chunk: PolicyChunk) -> str:
     return f"[NCD {chunk.ncd_id}, {chunk.section}]({chunk.source_url})"
 
 
-def run_live(request: PriorAuthRequest) -> Decision:
+def run_live(request: PriorAuthRequest) -> None:
     with st.status("Running the agent...", expanded=True) as status:
-        for update in build_graph(get_llm()).stream({"request": request}, stream_mode="updates"):
-            for node, values in update.items():
-                st.write(STEPS[node])
-                decision = values.get("decision")
+        for step in stream_run(get_llm(), request):
+            st.write(STEPS[step])
         status.update(label="Finished", state="complete", expanded=False)
-    return decision
+
+
+def show_run(run: dict) -> None:
+    """What happened after the agent's decision: closed by the agent, closed by a person, or waiting for one."""
+    decision, case_id = run["decision"], run["decision"].case_id
+    if not is_paused(run):
+        final = run["final"]
+        who = "a reviewer" if final.decided_by == "human" else "the agent"
+        BANNERS[final.outcome](f"**Closed by {who}: {OUTCOMES[final.outcome].lower()}**")
+        if final.decided_by == "human":
+            st.text(f"Reviewer's note: {final.note}")
+        return
+    with st.container(border=True):
+        st.markdown("**Paused: this case needs your decision**")
+        for reason in pause_reasons(decision, run["reviews"][-1].issues):
+            st.text(reason)
+        with st.form(f"review-{case_id}", border=False):
+            note = st.text_input("Why?", placeholder="A short reason, kept with the decision")
+            approve, deny, _ = st.columns([1, 1, 3])
+            approved = approve.form_submit_button("Approve", type="primary")
+            denied = deny.form_submit_button("Deny")
+        if approved or denied:
+            if not note.strip():
+                st.error("Add a short reason first.")
+                return
+            answer(case_id, HumanReview(outcome="approve" if approved else "deny", note=note.strip()))
+            st.rerun()
+
+
+def show_critic(run: dict) -> None:
+    raised = [(n, i) for n, r in enumerate(run["reviews"], 1) for i in r.issues]
+    with st.expander(f"Critic: {len(raised)} issue(s) raised, {len(run['reviews']) - 1} revision(s)"):
+        for n, issue in raised:
+            st.text(f"Pass {n}, {issue.criterion_id}: {issue.explanation}")
+        st.text(f"Judge: {run['judgement'].reason}")
 
 
 def show_criterion(c: CriterionResult, request: PriorAuthRequest, drove: bool, is_excused: bool) -> None:
@@ -87,9 +127,11 @@ def show_criterion(c: CriterionResult, request: PriorAuthRequest, drove: bool, i
             st.text(chunk.text)
 
 
-def show_decision(decision: Decision, request: PriorAuthRequest) -> None:
+def show_decision(decision: Decision, request: PriorAuthRequest, scored: bool) -> None:
     BANNERS[decision.outcome](f"**{OUTCOMES[decision.outcome]}**")
     st.text(decision.rationale)
+    if scored:
+        st.caption(f"Confidence: {decision.confidence:.0%}")
     counts = {s: sum(c.status == s for c in decision.criteria) for s in STATUSES}
     st.markdown(" ".join(f"{STATUSES[s]} {n}" for s, n in counts.items() if n))
     driving = {c.criterion_id for c in drivers(decision)}
@@ -118,23 +160,27 @@ def review_tab() -> None:
 
     with right:
         st.subheader("Agent decision")
-        live = st.session_state.setdefault("live", {})
         if live_runs_available():
-            if st.button("Run the agent on this case", help="Calls the Claude API: about 8 cents and 20 to 40 seconds."):
+            if st.button("Run the agent on this case", help=RUN_HELP):
                 try:
-                    live[case_id] = run_live(request)
+                    run_live(request)
                 except Exception as e:
                     st.error(f"The run failed, so there is no new decision. {type(e).__name__}: {e}")
+        gold = f"Hand-checked answer: {OUTCOMES[gold_outcome(case_id)].lower()}."
+        run = load_run(case_id)
+        if "decision" in run:
+            st.caption(f"Live run. {gold}")
+            show_run(run)
+            show_critic(run)
+            st.subheader("What the agent decided")
+            show_decision(run["decision"], request, scored=True)
+            return
         saved = load_saved_run().get(case_id)
-        if case_id in live:
-            decision, origin = live[case_id], "Live run from this session"
-        elif saved and saved.decision:
-            decision, origin = saved.decision, "Saved result from the last full run"
-        else:
+        if not saved or not saved.decision:
             st.info("No saved result for this case yet.")
             return
-        st.caption(f"{origin}. Hand-checked answer: {OUTCOMES[gold_outcome(case_id)].lower()}.")
-        show_decision(decision, request)
+        st.caption(f"Saved result from the last full run. {gold}")
+        show_decision(saved.decision, request, scored=saved.scored)
 
 
 def search_tab() -> None:
