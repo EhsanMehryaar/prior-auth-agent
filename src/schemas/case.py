@@ -64,3 +64,21 @@ class Case(_Strict):
     prior_treatments: list[PriorTreatment] = []
     requested_service: RequestedService
     notes: str = Field(description="Clinical notes; patient-record quotes in a Decision come from here.")
+
+
+class PriorAuthRequest(_Strict):
+    """What the agent receives: the request form and the free-text notes, before any facts are extracted."""
+
+    case_id: str = Field(pattern=r"^[a-z_]+-\d{3}$", examples=["cpap-001"])
+    synthetic: Literal[True] = True
+    requested_service: RequestedService
+    notes: str = Field(min_length=1)
+
+
+class ExtractedFacts(_Strict):
+    """What the LLM pulls out of the notes. Together with the request it makes a Case."""
+
+    demographics: Demographics
+    diagnoses: list[Diagnosis] = Field(min_length=1)
+    test_results: list[Measurement]
+    prior_treatments: list[PriorTreatment]

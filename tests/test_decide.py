@@ -1,0 +1,89 @@
+"""Decision rules: the gold criteria give the gold outcomes, and each routing rule holds."""
+
+from pathlib import Path
+
+import pytest
+
+from src.agent.decide import make_decision, route
+from src.schemas import CriterionResult, Decision
+
+CASES = Path(__file__).resolve().parents[1] / "data" / "cases"
+GOLD_IDS = sorted(p.name.removesuffix(".gold.json") for p in CASES.glob("*.gold.json"))
+
+
+def _gold(case_id) -> Decision:
+    return Decision.model_validate_json((CASES / f"{case_id}.gold.json").read_text())
+
+
+def _result(criterion_id, criterion_type, status):
+    return CriterionResult(
+        criterion_id=criterion_id,
+        criterion_type=criterion_type,
+        status=status,
+        patient_quote="quote" if status in ("met", "not_met") else None,
+        policy_quote="policy",
+        reasoning="test",
+    )
+
+
+MET = _result("240.2-C2", "requirement", "met")
+
+
+@pytest.mark.parametrize("case_id", GOLD_IDS)
+def test_rules_turn_gold_criteria_into_the_gold_outcome(case_id):
+    gold = _gold(case_id)
+    assert make_decision(case_id, gold.criteria).outcome == gold.outcome
+
+
+@pytest.mark.parametrize("criterion_type", ["requirement", "exclusion", "documentation"])
+def test_any_hard_failure_denies(criterion_type):
+    assert route([MET, _result("240.4-C4", criterion_type, "not_met")])[0] == "deny"
+
+
+def test_missing_evidence_never_denies():
+    assert route([MET, _result("240.4-C4", "documentation", "missing_evidence")])[0] == "needs_human_review"
+
+
+def test_a_hard_failure_still_denies_when_other_evidence_is_missing():
+    criteria = [_result("240.4-C5", "requirement", "not_met"), _result("240.4-C4", "documentation", "missing_evidence")]
+    assert route(criteria)[0] == "deny"
+
+
+@pytest.mark.parametrize("failed", ["240.2-C1", "240.2-C5", "240.2-C6", "240.2-C7", "240.2-C8"])
+def test_oxygen_d1_sends_hypoxemia_failures_to_review(failed):
+    failure = _result(failed, "requirement", "not_met")
+    assert route([MET, failure, _result("240.2-D1", "discretionary", "met")])[0] == "needs_human_review"
+    assert route([MET, failure, _result("240.2-D1", "discretionary", "not_applicable")])[0] == "deny"
+
+
+@pytest.mark.parametrize(
+    "failed, kind", [("240.2-X2", "exclusion"), ("240.2-C2", "documentation"), ("240.2-C4", "requirement")]
+)
+def test_oxygen_d1_does_not_cancel_exclusions_or_testing_rules(failed, kind):
+    assert route([_result(failed, kind, "not_met"), _result("240.2-D1", "discretionary", "met")])[0] == "deny"
+
+
+@pytest.mark.parametrize("discretionary", ["100.1-D1", "100.1-D2"])
+@pytest.mark.parametrize(
+    "d4, outcome", [("not_met", "deny"), ("met", "needs_human_review"), ("missing_evidence", "needs_human_review")]
+)
+def test_bariatric_d4(discretionary, d4, outcome):
+    criteria = [_result(discretionary, "discretionary", "met"), _result("100.1-D4", "requirement", d4)]
+    assert route(criteria)[0] == outcome
+
+
+@pytest.mark.parametrize(
+    "ced, outcome",
+    [("met", "needs_human_review"), ("missing_evidence", "needs_human_review"), ("not_applicable", "deny")],
+)
+def test_ced_in_play_goes_to_review_even_with_a_failure(ced, outcome):
+    assert route([_result("240.4-C5", "requirement", "not_met"), _result("240.4-C8", "ced", ced)])[0] == outcome
+
+
+def test_ced_not_met_never_denies_or_approves():
+    assert route([MET, _result("240.4-C8", "ced", "not_met")])[0] == "needs_human_review"
+
+
+def test_approve_needs_a_requirement_met():
+    assert route([MET])[0] == "approve"
+    assert route([_result("240.2-C1", "requirement", "not_applicable")])[0] == "needs_human_review"

@@ -73,6 +73,45 @@ class CriterionResult(BaseModel):
         return self
 
 
+class CriterionFinding(BaseModel):
+    """The LLM's finding on one criterion. Code adds criterion_type from the policy to make a CriterionResult."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    criterion_id: str
+    status: CriterionStatus
+    patient_quote: str | None = Field(description="Verbatim text from the case notes; null if there is none.")
+    policy_quote: str = Field(description="Verbatim text from the policy criterion.")
+    reasoning: str
+
+
+class CriteriaFindings(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    findings: list[CriterionFinding]
+
+
+def discretionary_in_play(criteria: list[CriterionResult]) -> bool:
+    return any(c.criterion_type == "discretionary" and c.status != "not_applicable" for c in criteria)
+
+
+def ced_in_play(criteria: list[CriterionResult]) -> bool:
+    return any(c.criterion_type == "ced" and c.status in ("met", "missing_evidence") for c in criteria)
+
+
+def hard_failures(criteria: list[CriterionResult]) -> list[CriterionResult]:
+    """Hard criteria that are not met and not covered by a discretionary criterion in play."""
+    overridden: set[str] = set()
+    for c in criteria:
+        if c.criterion_type == "discretionary" and c.status != "not_applicable":
+            overridden |= DISCRETION_OVERRIDES.get(c.criterion_id, frozenset())
+    return [
+        c
+        for c in criteria
+        if c.criterion_type in HARD_TYPES and c.status == "not_met" and c.criterion_id not in overridden
+    ]
+
+
 class Decision(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -88,18 +127,11 @@ class Decision(BaseModel):
         if len(ids) != len(set(ids)):
             raise ValueError("each criterion may appear only once")
 
-        overridden: set[str] = set()
-        for c in self.criteria:
-            if c.criterion_type == "discretionary" and c.status != "not_applicable":
-                overridden |= DISCRETION_OVERRIDES.get(c.criterion_id, frozenset())
-        hard_fail = any(
-            c.criterion_type in HARD_TYPES and c.status == "not_met" and c.criterion_id not in overridden
-            for c in self.criteria
-        )
+        hard_fail = bool(hard_failures(self.criteria))
         gaps = any(c.status == "missing_evidence" for c in self.criteria)
         any_not_met = any(c.status == "not_met" for c in self.criteria)
-        discretionary = any(c.criterion_type == "discretionary" and c.status != "not_applicable" for c in self.criteria)
-        ced_in_play = any(c.criterion_type == "ced" and c.status in ("met", "missing_evidence") for c in self.criteria)
+        discretionary = discretionary_in_play(self.criteria)
+        ced = ced_in_play(self.criteria)
 
         if self.outcome == "deny" and not hard_fail:
             raise ValueError(
@@ -112,6 +144,6 @@ class Decision(BaseModel):
                 raise ValueError("approve needs every criterion met or not applicable")
             if discretionary:
                 raise ValueError("a discretionary criterion is in play: the MAC decides, so route to human review")
-            if ced_in_play:
+            if ced:
                 raise ValueError("CED coverage can't be verified by the agent: route to human review")
         return self
