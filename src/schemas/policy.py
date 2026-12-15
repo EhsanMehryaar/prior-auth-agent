@@ -26,3 +26,8 @@ class PolicyChunk(BaseModel):
     source_url: HttpUrl
     effective_date: date
     text: str = Field(min_length=1)
+
+    @property
+    def search_text(self) -> str:
+        """What every search sees: the section and threshold too, so their keywords count."""
+        return "\n".join(filter(None, (self.section, self.threshold, self.text)))

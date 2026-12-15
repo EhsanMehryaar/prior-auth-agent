@@ -1,6 +1,4 @@
-"""Keyword search over policy chunks with BM25 (Week 1).
-
-Hybrid retrieval and reranking replace this in Week 4.
+"""Keyword search over policy chunks with BM25. One half of hybrid.py.
 
 Usage:
     from src.retrieval.search import search
@@ -46,9 +44,7 @@ class PolicyIndex:
         if not chunks:
             raise ValueError("no chunks to index")
         self.chunks = chunks
-        # Index the section and threshold with the text so their keywords count too.
-        corpus = [tokenize(" ".join(filter(None, (c.section, c.threshold, c.text)))) for c in chunks]
-        self.bm25 = BM25Okapi(corpus)
+        self.bm25 = BM25Okapi([tokenize(c.search_text) for c in chunks])
 
     def search(
         self, query: str, service: str | None = None, ncd_id: str | None = None, k: int = 5

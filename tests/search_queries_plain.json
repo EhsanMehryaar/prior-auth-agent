@@ -1,0 +1,142 @@
+[
+  {
+    "query": "how many breathing pauses an hour does someone need before the machine is paid for",
+    "expected": "240.4-C5",
+    "service": "cpap"
+  },
+  {
+    "query": "spouse can help run the machine at night",
+    "expected": "240.4-C2",
+    "service": "cpap"
+  },
+  {
+    "query": "teaching the patient to use the mask and machine",
+    "expected": "240.4-C2",
+    "service": "cpap"
+  },
+  {
+    "query": "take-home sleep recorder with only two sensors",
+    "expected": "240.4-C3",
+    "service": "cpap"
+  },
+  {
+    "query": "no doctor's order on file for the overnight study",
+    "expected": "240.4-C4",
+    "service": "cpap"
+  },
+  {
+    "query": "patient only slept 70 minutes during the test",
+    "expected": "240.4-C6",
+    "service": "cpap"
+  },
+  {
+    "query": "does the patient get to keep the machine after the first three months",
+    "expected": "240.4-C1",
+    "service": "cpap"
+  },
+  {
+    "query": "patient volunteered for a research trial of the device",
+    "expected": "240.4-C8",
+    "service": "cpap"
+  },
+  {
+    "query": "company that sells the oxygen equipment ran the finger sensor reading",
+    "expected": "240.2-C2",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "finger sensor and artery sample disagree, which one wins",
+    "expected": "240.2-C3",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "blood test taken a week before the patient left the hospital",
+    "expected": "240.2-C4",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "gets low on oxygen only when walking upstairs",
+    "expected": "240.2-C7",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "oxygen dips overnight but is normal when awake",
+    "expected": "240.2-C6",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "borderline oxygen level with swollen legs",
+    "expected": "240.2-C8",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "too many red blood cells with a borderline oxygen level",
+    "expected": "240.2-C8",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "chest pain from heart disease but normal oxygen level",
+    "expected": "240.2-X1",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "hospice patient with cancer",
+    "expected": "240.2-X4",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "poor circulation in the legs",
+    "expected": "240.2-X3",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "lightweight tank to carry from room to room",
+    "expected": "240.2-D2",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "does living in the mountains change the cutoff",
+    "expected": "240.2-C9",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "dieting failed and the patient has sleep apnea, wants stomach bypass",
+    "expected": "100.1-C1",
+    "service": "bariatric_surgery"
+  },
+  {
+    "query": "healthy apart from being very overweight",
+    "expected": "100.1-X1",
+    "service": "bariatric_surgery"
+  },
+  {
+    "query": "does the hospital need special accreditation for weight loss surgery",
+    "expected": "100.1-C2",
+    "service": "bariatric_surgery"
+  },
+  {
+    "query": "stomach stapling",
+    "expected": "100.1-A8",
+    "service": "bariatric_surgery"
+  },
+  {
+    "query": "new endoscopic procedure the policy doesn't mention",
+    "expected": "100.1-D2",
+    "service": "bariatric_surgery"
+  },
+  {
+    "query": "liquid diet to lose weight before an operation",
+    "expected": "100.1-D3",
+    "service": "bariatric_surgery"
+  },
+  {
+    "query": "removing most of the stomach to leave a narrow tube",
+    "expected": "100.1-A7",
+    "service": "bariatric_surgery"
+  },
+  {
+    "query": "high blood sugar as a weight-related illness",
+    "expected": "100.1-C3",
+    "service": "bariatric_surgery"
+  }
+]
