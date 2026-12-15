@@ -7,6 +7,10 @@ extract_facts -> retrieve_policy -> check_criteria -> critic -> judge -> finaliz
 The critic can send the findings back twice. The judge applies the decision rules and
 scores confidence. Unless the case is clear, the run pauses until a person answers.
 
+Any step that gives up (see reliability.py) also goes to human_review, with the reason and no
+decision. If the process dies instead, graph.invoke(None, thread(case_id)) continues the run
+from its last finished step, if it was started with durability="sync".
+
 Usage:
     graph = build_graph(llm)
     state = graph.invoke({"request": request}, thread(case_id))
@@ -15,6 +19,8 @@ Usage:
 """
 
 import json
+import time
+from collections.abc import Callable
 from pathlib import Path
 
 from langgraph.checkpoint.base import BaseCheckpointSaver
@@ -25,8 +31,9 @@ from pydantic import ValidationError
 
 from src.agent.checkpoint import serializer
 from src.agent.decide import make_decision, pause_reasons, route
-from src.agent.llm import StructuredLLM
+from src.agent.llm import StepFailed, StructuredLLM, describe
 from src.agent.quotes import quote_issues
+from src.agent.reliability import MAX_CALLS, Asker
 from src.agent.state import AgentState
 from src.retrieval.ingest import load_chunks
 from src.schemas import (
@@ -41,27 +48,43 @@ from src.schemas import (
     HumanReview,
     Judgement,
     PolicyChunk,
+    StepFailure,
 )
 
 PROMPTS = Path(__file__).parent / "prompts"
 MAX_REVISIONS = 2
+MAX_STEPS = 15  # a backstop for a wiring mistake; the longest run takes 10
+READ_WAITS = (0.5, 1.0)  # seconds between tries at reading the policy file
 
 
 def load_prompt(name: str) -> str:
     return (PROMPTS / f"{name}.md").read_text()
 
 
-def retrieve_policy(state: AgentState) -> dict:
+def retrieve_policy(state: AgentState, ask: Asker) -> dict:
     """Get every criterion for the requested service.
 
     Filtered by service, not top-k: a decision has to check every criterion, and a
     ranked cut-off could silently drop an exclusion.
     """
     service = state["case"].requested_service.service
-    chunks = [c for c in load_chunks() if c.service == service]
+    chunks = [c for c in _read_policy() if c.service == service]
     if not chunks:
-        raise ValueError(f"no policy criteria for service {service!r}")
+        raise StepFailed(f"There are no policy criteria for {service!r}.")
     return {"chunks": chunks}
+
+
+def _read_policy() -> list[PolicyChunk]:
+    """Read the policy file, trying again if the read fails."""
+    for wait in (*READ_WAITS, None):
+        try:
+            return load_chunks()
+        except OSError as e:
+            if wait is None:
+                raise StepFailed(f"The policy file could not be read: {e}") from e
+            time.sleep(wait)
+        except ValueError as e:
+            raise StepFailed(f"The policy file is damaged: {describe(e)}") from e
 
 
 def to_result(chunk: PolicyChunk, finding: CriterionFinding | None) -> CriterionResult:
@@ -92,18 +115,28 @@ def _open_issues(state: AgentState) -> list[CriticIssue]:
     return state["reviews"][-1].issues
 
 
-def _pause_reasons(state: AgentState) -> list[str]:
+def why_paused(state: AgentState) -> list[str]:
+    """Why a person has to decide. Empty means the agent may close the case."""
+    if failure := state.get("failure"):
+        return [f"A technical problem stopped the agent before it could decide. {failure.reason}"]
     return pause_reasons(state["decision"], _open_issues(state))
+
+
+def then(next_node: str) -> Callable[[AgentState], str]:
+    """Go to next_node, or to a person if the step gave up."""
+    return lambda state: "human_review" if state.get("failure") else next_node
 
 
 def after_critic(state: AgentState) -> str:
     """Revise while the critic objects, up to MAX_REVISIONS times."""
+    if state.get("failure"):
+        return "human_review"
     revisions = len(state["reviews"]) - 1
     return "revise_criteria" if _open_issues(state) and revisions < MAX_REVISIONS else "judge"
 
 
 def after_judge(state: AgentState) -> str:
-    return "human_review" if _pause_reasons(state) else "finalize"
+    return "human_review" if why_paused(state) else "finalize"
 
 
 def finalize(state: AgentState) -> dict:
@@ -117,8 +150,8 @@ def finalize(state: AgentState) -> dict:
 
 def human_review(state: AgentState) -> dict:
     """Pause until a person answers. Resume with Command(resume={"outcome": ..., "note": ...})."""
-    decision = state["decision"]
-    question = {"case_id": decision.case_id, "reasons": _pause_reasons(state)}
+    case_id = state["request"].case_id
+    question = {"case_id": case_id, "reasons": why_paused(state)}
     review = None
     while review is None:
         # LangGraph stores every answer, so raising on a bad one would block the case for good. Ask again.
@@ -128,7 +161,7 @@ def human_review(state: AgentState) -> dict:
             question = {**question, "error": str(e)}
     return {
         "final": FinalDecision(
-            case_id=decision.case_id, outcome=review.outcome, decided_by="human", note=review.note
+            case_id=case_id, outcome=review.outcome, decided_by="human", note=review.note
         )
     }
 
@@ -174,32 +207,53 @@ def build_graph(llm: StructuredLLM | None, checkpointer: BaseCheckpointSaver | N
     """
     rules = load_prompt("criteria_rules")
 
-    def extract_facts(state: AgentState) -> dict:
+    def step(node: Callable[[AgentState, Asker], dict]) -> Callable[[AgentState], dict]:
+        """Give a node its limits. If it gives up, record why instead of raising."""
+
+        def run(state: AgentState) -> dict:
+            ask = Asker(llm, MAX_CALLS - state.get("calls", 0))
+            try:
+                update = node(state, ask)
+            except StepFailed as e:
+                update = {"failure": StepFailure(step=node.__name__, reason=str(e))}
+            return {**update, "calls": ask.calls, "repairs": [f"{node.__name__}: {r}" for r in ask.repairs]}
+
+        run.__name__ = node.__name__
+        return run
+
+    def extract_facts(state: AgentState, ask: Asker) -> dict:
         request = state["request"]
-        facts = llm.complete(load_prompt("extract_facts"), request.model_dump_json(indent=2), ExtractedFacts)
+        facts = ask(load_prompt("extract_facts"), request.model_dump_json(indent=2), ExtractedFacts)
         return {"case": Case(**request.model_dump(), **facts.model_dump())}
 
-    def check_criteria(state: AgentState) -> dict:
+    def ask_findings(ask: Asker, prompt: str, user: str, chunks: list[PolicyChunk]) -> dict[str, CriterionFinding]:
+        return _by_id(ask(prompt, user, CriteriaFindings, check=lambda answer: _by_id(answer, chunks)), chunks)
+
+    def check_criteria(state: AgentState, ask: Asker) -> dict:
         prompt = load_prompt("check_criteria") + "\n" + rules
-        findings = _by_id(llm.complete(prompt, _criteria_input(state), CriteriaFindings), state["chunks"])
+        findings = ask_findings(ask, prompt, _criteria_input(state), state["chunks"])
         scored = [c for c in state["chunks"] if c.criterion_type != "definition"]
         criteria = [to_result(c, findings.get(c.criterion_id)) for c in scored]
         return {"criteria": criteria, "first_criteria": criteria}
 
-    def critic(state: AgentState) -> dict:
+    def critic(state: AgentState, ask: Asker) -> dict:
         """Ask the LLM for mistakes, and check the quotes in code."""
         criteria, chunks = state["criteria"], state["chunks"]
         user = _criteria_input(state, findings=_dump(criteria))
-        review = llm.complete(load_prompt("critic") + rules, user, CriticReview)
-        _known_ids([i.criterion_id for i in review.issues], chunks)
+        review = ask(
+            load_prompt("critic") + rules,
+            user,
+            CriticReview,
+            check=lambda answer: _known_ids([i.criterion_id for i in answer.issues], chunks),
+        )
         issues = review.issues + quote_issues(criteria, state["request"], chunks)
         return {"reviews": [*state.get("reviews", []), CriticReview(issues=issues)]}
 
-    def revise_criteria(state: AgentState) -> dict:
+    def revise_criteria(state: AgentState, ask: Asker) -> dict:
         """Let the proposer answer the critic. Findings it doesn't return stay as they are."""
         user = _criteria_input(state, findings=_dump(state["criteria"]), issues=_dump(_open_issues(state)))
         prompt = load_prompt("revise_criteria") + rules
-        revised = _by_id(llm.complete(prompt, user, CriteriaFindings), state["chunks"])
+        revised = ask_findings(ask, prompt, user, state["chunks"])
         chunks = {c.criterion_id: c for c in state["chunks"]}
         return {
             "criteria": [
@@ -208,7 +262,7 @@ def build_graph(llm: StructuredLLM | None, checkpointer: BaseCheckpointSaver | N
             ]
         }
 
-    def judge(state: AgentState) -> dict:
+    def judge(state: AgentState, ask: Asker) -> dict:
         """The rules pick the outcome; the LLM only says how sure it is."""
         criteria = state["criteria"]
         outcome, rationale = route(criteria)
@@ -219,23 +273,29 @@ def build_graph(llm: StructuredLLM | None, checkpointer: BaseCheckpointSaver | N
             rationale=rationale,
             open_issues=_dump(_open_issues(state)),
         )
-        judgement = llm.complete(load_prompt("judge"), user, Judgement)
+        judgement = ask(load_prompt("judge"), user, Judgement)
         decision = make_decision(state["case"].case_id, criteria, judgement.confidence)
         return {"judgement": judgement, "decision": decision}
 
     graph = StateGraph(AgentState)
-    for node in (extract_facts, retrieve_policy, check_criteria, critic, revise_criteria, judge, human_review, finalize):
+    for node in (extract_facts, retrieve_policy, check_criteria, critic, revise_criteria, judge):
+        graph.add_node(node.__name__, step(node))
+    for node in (human_review, finalize):
         graph.add_node(node.__name__, node)
     graph.add_edge(START, "extract_facts")
-    graph.add_edge("extract_facts", "retrieve_policy")
-    graph.add_edge("retrieve_policy", "check_criteria")
-    graph.add_edge("check_criteria", "critic")
-    graph.add_conditional_edges("critic", after_critic, ["revise_criteria", "judge"])
-    graph.add_edge("revise_criteria", "critic")
+    for name, next_node in (
+        ("extract_facts", "retrieve_policy"),
+        ("retrieve_policy", "check_criteria"),
+        ("check_criteria", "critic"),
+        ("revise_criteria", "critic"),
+    ):
+        graph.add_conditional_edges(name, then(next_node), [next_node, "human_review"])
+    graph.add_conditional_edges("critic", after_critic, ["revise_criteria", "judge", "human_review"])
     graph.add_conditional_edges("judge", after_judge, ["human_review", "finalize"])
     graph.add_edge("human_review", END)
     graph.add_edge("finalize", END)
-    return graph.compile(checkpointer=checkpointer or InMemorySaver(serde=serializer()))
+    compiled = graph.compile(checkpointer=checkpointer or InMemorySaver(serde=serializer()))
+    return compiled.with_config(recursion_limit=MAX_STEPS)
 
 
 def thread(case_id: str) -> dict:

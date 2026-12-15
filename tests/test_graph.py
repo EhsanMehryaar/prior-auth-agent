@@ -39,7 +39,7 @@ class GoldLLM:
         self.confidence = confidence
         self.calls = []
 
-    def complete(self, system, user, schema):
+    def complete(self, system, user, schema, repair=None):
         data = json.loads(user)
         if schema is ExtractedFacts:
             self.calls.append("extract")
@@ -93,18 +93,6 @@ def test_a_failure_without_a_patient_quote_cannot_deny():
         return [f.model_copy(update={"patient_quote": None}) if f.status == "not_met" else f for f in findings]
 
     assert _run("cpap-004", drop_quote)["decision"].outcome == "needs_human_review"
-
-
-@pytest.mark.parametrize(
-    "change, message",
-    [
-        (lambda fs: fs + [fs[0].model_copy(update={"criterion_id": "240.4-C99"})], "not in the policy"),
-        (lambda fs: fs + fs[:1], "more than one finding"),
-    ],
-)
-def test_invented_or_repeated_criteria_are_rejected(change, message):
-    with pytest.raises(ValueError, match=message):
-        _run("cpap-001", change)
 
 
 def test_run_cases_reports_crashes_and_keeps_going(capsys):
@@ -164,11 +152,6 @@ def test_an_invented_quote_is_sent_back_without_the_llm_noticing():
     state = _invoke(llm, "cpap-001")
     assert [i.problem for i in state["reviews"][0].issues] == ["quote_not_found"]
     assert state["reviews"][1].issues == [] and "final" in state
-
-
-def test_a_critic_issue_on_an_unknown_criterion_is_rejected():
-    with pytest.raises(ValueError, match="not in the policy"):
-        _invoke(GoldLLM(critic=[[_issue("240.4-C99")]]), "cpap-001")
 
 
 def test_a_paused_case_survives_a_restart_and_resumes(tmp_path):

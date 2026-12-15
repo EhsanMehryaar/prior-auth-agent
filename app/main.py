@@ -12,13 +12,14 @@ from review import (
     drivers,
     excused,
     in_display_order,
+    is_interrupted,
     is_paused,
     live_runs_available,
     load_run,
     load_saved_run,
     stream_run,
 )
-from src.agent.decide import pause_reasons
+from src.agent.graph import why_paused
 from src.agent.llm import get_llm
 from src.agent.quotes import quote_in_policy, quote_in_record
 from src.agent.run import all_case_ids, gold_outcome, load_request
@@ -57,16 +58,21 @@ def policy_source(chunk: PolicyChunk) -> str:
     return f"[NCD {chunk.ncd_id}, {chunk.section}]({chunk.source_url})"
 
 
-def run_live(request: PriorAuthRequest) -> None:
+def run_live(request: PriorAuthRequest, resume: bool = False) -> None:
     with st.status("Running the agent...", expanded=True) as status:
-        for step in stream_run(get_llm(), request):
-            st.write(STEPS[step])
+        try:
+            for step in stream_run(get_llm(), request, resume):
+                st.write(STEPS[step])
+        except Exception as e:
+            status.update(label="Stopped", state="error")
+            st.error(f"The run failed, so there is no new decision. {type(e).__name__}: {e}")
+            return
         status.update(label="Finished", state="complete", expanded=False)
 
 
 def show_run(run: dict) -> None:
     """What happened after the agent's decision: closed by the agent, closed by a person, or waiting for one."""
-    decision, case_id = run["decision"], run["decision"].case_id
+    case_id = run["request"].case_id
     if not is_paused(run):
         final = run["final"]
         who = "a reviewer" if final.decided_by == "human" else "the agent"
@@ -76,8 +82,10 @@ def show_run(run: dict) -> None:
         return
     with st.container(border=True):
         st.markdown("**Paused: this case needs your decision**")
-        for reason in pause_reasons(decision, run["reviews"][-1].issues):
+        for reason in why_paused(run):
             st.text(reason)
+        if "failure" in run:
+            st.caption("You can also run the agent again. Any findings below are unfinished, not a decision.")
         with st.form(f"review-{case_id}", border=False):
             note = st.text_input("Why?", placeholder="A short reason, kept with the decision")
             approve, deny, _ = st.columns([1, 1, 3])
@@ -162,12 +170,21 @@ def review_tab() -> None:
         st.subheader("Agent decision")
         if live_runs_available():
             if st.button("Run the agent on this case", help=RUN_HELP):
-                try:
-                    run_live(request)
-                except Exception as e:
-                    st.error(f"The run failed, so there is no new decision. {type(e).__name__}: {e}")
+                run_live(request)
+            if is_interrupted(load_run(case_id)):
+                st.warning("The last live run stopped partway. Its finished steps are saved.")
+                if st.button("Continue that run"):
+                    run_live(request, resume=True)
         gold = f"Hand-checked answer: {OUTCOMES[gold_outcome(case_id)].lower()}."
         run = load_run(case_id)
+        if "failure" in run:
+            st.caption(f"Live run. {gold}")
+            show_run(run)
+            if run.get("criteria"):
+                st.subheader("What the agent had found")
+                for c in run["criteria"]:
+                    show_criterion(c, request, drove=False, is_excused=False)
+            return
         if "decision" in run:
             st.caption(f"Live run. {gold}")
             show_run(run)

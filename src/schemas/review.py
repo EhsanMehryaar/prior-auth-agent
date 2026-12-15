@@ -30,6 +30,13 @@ class Judgement(_Strict):
     reason: str
 
 
+class StepFailure(_Strict):
+    """A step that gave up for a technical reason, so the agent made no decision."""
+
+    step: str
+    reason: str
+
+
 class HumanReview(_Strict):
     """A reviewer's answer to a paused case."""
 

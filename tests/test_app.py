@@ -7,10 +7,11 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from src.agent.checkpoint import open_checkpoints
+from src.agent.llm import StepFailed
 from src.agent.quotes import quote_in_policy, quote_in_record
 from src.agent.run import CASES, all_case_ids, load_request
 from src.retrieval.ingest import load_chunks
-from src.schemas import Decision
+from src.schemas import Decision, Judgement
 from tests.test_graph import GoldLLM
 
 APP = Path(__file__).resolve().parents[1] / "app"
@@ -93,6 +94,43 @@ def test_failed_live_run_says_so_and_keeps_the_saved_result(monkeypatch):
     at = _click_run(monkeypatch, GoldLLM(boom))
     assert "boom" in at.error[0].value
     assert any("Saved result" in c.value for c in at.caption)
+
+
+def test_a_technical_failure_pauses_with_the_reason_and_no_decision(monkeypatch):
+    class JudgeDown(GoldLLM):
+        def complete(self, system, user, schema, repair=None):
+            if schema is Judgement:
+                raise StepFailed("Claude did not answer in time, even after retries.")
+            return super().complete(system, user, schema, repair)
+
+    at = _click_run(monkeypatch, JudgeDown())
+    assert any("Paused" in m.value for m in at.markdown)
+    assert any("did not answer in time" in t.value for t in at.text)
+    assert not at.success and not at.error  # no approve or deny banner
+    assert any("240.4-C5" in m.value for m in at.markdown)  # what it had found is still shown
+
+    next(t for t in at.text_input if t.label == "Why?").set_value("Reviewed by hand.")
+    _button(at, "Deny").click().run()
+    assert not at.exception and at.error[0].value == "**Closed by a reviewer: deny**"
+
+
+def test_an_interrupted_run_can_be_continued(monkeypatch):
+    crash = [True]
+
+    def die_once(findings):
+        if crash:
+            crash.pop()
+            raise RuntimeError("boom")
+        return findings
+
+    llm = GoldLLM(die_once)
+    at = _click_run(monkeypatch, llm)
+    assert "stopped partway" in at.warning[0].value
+    _button(at, "Continue that run").click().run()
+    assert not at.exception
+    at.run()
+    assert at.success[0].value == "**Closed by the agent: approve**" and not at.warning
+    assert llm.calls.count("extract") == 1  # the finished step was not paid for twice
 
 
 def test_search_tab(app):

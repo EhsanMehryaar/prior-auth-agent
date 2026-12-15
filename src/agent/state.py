@@ -1,6 +1,7 @@
 """State passed between the graph's nodes."""
 
-from typing import TypedDict
+from operator import add
+from typing import Annotated, TypedDict
 
 from src.schemas import (
     Case,
@@ -11,6 +12,7 @@ from src.schemas import (
     Judgement,
     PolicyChunk,
     PriorAuthRequest,
+    StepFailure,
 )
 
 
@@ -23,4 +25,7 @@ class AgentState(TypedDict, total=False):
     reviews: list[CriticReview]  # critic, one per pass
     judgement: Judgement  # judge
     decision: Decision  # judge; the agent's own decision, before any human review
+    calls: Annotated[int, add]  # answers asked of the LLM so far, repairs included
+    repairs: Annotated[list[str], add]  # each answer that was sent back, and why
+    failure: StepFailure  # the step that gave up; the case then goes to a person without a decision
     final: FinalDecision  # finalize or human_review

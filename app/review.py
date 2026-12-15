@@ -78,18 +78,31 @@ def load_run(case_id: str) -> dict:
         return build_graph(None, saver).get_state(thread(case_id)).values
 
 
-def stream_run(llm: StructuredLLM, request: PriorAuthRequest) -> Iterator[str]:
-    """Run a case from the start, yielding each step as it finishes. Replaces the case's earlier run."""
+def stream_run(llm: StructuredLLM, request: PriorAuthRequest, resume: bool = False) -> Iterator[str]:
+    """Run a case, yielding each step as it finishes.
+
+    Starts over and replaces the case's earlier run, unless resume is set: then an
+    interrupted run continues after its last finished step.
+    """
     with open_checkpoints() as saver:
-        saver.delete_thread(request.case_id)
+        if not resume:
+            saver.delete_thread(request.case_id)
         for update in build_graph(llm, saver).stream(
-            {"request": request}, thread(request.case_id), stream_mode="updates"
+            None if resume else {"request": request},
+            thread(request.case_id),
+            stream_mode="updates",
+            durability="sync",  # save each step before the next one; the default can lose them all if killed
         ):
             yield from update
 
 
 def is_paused(run: dict) -> bool:
-    return "decision" in run and "final" not in run
+    return ("decision" in run or "failure" in run) and "final" not in run
+
+
+def is_interrupted(run: dict) -> bool:
+    """The run started but died before it reached a decision or a pause."""
+    return bool(run) and not {"decision", "failure", "final"} & set(run)
 
 
 def answer(case_id: str, review: HumanReview) -> None:

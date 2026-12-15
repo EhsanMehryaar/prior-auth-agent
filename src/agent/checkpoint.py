@@ -8,12 +8,32 @@ from pathlib import Path
 from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 from langgraph.checkpoint.sqlite import SqliteSaver
 
-from src.schemas import Case, CriterionResult, CriticReview, Decision, FinalDecision, Judgement, PolicyChunk, PriorAuthRequest
+from src.schemas import (
+    Case,
+    CriterionResult,
+    CriticReview,
+    Decision,
+    FinalDecision,
+    Judgement,
+    PolicyChunk,
+    PriorAuthRequest,
+    StepFailure,
+)
 
 CHECKPOINTS = Path(__file__).resolve().parents[2] / "data" / "checkpoints.sqlite"
 
 # The only classes of ours a checkpoint may load: the ones in AgentState.
-STATE_TYPES = (Case, CriterionResult, CriticReview, Decision, FinalDecision, Judgement, PolicyChunk, PriorAuthRequest)
+STATE_TYPES = (
+    Case,
+    CriterionResult,
+    CriticReview,
+    Decision,
+    FinalDecision,
+    Judgement,
+    PolicyChunk,
+    PriorAuthRequest,
+    StepFailure,
+)
 
 
 def serializer() -> JsonPlusSerializer:

@@ -12,8 +12,8 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from src.agent.decide import pause_reasons, route
-from src.agent.graph import build_graph, thread
+from src.agent.decide import route
+from src.agent.graph import build_graph, thread, why_paused
 from src.agent.llm import EFFORT, MODEL, get_llm
 from src.schemas import PriorAuthRequest
 
@@ -43,19 +43,23 @@ def run_case(graph, case_id: str) -> dict:
     """Run one case up to its end or its pause. A crash is recorded, not raised, so one bad case doesn't hide the rest.
 
     outcome is the agent's own decision. paused says whether a person would have to decide.
+    failure is a technical reason for pausing without a decision.
     """
-    result = {"case_id": case_id, "gold": gold_outcome(case_id), "outcome": None, "error": None, "decision": None}
+    result = {"case_id": case_id, "gold": gold_outcome(case_id), "outcome": None, "error": None, "failure": None, "decision": None}
     try:
         state = graph.invoke({"request": load_request(case_id)}, thread(case_id))
     except Exception as e:
         return {**result, "error": f"{type(e).__name__}: {e}"}
+    result |= {"calls": state["calls"], "repairs": state["repairs"]}
+    if failure := state.get("failure"):
+        return {**result, "failure": failure.model_dump(), "paused": True, "pause_reasons": why_paused(state)}
     decision = state["decision"]
     return {
         **result,
         "outcome": decision.outcome,
         "outcome_before_critic": route(state["first_criteria"])[0],
         "paused": "final" not in state,
-        "pause_reasons": pause_reasons(decision, state["reviews"][-1].issues),
+        "pause_reasons": why_paused(state),
         "revisions": len(state["reviews"]) - 1,
         "reviews": [r.model_dump(mode="json") for r in state["reviews"]],
         "judgement": state["judgement"].model_dump(mode="json"),
@@ -72,6 +76,8 @@ def run_cases(graph, case_ids: list[str], workers: int = 4) -> list[dict]:
             results.append(r)
             if r["error"]:
                 print(f"{r['case_id']:24} CRASHED  {r['error']}", flush=True)
+            elif r["failure"]:
+                print(f"{r['case_id']:24} PAUSED   {r['failure']['step']}: {r['failure']['reason']}", flush=True)
             else:
                 mark = "ok  " if r["outcome"] == r["gold"] else "DIFF"
                 print(
@@ -93,10 +99,12 @@ def _status_matches(results: list[dict], statuses) -> int:
 
 
 def summarize(results: list[dict]) -> dict:
-    ran = [r for r in results if r["error"] is None]
+    finished = [r for r in results if r["error"] is None]
+    ran = [r for r in finished if r["failure"] is None]
     return {
         "cases": len(results),
-        "crashes": len(results) - len(ran),
+        "crashes": len(results) - len(finished),
+        "failed_steps": len(finished) - len(ran),  # paused for a technical reason, with no decision
         "outcome_matches": sum(r["outcome"] == r["gold"] for r in ran),
         "outcome_matches_before_critic": sum(r["outcome_before_critic"] == r["gold"] for r in ran),
         "statuses": sum(len(gold_statuses(r["case_id"])) for r in results),
@@ -104,8 +112,10 @@ def summarize(results: list[dict]) -> dict:
             ran, lambda r: {c["criterion_id"]: c["status"] for c in r["decision"]["criteria"]}
         ),
         "status_matches_before_critic": _status_matches(ran, lambda r: r["first_statuses"]),
+        "calls": sum(r["calls"] for r in finished),
+        "repairs": sum(len(r["repairs"]) for r in finished),
         "revised_cases": sum(r["revisions"] > 0 for r in ran),
-        "paused": sum(r["paused"] for r in ran),
+        "paused": sum(r["paused"] for r in finished),
         # The two ways pausing can go wrong: closing a wrong decision, or stopping a clear-cut case.
         "closed_wrong": sum(not r["paused"] and r["outcome"] != r["gold"] for r in ran),
         "paused_without_need": sum(r["paused"] and r["gold"] != "needs_human_review" for r in ran),
@@ -133,6 +143,7 @@ def main() -> int:
     summary = {
         **summarize(results),
         "models": llm.models,
+        "retries": llm.retries,
         "effort": EFFORT,
         "input_tokens": llm.input_tokens,
         "output_tokens": llm.output_tokens,
@@ -141,7 +152,7 @@ def main() -> int:
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps({"summary": summary, "results": results}, indent=2, ensure_ascii=False) + "\n")
-    return 1 if summary["crashes"] else 0
+    return 1 if summary["crashes"] or summary["failed_steps"] else 0
 
 
 if __name__ == "__main__":
