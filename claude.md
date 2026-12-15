@@ -9,7 +9,8 @@ a policy citation for every criterion. Roadmap: @docs/PLAN.md
 - Ingest policies: `python -m src.retrieval.ingest`
 - Run app: `streamlit run app/main.py`
 - Tests: `pytest`
-- Evals: `python -m evals.run_evals --set gold`  (must not regress vs. last report)
+- Evals: `python -m evals.run_evals --set gold --check`  (free replay; must pass). If it says out of date, a run
+  with `--yes` instead of `--check` calls Claude and costs money: ask Ehsan first. (must not regress vs. last report)
 
 ## Layout
 - src/agent/      graph.py (nodes + edges), state.py, prompts/
@@ -33,3 +34,6 @@ a policy citation for every criterion. Roadmap: @docs/PLAN.md
 - (add as you find them)
 - LangGraph saves steps in the background by default, so a killed process can lose them all.
   Pass `durability="sync"` to `invoke`/`stream` when a run must survive a kill.
+- Changing a prompt, policy, case, schema or decided outcome makes the recorded answers in evals/recordings/ out of
+  date, so the CI gate fails until evals are run again.
+- data/cases/drafts/ holds unreviewed cases. Don't run the agent on them or tune prompts on them.

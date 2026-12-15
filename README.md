@@ -90,6 +90,19 @@ The full run on Sonnet 5.5, now the default model, still matches all 31 gold out
 302 of 324 criterion statuses ([report](evals/reports/week6_sonnet.json)). It needed 0 retries and 0 repairs, so
 the recovery paths are proven only by the injected faults.
 
+Week 7 (in progress): an eval harness, a regression gate in CI and optional tracing.
+
+`python -m evals.run_evals` reports outcome and per-criterion accuracy, how often missing evidence reaches a person,
+whether each quote is word for word and supports its claim (graded by a second Claude model), policy search recall@5,
+calls, time and cost per case, and a tag for every mistake. Each answer from Claude is recorded. CI replays the
+recording through the current code with no API key, and fails if a number drops below [evals/gate.json](evals/gate.json)
+or if a prompt, policy or case changed without a new run. The first recorded run is still to come, so the gate fails until then.
+
+With Langfuse keys in `.env`, every run is traced: steps, prompts, answers, tokens and cost.
+
+69 more cases are drafted in [data/cases/drafts](data/cases/drafts/README.md) and wait for review. Once approved they
+are the held-out set.
+
 ## Setup
 
 Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
@@ -101,6 +114,8 @@ uv run python -m src.retrieval.ingest   # rebuild data/policies/chunks.jsonl
 uv run pytest
 uv run streamlit run app/main.py --server.address localhost   # reviewer screen; opens on saved results
 uv run python -m evals.retrieval          # compare the policy searches (free, local)
+uv run python -m evals.run_evals --set gold --check   # replay the last eval run (free)
+uv run python -m evals.run_evals --set gold --yes     # run the evals; calls the Claude API
 uv run python -m src.agent.run cpap-001   # calls the Claude API; --all runs every case
 ```
 
