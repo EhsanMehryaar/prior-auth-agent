@@ -33,8 +33,8 @@ The full roadmap is in [prior_auth_agent_plan.md](prior_auth_agent_plan.md).
 
 ## Status
 
-Week 1 in progress: environment, policy ingestion, chunking and schemas.
-See [Task/week1_checklist.md](Task/week1_checklist.md).
+Week 3 in progress: the linear graph (extract_facts, retrieve_policy, check_criteria, decide)
+is wired and tested with a fake LLM. The real LLM client is next.
 
 ## Setup
 
