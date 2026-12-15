@@ -101,7 +101,8 @@ uv run python -m src.agent.run cpap-001   # calls the Claude API; --all runs eve
 ```
 
 The first search downloads two local models, about 80 MB for embeddings and 87 MB for reranking.
-With an API key set, the screen also has a button that runs a case live, which costs about 15 cents.
+With an API key set, the screen also has a button that runs a case live, which costs about 9 cents.
+The agent uses Claude Sonnet 5.5 by default; `--model claude-opus-5-5` on the run script switches to Opus.
 
 ## Layout
 

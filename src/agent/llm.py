@@ -14,7 +14,7 @@ from pydantic import BaseModel, ValidationError
 T = TypeVar("T", bound=BaseModel)
 
 ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
-MODEL = "claude-opus-5-5"
+MODEL = "claude-sonnet-5-5"
 EFFORT = "high"
 MAX_TOKENS = 16000
 

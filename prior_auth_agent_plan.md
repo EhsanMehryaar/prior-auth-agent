@@ -43,7 +43,7 @@ judge → [confident]  → final_decision
 
 ## 3. Stack
 
-- **Core:** Python, LangGraph, Pydantic, one LLM API (Claude or OpenAI)
+- **Core:** Python, LangGraph, Pydantic, one LLM API (Claude; Sonnet 5.5 is the default model, decided by Ehsan 2026-12-15)
 - **Retrieval:** Chroma or pgvector, rank_bm25, a reranker (a cross-encoder or Cohere)
 - **Observability:** Langfuse
 - **App:** FastAPI (backend), Streamlit (reviewer UI)

@@ -36,7 +36,7 @@ STATUSES = {
     "missing_evidence": ":orange-badge[Missing evidence]",
     "not_applicable": ":gray-badge[Not applicable]",
 }
-RUN_HELP = "Calls the Claude API: about 15 cents and around 30 seconds. Replaces this case's earlier live run."
+RUN_HELP = "Calls the Claude API: about 9 cents and around 30 seconds. Replaces this case's earlier live run."
 STEPS = {
     "extract_facts": "Read the facts from the notes",
     "retrieve_policy": "Collected the policy criteria",
