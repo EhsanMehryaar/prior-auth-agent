@@ -1,0 +1,72 @@
+{
+  "case_id": "cpap-015",
+  "outcome": "approve",
+  "criteria": [
+    {
+      "criterion_id": "240.4-C1",
+      "criterion_type": "requirement",
+      "status": "met",
+      "patient_quote": "65-year-old woman",
+      "policy_quote": "The use of CPAP is covered under Medicare when used in adult patients with OSA.",
+      "reasoning": "Adult with OSA; request is for the initial 12-week period."
+    },
+    {
+      "criterion_id": "240.4-C2",
+      "criterion_type": "requirement",
+      "status": "met",
+      "patient_quote": "Supplier education on CPAP use finished on 2026-08-17.",
+      "policy_quote": "The provider of CPAP must conduct education of the beneficiary prior to the use of the CPAP device",
+      "reasoning": "Education documented before use."
+    },
+    {
+      "criterion_id": "240.4-C3",
+      "criterion_type": "requirement",
+      "status": "met",
+      "patient_quote": "Attended polysomnography in a sleep laboratory",
+      "policy_quote": "unattended HST with a Type III home sleep monitoring device",
+      "reasoning": "Clinical evaluation plus a positive test of an accepted type."
+    },
+    {
+      "criterion_id": "240.4-C4",
+      "criterion_type": "documentation",
+      "status": "met",
+      "patient_quote": "was ordered by her treating physician and supervised by the laboratory physician",
+      "policy_quote": "The sleep test must have been previously ordered by the beneficiary’s treating physician and furnished under appropriate physician supervision.",
+      "reasoning": "Ordered by the treating physician and supervised."
+    },
+    {
+      "criterion_id": "240.4-C5",
+      "criterion_type": "requirement",
+      "status": "met",
+      "patient_quote": "an AHI of 24 events per hour",
+      "policy_quote": "AHI or RDI greater than or equal to 15 events per hour",
+      "reasoning": "AHI or RDI is at least 15."
+    },
+    {
+      "criterion_id": "240.4-C6",
+      "criterion_type": "requirement",
+      "status": "met",
+      "patient_quote": "She slept only 1.5 hours of continuous recorded sleep, but 36 apneas and hypopneas were counted",
+      "policy_quote": "If the AHI or RDI is calculated based on less than 2 hours of continuous recorded sleep",
+      "reasoning": "Under 2 hours, so at least 30 events (15 an hour for 2 hours) are needed; 36 were recorded."
+    },
+    {
+      "criterion_id": "240.4-C8",
+      "criterion_type": "ced",
+      "status": "not_applicable",
+      "patient_quote": "She is not enrolled in a study.",
+      "policy_quote": "Medicare provides the following limited coverage for CPAP in adult beneficiaries who do not qualify for CPAP coverage based on criteria 1-7 above.",
+      "reasoning": "Patient is not enrolled in a study, so CED does not apply."
+    },
+    {
+      "criterion_id": "240.4-X1",
+      "criterion_type": "exclusion",
+      "status": "met",
+      "patient_quote": "Attended polysomnography in a sleep laboratory",
+      "policy_quote": "other diagnostic tests for the diagnosis of OSA, other than those noted above for prescribing CPAP, are not sufficient for the coverage of CPAP.",
+      "reasoning": "A covered test type was used."
+    }
+  ],
+  "confidence": 0.85,
+  "rationale": "Less than 2 hours of sleep, but 36 events exceed the 30 a 2-hour study would have needed."
+}

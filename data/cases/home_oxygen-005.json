@@ -1,0 +1,56 @@
+{
+  "case_id": "home_oxygen-005",
+  "synthetic": true,
+  "demographics": {
+    "age": 66,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "J44.9",
+      "description": "Chronic obstructive pulmonary disease, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "SpO2",
+      "value": 88,
+      "unit": "%",
+      "date": "2026-11-16",
+      "method": "pulse oximetry",
+      "context": "at rest, room air"
+    },
+    {
+      "name": "PaO2",
+      "value": 57,
+      "unit": "mm Hg",
+      "date": "2026-11-16",
+      "method": "arterial blood gas",
+      "context": "at rest, room air"
+    },
+    {
+      "name": "SaO2",
+      "value": 90,
+      "unit": "%",
+      "date": "2026-11-16",
+      "method": "arterial blood gas",
+      "context": "at rest, room air"
+    },
+    {
+      "name": "hematocrit",
+      "value": 45,
+      "unit": "%",
+      "date": "2026-11-16",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "home_oxygen",
+    "item": "Stationary oxygen concentrator",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-11-18"
+  },
+  "notes": "SYNTHETIC CASE. 66-year-old man with COPD seen on 2026-11-16 for fatigue and dyspnea. Tests ordered and evaluated by the treating physician on the same morning, at rest on room air: pulse oximetry in clinic showed SpO2 88%, while an arterial blood gas run by the hospital laboratory showed PaO2 57 mm Hg with SaO2 90%. No dependent edema; echocardiogram on 2026-11-10 is normal with no pulmonary hypertension; hematocrit 45%. Home oxygen is requested. No history of angina, peripheral vascular disease or terminal illness."
+}

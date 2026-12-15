@@ -1,0 +1,40 @@
+{
+  "case_id": "cpap-006",
+  "synthetic": true,
+  "demographics": {
+    "age": 67,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult)"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "AHI",
+      "value": 22.0,
+      "unit": "events/h",
+      "date": "2026-10-12",
+      "method": "HST Type IV, 2 channels",
+      "context": "6.0 hours of recorded sleep"
+    },
+    {
+      "name": "Epworth Sleepiness Scale",
+      "value": 13,
+      "unit": "points",
+      "date": "2026-10-05",
+      "method": "questionnaire",
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-10-21"
+  },
+  "notes": "SYNTHETIC CASE. 67-year-old man seen on 2026-10-05 for snoring, witnessed apneas and daytime sleepiness (Epworth 13). Clinical evaluation completed by the treating physician, who ordered a home sleep test furnished under physician supervision. The test on 2026-10-12 used a Type IV home device recording only 2 channels (airflow and oximetry): AHI 22 events per hour over 6.0 hours of recorded sleep. Patient completed CPAP education with the supplier on 2026-10-19. Not enrolled in any clinical study."
+}

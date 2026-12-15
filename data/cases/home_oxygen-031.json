@@ -1,0 +1,40 @@
+{
+  "case_id": "home_oxygen-031",
+  "synthetic": true,
+  "demographics": {
+    "age": 72,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "J44.9",
+      "description": "Chronic obstructive pulmonary disease, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "SpO2",
+      "value": 92,
+      "unit": "%",
+      "date": "2026-11-17",
+      "method": "pulse oximetry",
+      "context": "at rest, room air"
+    },
+    {
+      "name": "SpO2",
+      "value": 86,
+      "unit": "%",
+      "date": "2026-11-17",
+      "method": "pulse oximetry",
+      "context": "during exercise, room air"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "home_oxygen",
+    "item": "Oxygen for use during exertion",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-11-20"
+  },
+  "notes": "SYNTHETIC CASE. 72-year-old man with COPD who gets breathless walking to the mailbox. On 2026-11-17 the treating physician ordered, supervised and evaluated pulse oximetry during a hallway walk: SpO2 92% at rest on room air, which dropped to 86% while walking on room air. The walk was not repeated with oxygen, so its effect on the exertional reading is not recorded. The physician hopes oxygen during exertion will relieve his breathlessness. No sleep study. He has had no angina, peripheral vascular disease or terminal illness."
+}

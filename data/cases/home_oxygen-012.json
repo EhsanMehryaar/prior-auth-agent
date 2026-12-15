@@ -1,0 +1,32 @@
+{
+  "case_id": "home_oxygen-012",
+  "synthetic": true,
+  "demographics": {
+    "age": 74,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "J44.9",
+      "description": "Chronic obstructive pulmonary disease, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "PaO2",
+      "value": 55,
+      "unit": "mm Hg",
+      "date": "2026-03-17",
+      "method": "arterial blood gas",
+      "context": "at rest, room air"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "home_oxygen",
+    "item": "Stationary oxygen concentrator",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-03-20"
+  },
+  "notes": "SYNTHETIC CASE. 74-year-old woman with COPD, clinic visit 2026-03-17. More breathless over the past month and sleeping in a chair. The treating physician ordered an arterial blood gas, which the hospital laboratory ran the same day and the physician reviewed: PaO2 55 mm Hg at rest on room air. Her physician expects oxygen at home to ease the breathlessness. Request: stationary concentrator. She has no angina, no peripheral vascular disease and no terminal illness."
+}

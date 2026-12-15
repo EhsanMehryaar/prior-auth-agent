@@ -1,0 +1,36 @@
+{
+  "case_id": "bariatric_surgery-032",
+  "synthetic": true,
+  "demographics": {
+    "age": 55,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "E66.01",
+      "description": "Morbid (severe) obesity due to excess calories"
+    },
+    {
+      "icd10": "I10",
+      "description": "Essential (primary) hypertension"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "BMI",
+      "value": 42.9,
+      "unit": "kg/m2",
+      "date": "2026-04-27",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "bariatric_surgery",
+    "item": "Sleeve gastrectomy",
+    "ordering_practitioner": "bariatric surgeon (synthetic)",
+    "request_date": "2026-05-01"
+  },
+  "notes": "SYNTHETIC CASE. 55-year-old man, Medicare through disability. BMI 42.9 kg/m2 on 2026-04-27, hypertension. A medically supervised program of eight months did not succeed. The surgeon requests a stand-alone sleeve gastrectomy. Whether the operation will be open or laparoscopic is not stated on the form or in the letter."
+}

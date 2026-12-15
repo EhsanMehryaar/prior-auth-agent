@@ -1,0 +1,218 @@
+[
+  {
+    "query": "AHI threshold for CPAP coverage",
+    "expected": "240.4-C5",
+    "service": "cpap"
+  },
+  {
+    "query": "patient with AHI of 8 events per hour and excessive daytime sleepiness",
+    "expected": "240.4-C5",
+    "service": "cpap"
+  },
+  {
+    "query": "documented hypertension, ischemic heart disease or history of stroke",
+    "expected": "240.4-C5",
+    "service": "cpap"
+  },
+  {
+    "query": "which home sleep test devices are accepted for diagnosing OSA",
+    "expected": "240.4-C3",
+    "service": "cpap"
+  },
+  {
+    "query": "attended polysomnography in a sleep laboratory plus clinical evaluation",
+    "expected": "240.4-C3",
+    "service": "cpap"
+  },
+  {
+    "query": "who has to order the sleep study",
+    "expected": "240.4-C4",
+    "service": "cpap"
+  },
+  {
+    "query": "patient education on proper use of the CPAP device",
+    "expected": "240.4-C2",
+    "service": "cpap"
+  },
+  {
+    "query": "can a family member caregiver operate the device",
+    "expected": "240.4-C2",
+    "service": "cpap"
+  },
+  {
+    "query": "initial 12-week trial and continued coverage after benefit",
+    "expected": "240.4-C1",
+    "service": "cpap"
+  },
+  {
+    "query": "sleep test with less than 2 hours of recorded sleep",
+    "expected": "240.4-C6",
+    "service": "cpap"
+  },
+  {
+    "query": "hypopnea definition with 4% oxygen desaturation",
+    "expected": "240.4-C7",
+    "service": "cpap"
+  },
+  {
+    "query": "what does respiratory disturbance index mean",
+    "expected": "240.4-A1",
+    "service": "cpap"
+  },
+  {
+    "query": "other diagnostic tests not sufficient for coverage",
+    "expected": "240.4-X1",
+    "service": "cpap"
+  },
+  {
+    "query": "coverage for patients enrolled in a clinical research study",
+    "expected": "240.4-C8",
+    "service": "cpap"
+  },
+  {
+    "query": "resting arterial PO2 of 52 mm Hg on room air",
+    "expected": "240.2-C5",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "oxygen saturation 87% at rest breathing room air",
+    "expected": "240.2-C5",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "oxygen level drops only during sleep with nocturnal restlessness",
+    "expected": "240.2-C6",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "saturation falls below 88% during an exercise walk test",
+    "expected": "240.2-C7",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "PO2 57 mm Hg with dependent edema from congestive heart failure",
+    "expected": "240.2-C8",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "erythrocythemia with hematocrit above 56%",
+    "expected": "240.2-C8",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "pulse oximetry done by the DME supplier",
+    "expected": "240.2-C2",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "blood gas and oximetry results conflict",
+    "expected": "240.2-C3",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "qualifying test within 2 days of hospital discharge",
+    "expected": "240.2-C4",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "angina without hypoxemia",
+    "expected": "240.2-X1",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "breathlessness without cor pulmonale",
+    "expected": "240.2-X2",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "peripheral vascular disease with desaturation in the extremities",
+    "expected": "240.2-X3",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "terminal illness patient requesting home oxygen",
+    "expected": "240.2-X4",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "portable oxygen system for a patient who is mobile in the home",
+    "expected": "240.2-D2",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "skin pigmentation and altitude affecting oxygen readings",
+    "expected": "240.2-C9",
+    "service": "home_oxygen"
+  },
+  {
+    "query": "BMI of 38 with an obesity-related co-morbidity requesting gastric bypass",
+    "expected": "100.1-C1",
+    "service": "bariatric_surgery"
+  },
+  {
+    "query": "patient previously unsuccessful with medical weight loss treatment",
+    "expected": "100.1-C1",
+    "service": "bariatric_surgery"
+  },
+  {
+    "query": "does type 2 diabetes count as a co-morbidity",
+    "expected": "100.1-C3",
+    "service": "bariatric_surgery"
+  },
+  {
+    "query": "does the surgery need a certified bariatric surgery center",
+    "expected": "100.1-C2",
+    "service": "bariatric_surgery"
+  },
+  {
+    "query": "laparoscopic sleeve gastrectomy coverage decided by the MAC",
+    "expected": "100.1-D1",
+    "service": "bariatric_surgery"
+  },
+  {
+    "query": "open sleeve gastrectomy",
+    "expected": "100.1-X3",
+    "service": "bariatric_surgery"
+  },
+  {
+    "query": "intragastric balloon for weight loss",
+    "expected": "100.1-X3",
+    "service": "bariatric_surgery",
+    "known_miss": "BM25 can't match 'intragastric' to the policy's 'gastric balloon'; expected to pass with hybrid retrieval in Week 4"
+  },
+  {
+    "query": "surgery for obesity alone without co-morbid conditions",
+    "expected": "100.1-X1",
+    "service": "bariatric_surgery"
+  },
+  {
+    "query": "very low calorie supplemented fasting as a general obesity treatment",
+    "expected": "100.1-X2",
+    "service": "bariatric_surgery"
+  },
+  {
+    "query": "supplemented fasting before surgery for a patient with heart disease",
+    "expected": "100.1-D3",
+    "service": "bariatric_surgery"
+  },
+  {
+    "query": "bariatric procedure not named in any NCD",
+    "expected": "100.1-D2",
+    "service": "bariatric_surgery"
+  },
+  {
+    "query": "how does adjustable gastric banding work",
+    "expected": "100.1-A6",
+    "service": "bariatric_surgery"
+  },
+  {
+    "query": "duodenal switch biliopancreatic diversion",
+    "expected": "100.1-A5",
+    "service": "bariatric_surgery"
+  },
+  {
+    "query": "non-surgical obesity treatment for hypothyroidism or Cushing's disease",
+    "expected": "100.1-A1",
+    "service": "bariatric_surgery"
+  }
+]

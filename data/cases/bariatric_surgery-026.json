@@ -1,0 +1,40 @@
+{
+  "case_id": "bariatric_surgery-026",
+  "synthetic": true,
+  "demographics": {
+    "age": 69,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "E66.01",
+      "description": "Morbid (severe) obesity due to excess calories"
+    },
+    {
+      "icd10": "I10",
+      "description": "Essential (primary) hypertension"
+    },
+    {
+      "icd10": "M17.0",
+      "description": "Bilateral primary osteoarthritis of knee"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "BMI",
+      "value": 41.7,
+      "unit": "kg/m2",
+      "date": "2026-03-23",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "bariatric_surgery",
+    "item": "Stand-alone laparoscopic sleeve gastrectomy",
+    "ordering_practitioner": "bariatric surgeon (synthetic)",
+    "request_date": "2026-03-27"
+  },
+  "notes": "SYNTHETIC CASE. 69-year-old man with BMI 41.7 kg/m2 (2026-03-23), hypertension, and knee osteoarthritis made worse by his weight. He was unsuccessful with nine months of supervised diet and exercise and then with a weight-loss medicine. The program proposes a laparoscopic sleeve gastrectomy as the only operation; no second stage is planned."
+}

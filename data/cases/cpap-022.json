@@ -1,0 +1,32 @@
+{
+  "case_id": "cpap-022",
+  "synthetic": true,
+  "demographics": {
+    "age": 72,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult) (pediatric)"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "AHI",
+      "value": 26,
+      "unit": "events/h",
+      "date": "2026-10-14",
+      "method": "attended PSG",
+      "context": "6.1 hours of recorded sleep"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-11-06"
+  },
+  "notes": "SYNTHETIC CASE. 72-year-old man, evaluated 2026-09-30, with obstructive sleep apnea on an attended PSG in the sleep laboratory of 2026-10-14 (ordered by the treating physician, supervised by the sleep physician): AHI 26 events per hour, 6.1 hours of recorded sleep. The supplier offered CPAP education three times. He refused each session, saying he will work it out himself, and has had no instruction in using the device. He lives alone and has no caregiver. The request asks for delivery of the device anyway. He is not in any study."
+}

@@ -1,0 +1,36 @@
+{
+  "case_id": "cpap-008",
+  "synthetic": true,
+  "demographics": {
+    "age": 60,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult)"
+    },
+    {
+      "icd10": "I10",
+      "description": "Essential (primary) hypertension"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "AHI",
+      "value": 27.0,
+      "unit": "events/h",
+      "date": "2026-11-09",
+      "method": "HST Type III",
+      "context": "6.6 hours of recorded sleep"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-11-18"
+  },
+  "notes": "SYNTHETIC CASE. 60-year-old woman seen on 2026-11-03 for snoring and morning headaches; clinical evaluation documents treated hypertension. A home sleep test report with a Type III device dated 2026-11-09 shows AHI 27 events per hour over 6.6 hours of recorded sleep. The report does not say who ordered the test or whether it was read under physician supervision. Patient completed CPAP education with the supplier on 2026-11-16. Not enrolled in any clinical study."
+}

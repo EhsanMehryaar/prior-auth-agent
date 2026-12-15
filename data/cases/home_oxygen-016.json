@@ -1,0 +1,40 @@
+{
+  "case_id": "home_oxygen-016",
+  "synthetic": true,
+  "demographics": {
+    "age": 78,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "J44.9",
+      "description": "Chronic obstructive pulmonary disease, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "PaO2",
+      "value": 48,
+      "unit": "mm Hg",
+      "date": "2026-01-22",
+      "method": "arterial blood gas",
+      "context": "at rest, room air"
+    },
+    {
+      "name": "PaO2",
+      "value": 54,
+      "unit": "mm Hg",
+      "date": "2026-01-28",
+      "method": "arterial blood gas",
+      "context": "at rest, room air"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "home_oxygen",
+    "item": "Stationary oxygen concentrator",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-01-30"
+  },
+  "notes": "SYNTHETIC CASE. Discharge summary. 78-year-old man, inpatient from 2026-01-22 to 2026-01-30 with a COPD exacerbation. On admission PaO2 was 48 mm Hg at rest on room air. After treatment the treating physician ordered and evaluated a second arterial blood gas from the hospital laboratory on 2026-01-28: PaO2 54 mm Hg at rest on room air. Discharged home 2026-01-30 with a request for a stationary oxygen concentrator, which is expected to improve his recovery. History negative for angina, peripheral vascular disease and terminal illness."
+}

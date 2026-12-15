@@ -1,0 +1,32 @@
+{
+  "case_id": "cpap-011",
+  "synthetic": true,
+  "demographics": {
+    "age": 62,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult) (pediatric)"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "RDI",
+      "value": 18,
+      "unit": "events/h",
+      "date": "2026-07-08",
+      "method": "HST Type II",
+      "context": "7.2 hours of recorded sleep"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-07-20"
+  },
+  "notes": "SYNTHETIC CASE. Sleep clinic letter. This 62-year-old man came in on 2026-06-29 because his wife hears him stop breathing at night. I examined him and took a full sleep history. I ordered an unattended home study with a Type II monitor, which our sleep physician supervised and read on 2026-07-08. The lab reports the respiratory disturbance index rather than the AHI: RDI 18 events per hour across 7.2 hours of recorded sleep. He has no daytime complaints and no cardiovascular history. On 2026-07-16 the supplier taught him to use and clean the machine and watched him fit the mask. He is not part of any research study."
+}

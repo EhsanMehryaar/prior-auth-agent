@@ -1,0 +1,48 @@
+{
+  "case_id": "home_oxygen-023",
+  "synthetic": true,
+  "demographics": {
+    "age": 73,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "I73.9",
+      "description": "Peripheral vascular disease, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "SpO2",
+      "value": 82,
+      "unit": "%",
+      "date": "2026-03-10",
+      "method": "pulse oximetry",
+      "context": "left toe, at rest, room air"
+    },
+    {
+      "name": "PaO2",
+      "value": 84,
+      "unit": "mm Hg",
+      "date": "2026-03-10",
+      "method": "arterial blood gas",
+      "context": "at rest, room air"
+    },
+    {
+      "name": "SaO2",
+      "value": 96,
+      "unit": "%",
+      "date": "2026-03-10",
+      "method": "arterial blood gas",
+      "context": "at rest, room air"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "home_oxygen",
+    "item": "Stationary oxygen concentrator",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-03-13"
+  },
+  "notes": "SYNTHETIC CASE. 73-year-old woman with severe peripheral vascular disease of the left leg. The foot is dusky, and an oximeter on the left toe reads SpO2 82%. An arterial blood gas taken from the wrist on 2026-03-10, ordered and evaluated by the treating physician and run by the hospital laboratory, shows PaO2 84 mm Hg with SaO2 96% at rest on room air. The surgeon hopes that home oxygen will help the foot heal, and the treating physician requests a stationary concentrator for this purpose. She is not breathless. Angina: no. Terminal illness: no."
+}

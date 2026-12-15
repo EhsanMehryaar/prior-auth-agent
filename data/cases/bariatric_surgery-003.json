@@ -1,0 +1,47 @@
+{
+  "case_id": "bariatric_surgery-003",
+  "synthetic": true,
+  "demographics": {
+    "age": 55,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "E66.01",
+      "description": "Morbid (severe) obesity due to excess calories"
+    },
+    {
+      "icd10": "Z68.38",
+      "description": "Body mass index [BMI] 38.0-38.9, adult"
+    },
+    {
+      "icd10": "E11.9",
+      "description": "Type 2 diabetes mellitus without complications"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "BMI",
+      "value": 39.4,
+      "unit": "kg/m2",
+      "date": "2026-08-18",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [
+    {
+      "name": "medically supervised weight-loss program",
+      "start_date": "2025-06-01",
+      "end_date": "2026-01-31",
+      "outcome": "lost 4 kg, regained"
+    }
+  ],
+  "requested_service": {
+    "service": "bariatric_surgery",
+    "item": "Endoscopic sleeve gastroplasty",
+    "ordering_practitioner": "bariatric surgeon (synthetic)",
+    "request_date": "2026-08-24"
+  },
+  "notes": "SYNTHETIC CASE. 55-year-old woman seen by the bariatric program on 2026-08-18. BMI 39.4 kg/m2 with type 2 diabetes. She was previously unsuccessful with an 8-month medically supervised weight-loss program. The surgeon requests endoscopic sleeve gastroplasty, an endoscopic suturing procedure that the bariatric surgery NCD does not name as covered or non-covered."
+}

@@ -1,0 +1,40 @@
+{
+  "case_id": "home_oxygen-028",
+  "synthetic": true,
+  "demographics": {
+    "age": 65,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "D57.1",
+      "description": "Sickle-cell disease without crisis"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "PaO2",
+      "value": 68,
+      "unit": "mm Hg",
+      "date": "2026-08-25",
+      "method": "arterial blood gas",
+      "context": "at rest, room air"
+    },
+    {
+      "name": "SaO2",
+      "value": 93,
+      "unit": "%",
+      "date": "2026-08-25",
+      "method": "arterial blood gas",
+      "context": "at rest, room air"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "home_oxygen",
+    "item": "Stationary oxygen concentrator",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-08-28"
+  },
+  "notes": "SYNTHETIC CASE. 65-year-old man with sickle cell disease and three admissions for acute chest syndrome this year. Arterial blood gas of 2026-08-25, ordered and evaluated by the treating physician and run by the hospital laboratory: PaO2 68 mm Hg with SaO2 93% at rest on room air. No sleep or exercise testing. The hematologist and the treating physician write that he does not meet the hypoxemia criteria of subsection B, and ask the MAC to use its discretion for another condition: they want oxygen at home for his sickle cell disease, to relieve the painful episodes he is having now. He is not breathless. No angina, peripheral vascular disease or terminal illness. No edema; pulmonary pressure normal on echocardiogram."
+}

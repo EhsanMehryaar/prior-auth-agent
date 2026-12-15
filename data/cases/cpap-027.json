@@ -1,0 +1,32 @@
+{
+  "case_id": "cpap-027",
+  "synthetic": true,
+  "demographics": {
+    "age": 67,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult) (pediatric)"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "AHI",
+      "value": 23,
+      "unit": "events/h",
+      "date": "2026-08-10",
+      "method": "HST Type IV",
+      "context": "6.2 hours of recorded sleep"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-08-25"
+  },
+  "notes": "SYNTHETIC CASE. 67-year-old woman, clinical evaluation 2026-07-29 for snoring and morning headache. The treating physician ordered a home sleep test, supervised by a sleep physician. The one-page result of 2026-08-10 reads: Type IV monitor, AHI 23 events per hour, 6.2 hours of recorded sleep, obstructive sleep apnea. How many channels the monitor recorded is not stated. CPAP training with the supplier was completed on 2026-08-21. She is not enrolled in research."
+}

@@ -1,0 +1,44 @@
+{
+  "case_id": "home_oxygen-015",
+  "synthetic": true,
+  "demographics": {
+    "age": 69,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "J44.9",
+      "description": "Chronic obstructive pulmonary disease, unspecified"
+    },
+    {
+      "icd10": "G47.00",
+      "description": "Insomnia, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "SpO2",
+      "value": 97,
+      "unit": "%",
+      "date": "2026-05-14",
+      "method": "overnight oximetry",
+      "context": "awake, room air"
+    },
+    {
+      "name": "SpO2",
+      "value": 90,
+      "unit": "%",
+      "date": "2026-05-14",
+      "method": "overnight oximetry",
+      "context": "during sleep, room air"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "home_oxygen",
+    "item": "Stationary oxygen concentrator for use during sleep",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-05-22"
+  },
+  "notes": "SYNTHETIC CASE. 69-year-old man with COPD who has developed insomnia, restless nights and poor concentration, seen 2026-05-11. Overnight oximetry on room air was ordered by the treating physician, carried out by the hospital's sleep laboratory on 2026-05-14 and evaluated by the treating physician. Saturation fell from 97% awake to 90% during sleep, a drop of 7 points, and stayed there for most of the night. The physician attributes the insomnia and poor concentration to these falls in oxygen and expects nocturnal oxygen to help. One stationary unit for use during sleep is requested. No angina; no peripheral vascular disease; no terminal illness."
+}

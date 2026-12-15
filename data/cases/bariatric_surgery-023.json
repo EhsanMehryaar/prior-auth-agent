@@ -1,0 +1,32 @@
+{
+  "case_id": "bariatric_surgery-023",
+  "synthetic": true,
+  "demographics": {
+    "age": 46,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "E66.9",
+      "description": "Obesity, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "BMI",
+      "value": 37.3,
+      "unit": "kg/m2",
+      "date": "2026-05-25",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "bariatric_surgery",
+    "item": "Supplemented fasting program (very low calorie diet)",
+    "ordering_practitioner": "bariatric surgeon (synthetic)",
+    "request_date": "2026-05-29"
+  },
+  "notes": "SYNTHETIC CASE. 46-year-old woman, Medicare through disability after a spinal injury. BMI 37.3 kg/m2 on 2026-05-25. Blood pressure, glucose, lipids, thyroid and cortisol tests are normal, the sleep study was negative, and no condition related to her weight was found. She requests a 16-week supplemented fasting program to lose weight. No operation is planned."
+}

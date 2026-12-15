@@ -1,0 +1,36 @@
+{
+  "case_id": "cpap-026",
+  "synthetic": true,
+  "demographics": {
+    "age": 58,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult) (pediatric)"
+    },
+    {
+      "icd10": "I10",
+      "description": "Essential (primary) hypertension"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "AHI",
+      "value": 20,
+      "unit": "events/h",
+      "date": "2026-10-22",
+      "method": "HST Type III",
+      "context": "6.7 hours of recorded sleep"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-11-13"
+  },
+  "notes": "SYNTHETIC CASE. 58-year-old man with hypertension. He bought a Type III home sleep test from a website and used it on 2026-10-22: AHI 20 events per hour over 6.7 hours of recorded sleep. His treating physician did not order the test and first heard of it at the visit on 2026-11-02, when a clinical evaluation was done and obstructive sleep apnea was recorded on the strength of the website's report. The report is computer-generated; no physician supervised the test. The supplier educated him in the use of CPAP on 2026-11-10. No clinical study is involved."
+}

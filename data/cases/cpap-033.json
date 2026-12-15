@@ -1,0 +1,32 @@
+{
+  "case_id": "cpap-033",
+  "synthetic": true,
+  "demographics": {
+    "age": 57,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult) (pediatric)"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "AHI",
+      "value": 22,
+      "unit": "events/h",
+      "date": "2026-07-07",
+      "method": "HST Type III",
+      "context": "7.1 hours of recorded sleep"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-07-24"
+  },
+  "notes": "SYNTHETIC CASE. 57-year-old woman. Documents received: (1) Type III home sleep test of 2026-07-07, ordered by the treating physician and supervised by a sleep physician: AHI 22 events per hour, 7.1 hours of recorded sleep, obstructive sleep apnea. (2) Supplier's certificate of CPAP education dated 2026-07-21. (3) Statement that the patient is not in a clinical study. The file holds no visit note, and whether a clinical evaluation took place is not recorded."
+}

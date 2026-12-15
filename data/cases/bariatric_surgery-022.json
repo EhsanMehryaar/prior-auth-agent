@@ -1,0 +1,36 @@
+{
+  "case_id": "bariatric_surgery-022",
+  "synthetic": true,
+  "demographics": {
+    "age": 51,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "E66.01",
+      "description": "Morbid (severe) obesity due to excess calories"
+    },
+    {
+      "icd10": "E11.9",
+      "description": "Type 2 diabetes mellitus without complications"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "BMI",
+      "value": 39.0,
+      "unit": "kg/m2",
+      "date": "2026-11-30",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "bariatric_surgery",
+    "item": "Laparoscopic Roux-en-Y gastric bypass",
+    "ordering_practitioner": "bariatric surgeon (synthetic)",
+    "request_date": "2026-12-04"
+  },
+  "notes": "SYNTHETIC CASE. 51-year-old man, Medicare through disability. BMI 39.0 kg/m2 on 2026-11-30 and type 2 diabetes. Asked about earlier treatment, he says he has never tried a diet, a program or medicine for his weight, and his primary care records confirm that none was ever prescribed. He would rather go straight to surgery. Laparoscopic Roux-en-Y gastric bypass is requested."
+}

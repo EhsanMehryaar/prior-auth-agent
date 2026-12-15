@@ -1,0 +1,72 @@
+{
+  "case_id": "cpap-006",
+  "outcome": "deny",
+  "confidence": 0.85,
+  "criteria": [
+    {
+      "criterion_id": "240.4-C1",
+      "criterion_type": "requirement",
+      "status": "met",
+      "patient_quote": "67-year-old man",
+      "policy_quote": "The use of CPAP is covered under Medicare when used in adult patients with OSA.",
+      "reasoning": "Adult with a working diagnosis of OSA."
+    },
+    {
+      "criterion_id": "240.4-C2",
+      "criterion_type": "requirement",
+      "status": "met",
+      "patient_quote": "Patient completed CPAP education with the supplier on 2026-10-19.",
+      "policy_quote": "The provider of CPAP must conduct education of the beneficiary prior to the use of the CPAP device",
+      "reasoning": "Education documented."
+    },
+    {
+      "criterion_id": "240.4-C3",
+      "criterion_type": "requirement",
+      "status": "not_met",
+      "patient_quote": "a Type IV home device recording only 2 channels",
+      "policy_quote": "unattended HST with a Type IV home sleep monitoring device that measures at least 3 channels",
+      "reasoning": "A Type IV device qualifies only if it measures at least 3 channels; this one recorded 2."
+    },
+    {
+      "criterion_id": "240.4-C4",
+      "criterion_type": "documentation",
+      "status": "met",
+      "patient_quote": "who ordered a home sleep test furnished under physician supervision",
+      "policy_quote": "The sleep test must have been previously ordered by the beneficiary’s treating physician and furnished under appropriate physician supervision.",
+      "reasoning": "Ordered by the treating physician and supervised."
+    },
+    {
+      "criterion_id": "240.4-C5",
+      "criterion_type": "requirement",
+      "status": "not_met",
+      "patient_quote": "AHI 22 events per hour",
+      "policy_quote": "An initial 12-week period of CPAP is covered in adult patients with OSA if either of the following criterion using the AHI or RDI are met",
+      "reasoning": "The AHI of 22 comes from a test that does not qualify, so there is no qualifying AHI or RDI to meet either route."
+    },
+    {
+      "criterion_id": "240.4-C6",
+      "criterion_type": "requirement",
+      "status": "met",
+      "patient_quote": "over 6.0 hours of recorded sleep",
+      "policy_quote": "If the AHI or RDI is calculated based on less than 2 hours of continuous recorded sleep",
+      "reasoning": "More than 2 hours of recorded sleep."
+    },
+    {
+      "criterion_id": "240.4-C8",
+      "criterion_type": "ced",
+      "status": "not_applicable",
+      "patient_quote": "Not enrolled in any clinical study.",
+      "policy_quote": "Medicare provides the following limited coverage for CPAP in adult beneficiaries who do not qualify for CPAP coverage based on criteria 1-7 above.",
+      "reasoning": "Patient is not enrolled in a study, so CED does not apply."
+    },
+    {
+      "criterion_id": "240.4-X1",
+      "criterion_type": "exclusion",
+      "status": "not_met",
+      "patient_quote": "a Type IV home device recording only 2 channels",
+      "policy_quote": "other diagnostic tests for the diagnosis of OSA, other than those noted above for prescribing CPAP, are not sufficient for the coverage of CPAP.",
+      "reasoning": "A 2-channel device is not one of the listed tests, so the exclusion applies."
+    }
+  ],
+  "rationale": "The diagnosis rests on a 2-channel Type IV home test. The policy accepts Type IV only with at least 3 channels, so the test is not sufficient for CPAP coverage."
+}

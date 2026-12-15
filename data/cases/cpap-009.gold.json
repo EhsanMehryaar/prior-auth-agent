@@ -1,0 +1,72 @@
+{
+  "case_id": "cpap-009",
+  "outcome": "needs_human_review",
+  "confidence": 0.55,
+  "criteria": [
+    {
+      "criterion_id": "240.4-C1",
+      "criterion_type": "requirement",
+      "status": "met",
+      "patient_quote": "66-year-old man",
+      "policy_quote": "The use of CPAP is covered under Medicare when used in adult patients with OSA.",
+      "reasoning": "Adult with OSA."
+    },
+    {
+      "criterion_id": "240.4-C2",
+      "criterion_type": "requirement",
+      "status": "met",
+      "patient_quote": "Patient completed CPAP education with the supplier on 2026-11-11.",
+      "policy_quote": "The provider of CPAP must conduct education of the beneficiary prior to the use of the CPAP device",
+      "reasoning": "Education documented."
+    },
+    {
+      "criterion_id": "240.4-C3",
+      "criterion_type": "requirement",
+      "status": "missing_evidence",
+      "patient_quote": "the device type, number of channels and recording time are not documented",
+      "policy_quote": "A positive diagnosis of OSA for the coverage of CPAP must include a clinical evaluation and a positive",
+      "reasoning": "Cannot tell whether the sleep study was a PSG or a qualifying HST."
+    },
+    {
+      "criterion_id": "240.4-C4",
+      "criterion_type": "documentation",
+      "status": "met",
+      "patient_quote": "who ordered a sleep study furnished under physician supervision",
+      "policy_quote": "The sleep test must have been previously ordered by the beneficiary’s treating physician and furnished under appropriate physician supervision.",
+      "reasoning": "Ordered by the treating physician and supervised."
+    },
+    {
+      "criterion_id": "240.4-C5",
+      "criterion_type": "requirement",
+      "status": "met",
+      "patient_quote": "AHI 19 events per hour",
+      "policy_quote": "AHI or RDI greater than or equal to 15 events per hour",
+      "reasoning": "AHI 19 is at least 15, assuming the test qualifies (see C3)."
+    },
+    {
+      "criterion_id": "240.4-C6",
+      "criterion_type": "requirement",
+      "status": "missing_evidence",
+      "patient_quote": "the device type, number of channels and recording time are not documented",
+      "policy_quote": "If the AHI or RDI is calculated based on less than 2 hours of continuous recorded sleep",
+      "reasoning": "Recording time is unknown, so the 2-hour rule cannot be checked."
+    },
+    {
+      "criterion_id": "240.4-C8",
+      "criterion_type": "ced",
+      "status": "not_applicable",
+      "patient_quote": "Not enrolled in any clinical study.",
+      "policy_quote": "Medicare provides the following limited coverage for CPAP in adult beneficiaries who do not qualify for CPAP coverage based on criteria 1-7 above.",
+      "reasoning": "Patient is not enrolled in a study, so CED does not apply."
+    },
+    {
+      "criterion_id": "240.4-X1",
+      "criterion_type": "exclusion",
+      "status": "missing_evidence",
+      "patient_quote": "the device type, number of channels and recording time are not documented",
+      "policy_quote": "other diagnostic tests for the diagnosis of OSA, other than those noted above for prescribing CPAP, are not sufficient for the coverage of CPAP.",
+      "reasoning": "Cannot tell whether a covered test type was used."
+    }
+  ],
+  "rationale": "AHI 19 would qualify, but the record does not say what kind of sleep test produced it or how long the patient slept. Missing evidence goes to a human."
+}

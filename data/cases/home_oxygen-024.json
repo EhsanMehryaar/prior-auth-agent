@@ -1,0 +1,40 @@
+{
+  "case_id": "home_oxygen-024",
+  "synthetic": true,
+  "demographics": {
+    "age": 67,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "J44.9",
+      "description": "Chronic obstructive pulmonary disease, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "PaO2",
+      "value": 56,
+      "unit": "mm Hg",
+      "date": "2026-05-05",
+      "method": "arterial blood gas",
+      "context": "at rest, room air"
+    },
+    {
+      "name": "hematocrit",
+      "value": 56,
+      "unit": "%",
+      "date": "2026-05-05",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "home_oxygen",
+    "item": "Stationary oxygen concentrator",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-05-08"
+  },
+  "notes": "SYNTHETIC CASE. 67-year-old man with COPD and increasing dyspnea, seen 2026-05-05. Arterial blood gas ordered and evaluated by the treating physician, hospital laboratory: PaO2 56 mm Hg at rest, breathing room air. Hematocrit 56%. No leg swelling. Echocardiogram shows normal pulmonary artery pressure, and the EKG has no P pulmonale. The physician expects oxygen to ease his dyspnea and requests a stationary concentrator. Overnight and exercise testing have not been done. He does not have angina, peripheral vascular disease or a terminal illness."
+}

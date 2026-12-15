@@ -1,0 +1,40 @@
+{
+  "case_id": "bariatric_surgery-031",
+  "synthetic": true,
+  "demographics": {
+    "age": 72,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "E11.9",
+      "description": "Type 2 diabetes mellitus without complications"
+    },
+    {
+      "icd10": "M17.11",
+      "description": "Unilateral primary osteoarthritis, right knee"
+    },
+    {
+      "icd10": "E66.9",
+      "description": "Obesity, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "BMI",
+      "value": 46.3,
+      "unit": "kg/m2",
+      "date": "2026-11-23",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "bariatric_surgery",
+    "item": "Supplemented fasting with medical monitoring before knee replacement",
+    "ordering_practitioner": "bariatric surgeon (synthetic)",
+    "request_date": "2026-11-27"
+  },
+  "notes": "SYNTHETIC CASE. 72-year-old man with type 2 diabetes and end-stage arthritis of the right knee, BMI 46.3 kg/m2 on 2026-11-23. The orthopedic surgeon will not replace the knee until he loses weight, because diabetes and obesity together make infection too likely. Ordinary dieting and medication were judged unsuitable in the time available. An 8-week supplemented fasting program, with a physician visit and blood tests every week, is requested before the knee replacement."
+}

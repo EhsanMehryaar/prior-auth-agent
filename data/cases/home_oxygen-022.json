@@ -1,0 +1,32 @@
+{
+  "case_id": "home_oxygen-022",
+  "synthetic": true,
+  "demographics": {
+    "age": 70,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "I20.9",
+      "description": "Angina pectoris, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "SpO2",
+      "value": 98,
+      "unit": "%",
+      "date": "2026-09-29",
+      "method": "pulse oximetry",
+      "context": "at rest, room air"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "home_oxygen",
+    "item": "Oxygen for intermittent use",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-10-02"
+  },
+  "notes": "SYNTHETIC CASE. 70-year-old man with stable angina pectoris, seen 2026-09-29. He gets chest tightness when gardening, without breathlessness. Pulse oximetry was ordered and evaluated by the treating physician and performed under her supervision: SpO2 98% at rest on room air. He asks for oxygen at home to use when the chest tightness comes on, and the physician believes it may ease the attacks. Echocardiogram normal. No peripheral vascular disease, no terminal illness."
+}

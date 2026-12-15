@@ -1,0 +1,40 @@
+{
+  "case_id": "cpap-003",
+  "synthetic": true,
+  "demographics": {
+    "age": 58,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult)"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "AHI",
+      "value": 15.0,
+      "unit": "events/h",
+      "date": "2026-11-02",
+      "method": "HST Type II",
+      "context": "5.9 hours of recorded sleep"
+    },
+    {
+      "name": "Epworth Sleepiness Scale",
+      "value": 6,
+      "unit": "points",
+      "date": "2026-10-20",
+      "method": "questionnaire",
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-11-12"
+  },
+  "notes": "SYNTHETIC CASE. 58-year-old woman evaluated in sleep clinic on 2026-10-20 after her partner reported loud snoring and pauses in breathing. Clinical evaluation found an Epworth score of 6; she denies daytime sleepiness, mood or cognitive changes, and insomnia. No history of hypertension, ischemic heart disease or stroke. Unattended home sleep test with a Type II device was ordered by the treating physician and furnished under physician supervision on 2026-11-02: AHI 15.0 events per hour over 5.9 hours of recorded sleep. Patient completed CPAP education with the supplier on 2026-11-10 and demonstrated correct device use. Not enrolled in any clinical study."
+}

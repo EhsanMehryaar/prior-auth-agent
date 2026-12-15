@@ -1,0 +1,36 @@
+{
+  "case_id": "cpap-014",
+  "synthetic": true,
+  "demographics": {
+    "age": 70,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult) (pediatric)"
+    },
+    {
+      "icd10": "I25.10",
+      "description": "Atherosclerotic heart disease of native coronary artery without angina pectoris"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "AHI",
+      "value": 12,
+      "unit": "events/h",
+      "date": "2026-09-24",
+      "method": "HST Type IV, 3 channels",
+      "context": "5.8 hours of recorded sleep"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-10-09"
+  },
+  "notes": "SYNTHETIC CASE. Cardiology asked for a sleep evaluation of this 70-year-old man with ischemic heart disease (coronary stent 2023). Evaluated in person on 2026-09-10: snores, wakes unrefreshed, Epworth 8. I ordered a home sleep test, done under our sleep physician's supervision on 2026-09-24 with a Type IV monitor that records three channels: airflow, oxygen saturation and heart rate. Result: AHI 12 events per hour, 5.8 hours of recorded sleep, obstructive sleep apnea confirmed. CPAP education given by the supplier on 2026-10-06; he operated the machine correctly. No participation in a clinical study."
+}

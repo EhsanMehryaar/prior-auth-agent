@@ -1,0 +1,40 @@
+{
+  "case_id": "home_oxygen-008",
+  "synthetic": true,
+  "demographics": {
+    "age": 64,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "R06.00",
+      "description": "Dyspnea, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "SpO2",
+      "value": 96,
+      "unit": "%",
+      "date": "2026-09-22",
+      "method": "pulse oximetry",
+      "context": "at rest, room air"
+    },
+    {
+      "name": "SpO2",
+      "value": 94,
+      "unit": "%",
+      "date": "2026-09-22",
+      "method": "pulse oximetry, 6-minute walk",
+      "context": "during exercise, room air"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "home_oxygen",
+    "item": "Oxygen for intermittent use",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-09-24"
+  },
+  "notes": "SYNTHETIC CASE. 64-year-old woman seen on 2026-09-22 for episodes of breathlessness. Pulse oximetry ordered and evaluated by the treating physician and performed under his supervision that day showed SpO2 96% at rest on room air and 94% during a 6-minute walk. Echocardiogram on 2026-09-15 is normal, with no sign of cor pulmonale. The physician requests intermittent home oxygen to relieve the breathlessness. No history of angina, peripheral vascular disease or terminal illness."
+}

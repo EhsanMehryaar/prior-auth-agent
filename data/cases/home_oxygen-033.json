@@ -1,0 +1,36 @@
+{
+  "case_id": "home_oxygen-033",
+  "synthetic": true,
+  "demographics": {
+    "age": 80,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "J44.9",
+      "description": "Chronic obstructive pulmonary disease, unspecified"
+    },
+    {
+      "icd10": "I50.9",
+      "description": "Heart failure, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "PaO2",
+      "value": 54,
+      "unit": "mm Hg",
+      "date": "2026-06-23",
+      "method": "arterial blood gas",
+      "context": "at rest"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "home_oxygen",
+    "item": "Stationary oxygen concentrator",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-06-26"
+  },
+  "notes": "SYNTHETIC CASE. 80-year-old man with COPD and heart failure, seen 2026-06-23 with increasing breathlessness. He was brought in by ambulance and had been given oxygen on the way. The treating physician ordered and evaluated an arterial blood gas from the hospital laboratory: PaO2 54 mm Hg at rest. The laboratory slip leaves the field for inspired oxygen empty, so it is not known whether he was on room air. He was not admitted. A stationary concentrator is requested to relieve his breathlessness at home. No sleep or exercise testing. Angina, peripheral vascular disease and terminal illness have been ruled out."
+}

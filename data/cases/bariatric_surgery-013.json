@@ -1,0 +1,36 @@
+{
+  "case_id": "bariatric_surgery-013",
+  "synthetic": true,
+  "demographics": {
+    "age": 66,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "E66.01",
+      "description": "Morbid (severe) obesity due to excess calories"
+    },
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult) (pediatric)"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "BMI",
+      "value": 38.4,
+      "unit": "kg/m2",
+      "date": "2026-09-14",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "bariatric_surgery",
+    "item": "Open biliopancreatic diversion with gastric reduction duodenal switch",
+    "ordering_practitioner": "bariatric surgeon (synthetic)",
+    "request_date": "2026-09-18"
+  },
+  "notes": "SYNTHETIC CASE. Letter from the bariatric surgeon, 2026-09-14. My patient is a 66-year-old man with a BMI of 38.4 kg/m2 and severe obstructive sleep apnea caused by his obesity. He has been through a medically supervised diet (2024) and treatment with a weight-loss injection (2025); his weight is back where it started. I ask for approval of an open biliopancreatic diversion with gastric reduction duodenal switch."
+}

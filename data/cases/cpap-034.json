@@ -1,0 +1,36 @@
+{
+  "case_id": "cpap-034",
+  "synthetic": true,
+  "demographics": {
+    "age": 64,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult) (pediatric)"
+    },
+    {
+      "icd10": "I10",
+      "description": "Essential (primary) hypertension"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "AHI",
+      "value": 14,
+      "unit": "events/h",
+      "date": "2026-11-12",
+      "method": "HST Type II",
+      "context": "5.6 hours of recorded sleep"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-11-30"
+  },
+  "notes": "SYNTHETIC CASE. 64-year-old man with hypertension on two medicines, clinically evaluated on 2026-10-29. The treating physician ordered a Type II home sleep test. The testing company's report of 2026-11-12 gives AHI 14 events per hour over 5.6 hours of recorded sleep and a diagnosis of obstructive sleep apnea. The report is unsigned, and nothing in the file shows whether a physician supervised the test. He learned to use the CPAP device with the supplier on 2026-11-26. He is not a participant in any clinical study."
+}

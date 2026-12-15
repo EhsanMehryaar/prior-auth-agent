@@ -1,0 +1,36 @@
+{
+  "case_id": "cpap-025",
+  "synthetic": true,
+  "demographics": {
+    "age": 74,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult) (pediatric)"
+    },
+    {
+      "icd10": "I10",
+      "description": "Essential (primary) hypertension"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "AHI",
+      "value": 5.6,
+      "unit": "events/h",
+      "date": "2026-08-31",
+      "method": "attended PSG",
+      "context": "9 events over 1.6 hours of continuous recorded sleep"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-09-16"
+  },
+  "notes": "SYNTHETIC CASE. 74-year-old woman with treated hypertension, clinically evaluated on 2026-08-13 for witnessed pauses in breathing. Attended PSG, sleep laboratory, 2026-08-31, ordered by the treating physician and supervised by the laboratory physician. She could not settle: 1.6 hours of continuous recorded sleep with 9 apneas and hypopneas, which the report turns into an AHI of 5.6 events per hour and calls mild obstructive sleep apnea. No second night was arranged. The supplier completed her CPAP education on 2026-09-14. She is not taking part in a trial of any kind."
+}

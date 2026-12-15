@@ -1,0 +1,40 @@
+{
+  "case_id": "cpap-017",
+  "synthetic": true,
+  "demographics": {
+    "age": 61,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult) (pediatric)"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "AHI",
+      "value": 31,
+      "unit": "events/h",
+      "date": "2026-08-28",
+      "method": "Type IV, 2 channels",
+      "context": "at-home screening"
+    },
+    {
+      "name": "AHI",
+      "value": 28,
+      "unit": "events/h",
+      "date": "2026-10-12",
+      "method": "attended PSG",
+      "context": "7.0 hours of recorded sleep"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-10-30"
+  },
+  "notes": "SYNTHETIC CASE. 61-year-old man. In August a two-channel screening device at home suggested AHI 31, which the clinic did not accept as diagnostic. After a clinical evaluation on 2026-09-17 the treating physician ordered a full study. Attended PSG in the sleep laboratory on 2026-10-12, under physician supervision, recorded AHI 28 events per hour during 7.0 hours of recorded sleep. The request relies on the PSG only. The supplier's educator trained him in CPAP use on 2026-10-27. He has not joined any clinical study."
+}

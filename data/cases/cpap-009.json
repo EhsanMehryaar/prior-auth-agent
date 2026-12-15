@@ -1,0 +1,40 @@
+{
+  "case_id": "cpap-009",
+  "synthetic": true,
+  "demographics": {
+    "age": 66,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult)"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "AHI",
+      "value": 19.0,
+      "unit": "events/h",
+      "date": "2026-11-04",
+      "method": null,
+      "context": null
+    },
+    {
+      "name": "Epworth Sleepiness Scale",
+      "value": 15,
+      "unit": "points",
+      "date": "2026-10-26",
+      "method": "questionnaire",
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-11-13"
+  },
+  "notes": "SYNTHETIC CASE. 66-year-old man seen on 2026-10-26 for daytime sleepiness (Epworth 15) and witnessed apneas. Clinical evaluation completed by the treating physician, who ordered a sleep study furnished under physician supervision. The referral letter states only that a sleep study on 2026-11-04 showed AHI 19 events per hour; the device type, number of channels and recording time are not documented. Patient completed CPAP education with the supplier on 2026-11-11. Not enrolled in any clinical study."
+}

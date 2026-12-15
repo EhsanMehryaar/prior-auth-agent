@@ -1,0 +1,36 @@
+{
+  "case_id": "bariatric_surgery-021",
+  "synthetic": true,
+  "demographics": {
+    "age": 64,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "E66.01",
+      "description": "Morbid (severe) obesity due to excess calories"
+    },
+    {
+      "icd10": "E11.9",
+      "description": "Type 2 diabetes mellitus without complications"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "BMI",
+      "value": 48.8,
+      "unit": "kg/m2",
+      "date": "2026-01-19",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "bariatric_surgery",
+    "item": "Jejunoileal bypass",
+    "ordering_practitioner": "bariatric surgeon (synthetic)",
+    "request_date": "2026-01-23"
+  },
+  "notes": "SYNTHETIC CASE. 64-year-old woman, BMI 48.8 kg/m2 at the visit of 2026-01-19, with type 2 diabetes. She did not succeed with a medically supervised program in 2025. The request is for a jejunoileal bypass, an intestinal bypass operation that leaves the stomach intact."
+}

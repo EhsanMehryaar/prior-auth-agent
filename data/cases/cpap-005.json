@@ -1,0 +1,44 @@
+{
+  "case_id": "cpap-005",
+  "synthetic": true,
+  "demographics": {
+    "age": 69,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "R06.83",
+      "description": "Snoring"
+    },
+    {
+      "icd10": "G47.10",
+      "description": "Hypersomnia, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "AHI",
+      "value": 3.2,
+      "unit": "events/h",
+      "date": "2026-08-20",
+      "method": "attended PSG",
+      "context": "7.1 hours of recorded sleep"
+    },
+    {
+      "name": "Epworth Sleepiness Scale",
+      "value": 12,
+      "unit": "points",
+      "date": "2026-08-04",
+      "method": "questionnaire",
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-08-30"
+  },
+  "notes": "SYNTHETIC CASE. 69-year-old woman referred on 2026-08-04 for daytime sleepiness (Epworth 12) and snoring. Clinical evaluation completed by the sleep physician. Attended polysomnography in a sleep laboratory, ordered by the treating physician and performed under physician supervision on 2026-08-20: AHI 3.2 events per hour over 7.1 hours of recorded sleep, below the diagnostic threshold for obstructive sleep apnea. Her primary care physician requested a CPAP trial anyway; patient completed CPAP education with the supplier on 2026-08-28. Not enrolled in any clinical study."
+}

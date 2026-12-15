@@ -1,0 +1,40 @@
+{
+  "case_id": "bariatric_surgery-016",
+  "synthetic": true,
+  "demographics": {
+    "age": 54,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "E66.01",
+      "description": "Morbid (severe) obesity due to excess calories"
+    },
+    {
+      "icd10": "I10",
+      "description": "Essential (primary) hypertension"
+    },
+    {
+      "icd10": "K21.9",
+      "description": "Gastro-esophageal reflux disease without esophagitis"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "BMI",
+      "value": 43.1,
+      "unit": "kg/m2",
+      "date": "2026-08-17",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "bariatric_surgery",
+    "item": "Laparoscopic Roux-en-Y gastric bypass",
+    "ordering_practitioner": "bariatric surgeon (synthetic)",
+    "request_date": "2026-08-21"
+  },
+  "notes": "SYNTHETIC CASE. 54-year-old woman, disabled, BMI 43.1 kg/m2 on 2026-08-17, hypertension on two medicines, severe acid reflux. In June the team discussed a laparoscopic sleeve gastrectomy, but because of the reflux this plan was dropped. A 12-month physician-supervised diet and exercise program ended in 2026-05 without success. The procedure now requested is a laparoscopic Roux-en-Y gastric bypass."
+}

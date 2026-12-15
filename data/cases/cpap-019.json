@@ -1,0 +1,32 @@
+{
+  "case_id": "cpap-019",
+  "synthetic": true,
+  "demographics": {
+    "age": 64,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "I10",
+      "description": "Essential (primary) hypertension"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "AHI",
+      "value": 4.9,
+      "unit": "events/h",
+      "date": "2026-09-11",
+      "method": "HST Type II",
+      "context": "7.4 hours of recorded sleep"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-09-25"
+  },
+  "notes": "SYNTHETIC CASE. 64-year-old man with hypertension on lisinopril, evaluated 2026-08-27 for falling asleep at work (Epworth 16). A Type II home sleep test was ordered by the treating physician and supervised by a sleep physician. Report of 2026-09-11: AHI 4.9 events per hour over 7.4 hours of recorded sleep, study negative for obstructive sleep apnea. The physician asks for CPAP because the symptoms are typical. Supplier education completed 2026-09-22. Not a research participant."
+}

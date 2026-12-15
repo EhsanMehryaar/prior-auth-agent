@@ -1,0 +1,48 @@
+{
+  "case_id": "cpap-020",
+  "synthetic": true,
+  "demographics": {
+    "age": 60,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult) (pediatric)"
+    },
+    {
+      "icd10": "E11.9",
+      "description": "Type 2 diabetes mellitus without complications"
+    },
+    {
+      "icd10": "E66.9",
+      "description": "Obesity, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "AHI",
+      "value": 8,
+      "unit": "events/h",
+      "date": "2026-10-01",
+      "method": "HST Type III",
+      "context": "6.0 hours of recorded sleep"
+    },
+    {
+      "name": "BMI",
+      "value": 34,
+      "unit": "kg/m2",
+      "date": "2026-09-14",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-10-16"
+  },
+  "notes": "SYNTHETIC CASE. 60-year-old woman with type 2 diabetes and obesity (BMI 34), assessed on 2026-09-14 for snoring. She feels rested: Epworth 4, no insomnia. Mood and cognition normal on screening. Blood pressure 124/78 without medicines; no ischemic heart disease, no stroke. Type III home sleep test ordered by the treating physician, supervised and interpreted by a sleep physician on 2026-10-01: AHI 8 events per hour, 6.0 hours of recorded sleep, mild obstructive sleep apnea. She was educated in CPAP use by the supplier on 2026-10-13. She is in no clinical study."
+}

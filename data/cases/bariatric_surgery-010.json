@@ -1,0 +1,48 @@
+{
+  "case_id": "bariatric_surgery-010",
+  "synthetic": true,
+  "demographics": {
+    "age": 68,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "E66.01",
+      "description": "Morbid (severe) obesity due to excess calories"
+    },
+    {
+      "icd10": "Z68.43",
+      "description": "Body mass index [BMI] 50.0-59.9, adult"
+    },
+    {
+      "icd10": "I50.9",
+      "description": "Heart failure, unspecified"
+    },
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult)"
+    },
+    {
+      "icd10": "K43.2",
+      "description": "Incisional hernia without obstruction or gangrene"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "BMI",
+      "value": 51.5,
+      "unit": "kg/m2",
+      "date": "2026-08-11",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "bariatric_surgery",
+    "item": "Supplemented fasting (very low calorie diet) with medical monitoring before hernia repair",
+    "ordering_practitioner": "bariatric surgeon (synthetic)",
+    "request_date": "2026-08-14"
+  },
+  "notes": "SYNTHETIC CASE. 68-year-old woman with heart failure, obstructive sleep apnea and a large incisional hernia, seen on 2026-08-11. BMI 51.5 kg/m2. The surgeon and cardiologist judge her anesthetic risk too high for hernia repair at her current weight, and conservative dieting has not been fast enough. A 10-week supplemented fasting program with weekly physician monitoring of electrolytes and cardiac status is requested to reduce weight before the hernia repair."
+}

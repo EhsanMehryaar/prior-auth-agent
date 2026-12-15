@@ -43,11 +43,11 @@ judge → [confident]  → final_decision
 
 ## 3. Stack
 
-- **Core:** Python, LangGraph, Pydantic, one LLM API (Claude or OpenAI)
+- **Core:** Python, LangGraph, Pydantic, one LLM API (Claude; Sonnet 5.5 is the default model, decided by Ehsan 2026-12-15)
 - **Retrieval:** Chroma or pgvector, rank_bm25, a reranker (a cross-encoder or Cohere)
 - **Observability:** Langfuse
-- **App:** FastAPI (backend), Streamlit (reviewer UI)
-- **Engineering:** pytest, GitHub Actions (CI + eval gate), Docker
+- **App:** Streamlit (reviewer UI), hosted on Streamlit Community Cloud
+- **Engineering:** pytest, GitHub Actions (CI + eval gate)
 
 ---
 
@@ -60,7 +60,6 @@ prior-auth-agent/
   src/agent/            # graph.py, nodes/, state.py, prompts/
   src/retrieval/        # ingest.py, hybrid.py, rerank.py
   src/schemas/          # Pydantic models: Case, Criterion, Decision
-  src/api/              # FastAPI
   app/                  # Streamlit reviewer UI
   evals/                # run_evals.py, metrics.py, reports/
   tests/
@@ -82,15 +81,28 @@ prior-auth-agent/
 | 7 | Add evaluation and tracing: decision accuracy, per-criterion accuracy, citation correctness, retrieval recall@k, failure-mode tagging, Langfuse traces. CI fails if accuracy drops. Expand the gold set to ~100 cases. | Eval report + CI gate |
 | 8 | Write the README with an architecture diagram and eval results, a blog post on what failed and how you fixed it, and a short demo video | Public repo + live demo + post |
 
+### Routing rules to build into the judge (Weeks 3 and 5)
+
+These come from how the policies were chunked in Week 1. Each criterion result carries its `criterion_type`, copied from the policy chunk (never chosen by the LLM). The `Decision` schema in `src/schemas/decision.py` enforces these rules.
+
+- **Hard criteria** (`requirement`, `exclusion`, `documentation`): the only kinds that can justify a **deny**, when one is `not_met`.
+- **`discretionary`** (240.2-D1/D2, 100.1-D1/D2/D3): the MAC may choose to cover. If one is in play (any status but `not_applicable`), the outcome is `needs_human_review`, unless a hard criterion fails.
+- **Home oxygen D1 exception:** 240.2-D1 is for patients "not described in subsection B", so a D1 patient always fails the hypoxemia criteria (240.2-C1, C5–C8). When D1 is in play, those failures don't count toward a deny and the case goes to `needs_human_review`. Exclusions (subsection C) and the testing rules (C2, C4) still deny. D1 is in play only when the request rests on another condition, not for a patient who simply misses the Group I/II thresholds. (Decided by Ehsan 2026-12-11.)
+- **Home oxygen routes:** 240.2-C5, C6, C7 and C8 are alternative ways to qualify, so they work as OR, not AND. If any route is met, failed routes don't matter. If none is met but one is missing evidence, failed routes don't deny and the case goes to `needs_human_review`. They deny only when no route is met or missing evidence. Other failed hard criteria (including 240.2-C1) still deny. (Decided by Ehsan 2026-12-15.)
+- **Bariatric exception:** the conditions for stand-alone sleeve gastrectomy (BMI ≥ 35, a co-morbidity, failed medical treatment) are split out as the hard requirement **100.1-D4**. It also applies to procedures not named in an NCD (100.1-D2), which repeats the same conditions. If D4 fails, the MAC can't cover the procedure, so the outcome is a deny.
+- **`ced`** (240.4-C8, CPAP coverage with evidence development): never a reason to deny. If it is `met` (the patient is in a study) or unclear, route to `needs_human_review`, since the agent can't verify that the study qualifies. For a patient who isn't in a study it is `not_applicable`.
+- **`definition`**: used to interpret readings and terms, never scored as a result on its own.
+- **Missing evidence** alone never leads to a deny: it goes to `needs_human_review`.
+
 ### Weekly checklist
 
-- [ ] Week 1: Policy ingestion, chunking and schemas
-- [ ] Week 2: 30 gold-labeled synthetic cases
-- [ ] Week 3: Linear graph runs on all cases
-- [ ] Week 4: Hybrid retrieval + reranking + Streamlit UI, deployed
-- [ ] Week 5: Critic/judge loop + human-in-the-loop checkpoint
-- [ ] Week 6: Retries, output repair, step limits, fault injection
-- [ ] Week 7: Eval harness + Langfuse tracing + CI regression gate (~100 cases)
+- [x] Week 1: Policy ingestion, chunking and schemas
+- [x] Week 2: 30 gold-labeled synthetic cases (31, reviewed by Ehsan)
+- [x] Week 3: Linear graph runs on all cases (31/31 ran; outcomes matching gold: 30/31 at first, 31/31 after the oxygen route rule)
+- [ ] Week 4: Hybrid retrieval + reranking + Streamlit UI, deployed (search and UI built 2026-12-15; deployment still to do)
+- [x] Week 5: Critic/judge loop + human-in-the-loop checkpoint (outcomes before and after the critic: Sonnet 27 to 31, Opus 31 to 31; pause and resume tested with a simulated low confidence)
+- [x] Week 6: Retries, output repair, step limits, fault injection (all 31 cases survive the injected faults; Sonnet run 31/31)
+- [x] Week 7: Eval harness + Langfuse tracing + CI regression gate (~100 cases) (100 cases run 2026-12-15: 98 outcomes matched, 67 of 69 held-out; 99 after Ehsan relabelled one case; the gate passes; Langfuse not tried with real keys)
 - [ ] Week 8: README, blog post, demo video
 
 ---

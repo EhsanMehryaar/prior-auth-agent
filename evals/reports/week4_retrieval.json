@@ -1,0 +1,942 @@
+{
+  "week1": {
+    "one service": {
+      "bm25": {
+        "queries": 43,
+        "top1": 37,
+        "top3": 42,
+        "top5": 43,
+        "mrr": 0.919,
+        "not_in_top3": [
+          {
+            "query": "intragastric balloon for weight loss",
+            "expected": "100.1-X3",
+            "got": [
+              "100.1-A6",
+              "100.1-A2",
+              "100.1-A8"
+            ]
+          }
+        ]
+      },
+      "semantic": {
+        "queries": 43,
+        "top1": 35,
+        "top3": 40,
+        "top5": 42,
+        "mrr": 0.872,
+        "not_in_top3": [
+          {
+            "query": "attended polysomnography in a sleep laboratory plus clinical evaluation",
+            "expected": "240.4-C3",
+            "got": [
+              "240.4-C4",
+              "240.4-C6",
+              "240.4-A1"
+            ]
+          },
+          {
+            "query": "terminal illness patient requesting home oxygen",
+            "expected": "240.2-X4",
+            "got": [
+              "240.2-C4",
+              "240.2-D2",
+              "240.2-D1"
+            ]
+          },
+          {
+            "query": "patient previously unsuccessful with medical weight loss treatment",
+            "expected": "100.1-C1",
+            "got": [
+              "100.1-A1",
+              "100.1-D3",
+              "100.1-X1"
+            ]
+          }
+        ]
+      },
+      "fused": {
+        "queries": 43,
+        "top1": 34,
+        "top3": 43,
+        "top5": 43,
+        "mrr": 0.884,
+        "not_in_top3": []
+      },
+      "fused+rerank": {
+        "queries": 43,
+        "top1": 37,
+        "top3": 42,
+        "top5": 43,
+        "mrr": 0.919,
+        "not_in_top3": [
+          {
+            "query": "terminal illness patient requesting home oxygen",
+            "expected": "240.2-X4",
+            "got": [
+              "240.2-C4",
+              "240.2-C1",
+              "240.2-D2"
+            ]
+          }
+        ]
+      }
+    },
+    "all services": {
+      "bm25": {
+        "queries": 43,
+        "top1": 37,
+        "top3": 42,
+        "top5": 43,
+        "mrr": 0.919,
+        "not_in_top3": [
+          {
+            "query": "intragastric balloon for weight loss",
+            "expected": "100.1-X3",
+            "got": [
+              "100.1-A6",
+              "100.1-A2",
+              "100.1-A8"
+            ]
+          }
+        ]
+      },
+      "semantic": {
+        "queries": 43,
+        "top1": 33,
+        "top3": 39,
+        "top5": 41,
+        "mrr": 0.836,
+        "not_in_top3": [
+          {
+            "query": "documented hypertension, ischemic heart disease or history of stroke",
+            "expected": "240.4-C5",
+            "got": [
+              "240.2-X3",
+              "240.2-C9",
+              "240.2-C8"
+            ]
+          },
+          {
+            "query": "attended polysomnography in a sleep laboratory plus clinical evaluation",
+            "expected": "240.4-C3",
+            "got": [
+              "240.4-C4",
+              "240.4-C6",
+              "240.2-C6"
+            ]
+          },
+          {
+            "query": "terminal illness patient requesting home oxygen",
+            "expected": "240.2-X4",
+            "got": [
+              "240.2-C4",
+              "240.2-D2",
+              "240.2-D1"
+            ]
+          },
+          {
+            "query": "patient previously unsuccessful with medical weight loss treatment",
+            "expected": "100.1-C1",
+            "got": [
+              "100.1-A1",
+              "100.1-D3",
+              "100.1-X1"
+            ]
+          }
+        ]
+      },
+      "fused": {
+        "queries": 43,
+        "top1": 33,
+        "top3": 42,
+        "top5": 42,
+        "mrr": 0.86,
+        "not_in_top3": [
+          {
+            "query": "documented hypertension, ischemic heart disease or history of stroke",
+            "expected": "240.4-C5",
+            "got": [
+              "240.2-C8",
+              "240.2-X3",
+              "240.2-C3"
+            ]
+          }
+        ]
+      },
+      "fused+rerank": {
+        "queries": 43,
+        "top1": 37,
+        "top3": 42,
+        "top5": 43,
+        "mrr": 0.919,
+        "not_in_top3": [
+          {
+            "query": "terminal illness patient requesting home oxygen",
+            "expected": "240.2-X4",
+            "got": [
+              "240.2-C4",
+              "240.2-C1",
+              "240.2-D2"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "plain": {
+    "one service": {
+      "bm25": {
+        "queries": 28,
+        "top1": 8,
+        "top3": 14,
+        "top5": 17,
+        "mrr": 0.398,
+        "not_in_top3": [
+          {
+            "query": "spouse can help run the machine at night",
+            "expected": "240.4-C2",
+            "got": []
+          },
+          {
+            "query": "finger sensor and artery sample disagree, which one wins",
+            "expected": "240.2-C3",
+            "got": [
+              "240.2-C8",
+              "240.2-X3",
+              "240.2-C6"
+            ]
+          },
+          {
+            "query": "gets low on oxygen only when walking upstairs",
+            "expected": "240.2-C7",
+            "got": [
+              "240.2-X1",
+              "240.2-C6",
+              "240.2-C3"
+            ]
+          },
+          {
+            "query": "borderline oxygen level with swollen legs",
+            "expected": "240.2-C8",
+            "got": [
+              "240.2-C9",
+              "240.2-X1",
+              "240.2-C6"
+            ]
+          },
+          {
+            "query": "too many red blood cells with a borderline oxygen level",
+            "expected": "240.2-C8",
+            "got": [
+              "240.2-X1",
+              "240.2-C9",
+              "240.2-C3"
+            ]
+          },
+          {
+            "query": "hospice patient with cancer",
+            "expected": "240.2-X4",
+            "got": [
+              "240.2-C4",
+              "240.2-C9",
+              "240.2-C1"
+            ]
+          },
+          {
+            "query": "lightweight tank to carry from room to room",
+            "expected": "240.2-D2",
+            "got": [
+              "240.2-C5",
+              "240.2-C9",
+              "240.2-C7"
+            ]
+          },
+          {
+            "query": "does living in the mountains change the cutoff",
+            "expected": "240.2-C9",
+            "got": []
+          },
+          {
+            "query": "dieting failed and the patient has sleep apnea, wants stomach bypass",
+            "expected": "100.1-C1",
+            "got": [
+              "100.1-A4",
+              "100.1-A5",
+              "100.1-X3"
+            ]
+          },
+          {
+            "query": "healthy apart from being very overweight",
+            "expected": "100.1-X1",
+            "got": [
+              "100.1-A2",
+              "100.1-A7",
+              "100.1-A4"
+            ]
+          },
+          {
+            "query": "does the hospital need special accreditation for weight loss surgery",
+            "expected": "100.1-C2",
+            "got": [
+              "100.1-A6",
+              "100.1-D3",
+              "100.1-A2"
+            ]
+          },
+          {
+            "query": "new endoscopic procedure the policy doesn't mention",
+            "expected": "100.1-D2",
+            "got": [
+              "100.1-A8",
+              "100.1-A3",
+              "100.1-A7"
+            ]
+          },
+          {
+            "query": "removing most of the stomach to leave a narrow tube",
+            "expected": "100.1-A7",
+            "got": [
+              "100.1-A8",
+              "100.1-A6",
+              "100.1-A5"
+            ]
+          },
+          {
+            "query": "high blood sugar as a weight-related illness",
+            "expected": "100.1-C3",
+            "got": [
+              "100.1-A2",
+              "100.1-D4",
+              "100.1-X1"
+            ]
+          }
+        ]
+      },
+      "semantic": {
+        "queries": 28,
+        "top1": 19,
+        "top3": 20,
+        "top5": 25,
+        "mrr": 0.739,
+        "not_in_top3": [
+          {
+            "query": "how many breathing pauses an hour does someone need before the machine is paid for",
+            "expected": "240.4-C5",
+            "got": [
+              "240.4-C7",
+              "240.4-C6",
+              "240.4-A1"
+            ]
+          },
+          {
+            "query": "take-home sleep recorder with only two sensors",
+            "expected": "240.4-C3",
+            "got": [
+              "240.4-C6",
+              "240.4-A1",
+              "240.4-C4"
+            ]
+          },
+          {
+            "query": "patient volunteered for a research trial of the device",
+            "expected": "240.4-C8",
+            "got": [
+              "240.4-C2",
+              "240.4-C4",
+              "240.4-C3"
+            ]
+          },
+          {
+            "query": "borderline oxygen level with swollen legs",
+            "expected": "240.2-C8",
+            "got": [
+              "240.2-C7",
+              "240.2-X3",
+              "240.2-C6"
+            ]
+          },
+          {
+            "query": "too many red blood cells with a borderline oxygen level",
+            "expected": "240.2-C8",
+            "got": [
+              "240.2-X3",
+              "240.2-X1",
+              "240.2-C7"
+            ]
+          },
+          {
+            "query": "healthy apart from being very overweight",
+            "expected": "100.1-X1",
+            "got": [
+              "100.1-A2",
+              "100.1-A1",
+              "100.1-D3"
+            ]
+          },
+          {
+            "query": "new endoscopic procedure the policy doesn't mention",
+            "expected": "100.1-D2",
+            "got": [
+              "100.1-X3",
+              "100.1-C2",
+              "100.1-D1"
+            ]
+          },
+          {
+            "query": "removing most of the stomach to leave a narrow tube",
+            "expected": "100.1-A7",
+            "got": [
+              "100.1-A3",
+              "100.1-A6",
+              "100.1-A8"
+            ]
+          }
+        ]
+      },
+      "fused": {
+        "queries": 28,
+        "top1": 11,
+        "top3": 21,
+        "top5": 25,
+        "mrr": 0.568,
+        "not_in_top3": [
+          {
+            "query": "finger sensor and artery sample disagree, which one wins",
+            "expected": "240.2-C3",
+            "got": [
+              "240.2-C8",
+              "240.2-X3",
+              "240.2-C6"
+            ]
+          },
+          {
+            "query": "gets low on oxygen only when walking upstairs",
+            "expected": "240.2-C7",
+            "got": [
+              "240.2-C6",
+              "240.2-X1",
+              "240.2-C3"
+            ]
+          },
+          {
+            "query": "borderline oxygen level with swollen legs",
+            "expected": "240.2-C8",
+            "got": [
+              "240.2-C9",
+              "240.2-C7",
+              "240.2-C6"
+            ]
+          },
+          {
+            "query": "hospice patient with cancer",
+            "expected": "240.2-X4",
+            "got": [
+              "240.2-C4",
+              "240.2-C9",
+              "240.2-D1"
+            ]
+          },
+          {
+            "query": "healthy apart from being very overweight",
+            "expected": "100.1-X1",
+            "got": [
+              "100.1-A2",
+              "100.1-A7",
+              "100.1-A1"
+            ]
+          },
+          {
+            "query": "new endoscopic procedure the policy doesn't mention",
+            "expected": "100.1-D2",
+            "got": [
+              "100.1-A3",
+              "100.1-X3",
+              "100.1-A7"
+            ]
+          },
+          {
+            "query": "removing most of the stomach to leave a narrow tube",
+            "expected": "100.1-A7",
+            "got": [
+              "100.1-A8",
+              "100.1-A6",
+              "100.1-A3"
+            ]
+          }
+        ]
+      },
+      "fused+rerank": {
+        "queries": 28,
+        "top1": 20,
+        "top3": 23,
+        "top5": 25,
+        "mrr": 0.786,
+        "not_in_top3": [
+          {
+            "query": "gets low on oxygen only when walking upstairs",
+            "expected": "240.2-C7",
+            "got": [
+              "240.2-C1",
+              "240.2-C5",
+              "240.2-X2"
+            ]
+          },
+          {
+            "query": "too many red blood cells with a borderline oxygen level",
+            "expected": "240.2-C8",
+            "got": [
+              "240.2-X3",
+              "240.2-X1",
+              "240.2-X2"
+            ]
+          },
+          {
+            "query": "hospice patient with cancer",
+            "expected": "240.2-X4",
+            "got": [
+              "240.2-C1",
+              "240.2-D2",
+              "240.2-D1"
+            ]
+          },
+          {
+            "query": "healthy apart from being very overweight",
+            "expected": "100.1-X1",
+            "got": [
+              "100.1-A2",
+              "100.1-C1",
+              "100.1-A1"
+            ]
+          },
+          {
+            "query": "new endoscopic procedure the policy doesn't mention",
+            "expected": "100.1-D2",
+            "got": [
+              "100.1-X3",
+              "100.1-C1",
+              "100.1-A7"
+            ]
+          }
+        ]
+      }
+    },
+    "all services": {
+      "bm25": {
+        "queries": 28,
+        "top1": 7,
+        "top3": 10,
+        "top5": 15,
+        "mrr": 0.329,
+        "not_in_top3": [
+          {
+            "query": "how many breathing pauses an hour does someone need before the machine is paid for",
+            "expected": "240.4-C5",
+            "got": [
+              "240.4-C6",
+              "240.2-C4",
+              "240.2-X4"
+            ]
+          },
+          {
+            "query": "spouse can help run the machine at night",
+            "expected": "240.4-C2",
+            "got": []
+          },
+          {
+            "query": "patient only slept 70 minutes during the test",
+            "expected": "240.4-C6",
+            "got": [
+              "240.2-C7",
+              "240.2-C4",
+              "240.2-C6"
+            ]
+          },
+          {
+            "query": "does the patient get to keep the machine after the first three months",
+            "expected": "240.4-C1",
+            "got": [
+              "100.1-A7",
+              "100.1-A2",
+              "100.1-C2"
+            ]
+          },
+          {
+            "query": "finger sensor and artery sample disagree, which one wins",
+            "expected": "240.2-C3",
+            "got": [
+              "240.2-C8",
+              "100.1-D4",
+              "100.1-C1"
+            ]
+          },
+          {
+            "query": "gets low on oxygen only when walking upstairs",
+            "expected": "240.2-C7",
+            "got": [
+              "240.2-X1",
+              "100.1-A2",
+              "240.4-C1"
+            ]
+          },
+          {
+            "query": "borderline oxygen level with swollen legs",
+            "expected": "240.2-C8",
+            "got": [
+              "240.2-C9",
+              "240.2-X1",
+              "240.2-C6"
+            ]
+          },
+          {
+            "query": "too many red blood cells with a borderline oxygen level",
+            "expected": "240.2-C8",
+            "got": [
+              "240.2-X1",
+              "240.2-C9",
+              "240.2-C3"
+            ]
+          },
+          {
+            "query": "chest pain from heart disease but normal oxygen level",
+            "expected": "240.2-X1",
+            "got": [
+              "240.4-C5",
+              "240.2-C9",
+              "240.2-C6"
+            ]
+          },
+          {
+            "query": "hospice patient with cancer",
+            "expected": "240.2-X4",
+            "got": [
+              "240.2-C4",
+              "240.2-C9",
+              "240.2-C1"
+            ]
+          },
+          {
+            "query": "lightweight tank to carry from room to room",
+            "expected": "240.2-D2",
+            "got": [
+              "240.2-C5",
+              "240.2-C9",
+              "240.2-C7"
+            ]
+          },
+          {
+            "query": "does living in the mountains change the cutoff",
+            "expected": "240.2-C9",
+            "got": []
+          },
+          {
+            "query": "dieting failed and the patient has sleep apnea, wants stomach bypass",
+            "expected": "100.1-C1",
+            "got": [
+              "240.4-A1",
+              "100.1-A4",
+              "240.4-C7"
+            ]
+          },
+          {
+            "query": "healthy apart from being very overweight",
+            "expected": "100.1-X1",
+            "got": [
+              "100.1-A2",
+              "100.1-A7",
+              "100.1-A4"
+            ]
+          },
+          {
+            "query": "does the hospital need special accreditation for weight loss surgery",
+            "expected": "100.1-C2",
+            "got": [
+              "240.2-C4",
+              "100.1-A6",
+              "100.1-D3"
+            ]
+          },
+          {
+            "query": "new endoscopic procedure the policy doesn't mention",
+            "expected": "100.1-D2",
+            "got": [
+              "100.1-A8",
+              "100.1-A3",
+              "100.1-A7"
+            ]
+          },
+          {
+            "query": "removing most of the stomach to leave a narrow tube",
+            "expected": "100.1-A7",
+            "got": [
+              "100.1-A8",
+              "100.1-A6",
+              "100.1-A5"
+            ]
+          },
+          {
+            "query": "high blood sugar as a weight-related illness",
+            "expected": "100.1-C3",
+            "got": [
+              "240.2-C4",
+              "240.2-X4",
+              "240.2-C3"
+            ]
+          }
+        ]
+      },
+      "semantic": {
+        "queries": 28,
+        "top1": 17,
+        "top3": 19,
+        "top5": 23,
+        "mrr": 0.671,
+        "not_in_top3": [
+          {
+            "query": "how many breathing pauses an hour does someone need before the machine is paid for",
+            "expected": "240.4-C5",
+            "got": [
+              "240.4-C7",
+              "240.4-C6",
+              "240.4-A1"
+            ]
+          },
+          {
+            "query": "take-home sleep recorder with only two sensors",
+            "expected": "240.4-C3",
+            "got": [
+              "240.4-C6",
+              "240.4-A1",
+              "240.2-C6"
+            ]
+          },
+          {
+            "query": "does the patient get to keep the machine after the first three months",
+            "expected": "240.4-C1",
+            "got": [
+              "100.1-C2",
+              "240.2-C4",
+              "240.2-D1"
+            ]
+          },
+          {
+            "query": "patient volunteered for a research trial of the device",
+            "expected": "240.4-C8",
+            "got": [
+              "240.4-C2",
+              "240.4-C4",
+              "100.1-D3"
+            ]
+          },
+          {
+            "query": "borderline oxygen level with swollen legs",
+            "expected": "240.2-C8",
+            "got": [
+              "240.2-C7",
+              "240.2-X3",
+              "240.2-C6"
+            ]
+          },
+          {
+            "query": "too many red blood cells with a borderline oxygen level",
+            "expected": "240.2-C8",
+            "got": [
+              "240.2-X3",
+              "240.2-X1",
+              "240.2-C7"
+            ]
+          },
+          {
+            "query": "healthy apart from being very overweight",
+            "expected": "100.1-X1",
+            "got": [
+              "100.1-A2",
+              "100.1-A1",
+              "100.1-D3"
+            ]
+          },
+          {
+            "query": "new endoscopic procedure the policy doesn't mention",
+            "expected": "100.1-D2",
+            "got": [
+              "100.1-X3",
+              "100.1-C2",
+              "100.1-D1"
+            ]
+          },
+          {
+            "query": "removing most of the stomach to leave a narrow tube",
+            "expected": "100.1-A7",
+            "got": [
+              "100.1-A3",
+              "100.1-A6",
+              "100.1-A8"
+            ]
+          }
+        ]
+      },
+      "fused": {
+        "queries": 28,
+        "top1": 8,
+        "top3": 17,
+        "top5": 23,
+        "mrr": 0.467,
+        "not_in_top3": [
+          {
+            "query": "take-home sleep recorder with only two sensors",
+            "expected": "240.4-C3",
+            "got": [
+              "240.2-C6",
+              "240.4-C6",
+              "240.4-A1"
+            ]
+          },
+          {
+            "query": "does the patient get to keep the machine after the first three months",
+            "expected": "240.4-C1",
+            "got": [
+              "100.1-C2",
+              "240.4-X1",
+              "240.2-C4"
+            ]
+          },
+          {
+            "query": "patient volunteered for a research trial of the device",
+            "expected": "240.4-C8",
+            "got": [
+              "240.4-C2",
+              "240.4-C3",
+              "240.2-C4"
+            ]
+          },
+          {
+            "query": "finger sensor and artery sample disagree, which one wins",
+            "expected": "240.2-C3",
+            "got": [
+              "240.2-C8",
+              "240.2-X3",
+              "100.1-D4"
+            ]
+          },
+          {
+            "query": "gets low on oxygen only when walking upstairs",
+            "expected": "240.2-C7",
+            "got": [
+              "240.2-X1",
+              "240.2-C6",
+              "240.2-C3"
+            ]
+          },
+          {
+            "query": "borderline oxygen level with swollen legs",
+            "expected": "240.2-C8",
+            "got": [
+              "240.2-C9",
+              "240.2-C6",
+              "240.2-C7"
+            ]
+          },
+          {
+            "query": "dieting failed and the patient has sleep apnea, wants stomach bypass",
+            "expected": "100.1-C1",
+            "got": [
+              "100.1-A4",
+              "100.1-A5",
+              "100.1-X3"
+            ]
+          },
+          {
+            "query": "healthy apart from being very overweight",
+            "expected": "100.1-X1",
+            "got": [
+              "100.1-A2",
+              "100.1-A7",
+              "100.1-A1"
+            ]
+          },
+          {
+            "query": "new endoscopic procedure the policy doesn't mention",
+            "expected": "100.1-D2",
+            "got": [
+              "100.1-A3",
+              "100.1-X3",
+              "100.1-A7"
+            ]
+          },
+          {
+            "query": "removing most of the stomach to leave a narrow tube",
+            "expected": "100.1-A7",
+            "got": [
+              "100.1-A8",
+              "100.1-A6",
+              "100.1-A3"
+            ]
+          },
+          {
+            "query": "high blood sugar as a weight-related illness",
+            "expected": "100.1-C3",
+            "got": [
+              "100.1-A2",
+              "100.1-D4",
+              "100.1-X1"
+            ]
+          }
+        ]
+      },
+      "fused+rerank": {
+        "queries": 28,
+        "top1": 19,
+        "top3": 23,
+        "top5": 25,
+        "mrr": 0.766,
+        "not_in_top3": [
+          {
+            "query": "gets low on oxygen only when walking upstairs",
+            "expected": "240.2-C7",
+            "got": [
+              "240.2-C1",
+              "240.2-C5",
+              "240.2-X2"
+            ]
+          },
+          {
+            "query": "too many red blood cells with a borderline oxygen level",
+            "expected": "240.2-C8",
+            "got": [
+              "240.2-X3",
+              "240.2-X1",
+              "240.2-X2"
+            ]
+          },
+          {
+            "query": "hospice patient with cancer",
+            "expected": "240.2-X4",
+            "got": [
+              "240.2-C1",
+              "240.2-D2",
+              "100.1-D3"
+            ]
+          },
+          {
+            "query": "healthy apart from being very overweight",
+            "expected": "100.1-X1",
+            "got": [
+              "100.1-A2",
+              "100.1-C1",
+              "100.1-A1"
+            ]
+          },
+          {
+            "query": "new endoscopic procedure the policy doesn't mention",
+            "expected": "100.1-D2",
+            "got": [
+              "100.1-X3",
+              "100.1-C1",
+              "100.1-A7"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

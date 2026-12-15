@@ -1,0 +1,72 @@
+{
+  "case_id": "cpap-005",
+  "outcome": "deny",
+  "confidence": 0.95,
+  "criteria": [
+    {
+      "criterion_id": "240.4-C1",
+      "criterion_type": "requirement",
+      "status": "not_met",
+      "patient_quote": "below the diagnostic threshold for obstructive sleep apnea",
+      "policy_quote": "The use of CPAP is covered under Medicare when used in adult patients with OSA.",
+      "reasoning": "Adult, but OSA has not been diagnosed."
+    },
+    {
+      "criterion_id": "240.4-C2",
+      "criterion_type": "requirement",
+      "status": "met",
+      "patient_quote": "patient completed CPAP education with the supplier on 2026-08-28",
+      "policy_quote": "The provider of CPAP must conduct education of the beneficiary prior to the use of the CPAP device",
+      "reasoning": "Education documented."
+    },
+    {
+      "criterion_id": "240.4-C3",
+      "criterion_type": "requirement",
+      "status": "not_met",
+      "patient_quote": "AHI 3.2 events per hour over 7.1 hours of recorded sleep, below the diagnostic threshold for obstructive sleep apnea",
+      "policy_quote": "A positive diagnosis of OSA for the coverage of CPAP must include a clinical evaluation and a positive",
+      "reasoning": "The PSG is a covered test type but it is not positive."
+    },
+    {
+      "criterion_id": "240.4-C4",
+      "criterion_type": "documentation",
+      "status": "met",
+      "patient_quote": "ordered by the treating physician and performed under physician supervision",
+      "policy_quote": "The sleep test must have been previously ordered by the beneficiary’s treating physician and furnished under appropriate physician supervision.",
+      "reasoning": "Ordered by the treating physician and supervised."
+    },
+    {
+      "criterion_id": "240.4-C5",
+      "criterion_type": "requirement",
+      "status": "not_met",
+      "patient_quote": "AHI 3.2 events per hour",
+      "policy_quote": "An initial 12-week period of CPAP is covered in adult patients with OSA if either of the following criterion using the AHI or RDI are met",
+      "reasoning": "AHI 3.2 is below 5, so neither AHI route is met, despite the sleepiness."
+    },
+    {
+      "criterion_id": "240.4-C6",
+      "criterion_type": "requirement",
+      "status": "met",
+      "patient_quote": "over 7.1 hours of recorded sleep",
+      "policy_quote": "If the AHI or RDI is calculated based on less than 2 hours of continuous recorded sleep",
+      "reasoning": "More than 2 hours of recorded sleep."
+    },
+    {
+      "criterion_id": "240.4-C8",
+      "criterion_type": "ced",
+      "status": "not_applicable",
+      "patient_quote": "Not enrolled in any clinical study.",
+      "policy_quote": "Medicare provides the following limited coverage for CPAP in adult beneficiaries who do not qualify for CPAP coverage based on criteria 1-7 above.",
+      "reasoning": "Patient is not enrolled in a study, so CED does not apply."
+    },
+    {
+      "criterion_id": "240.4-X1",
+      "criterion_type": "exclusion",
+      "status": "met",
+      "patient_quote": "Attended polysomnography in a sleep laboratory",
+      "policy_quote": "other diagnostic tests for the diagnosis of OSA, other than those noted above for prescribing CPAP, are not sufficient for the coverage of CPAP.",
+      "reasoning": "A covered test type was used."
+    }
+  ],
+  "rationale": "AHI 3.2 on attended PSG is below 5, so there is no OSA diagnosis and no AHI route to coverage. Sleepiness alone does not qualify."
+}

@@ -1,0 +1,48 @@
+{
+  "case_id": "home_oxygen-018",
+  "synthetic": true,
+  "demographics": {
+    "age": 65,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "J84.10",
+      "description": "Pulmonary fibrosis, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "PaO2",
+      "value": 63,
+      "unit": "mm Hg",
+      "date": "2026-07-14",
+      "method": "arterial blood gas",
+      "context": "at rest, room air"
+    },
+    {
+      "name": "PaO2",
+      "value": 54,
+      "unit": "mm Hg",
+      "date": "2026-07-14",
+      "method": "arterial blood gas",
+      "context": "during exercise, room air"
+    },
+    {
+      "name": "PaO2",
+      "value": 72,
+      "unit": "mm Hg",
+      "date": "2026-07-14",
+      "method": "arterial blood gas",
+      "context": "during exercise, on oxygen"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "home_oxygen",
+    "item": "Oxygen for use during exertion",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-07-17"
+  },
+  "notes": "SYNTHETIC CASE. 65-year-old man with pulmonary fibrosis who has to stop on every flight of stairs. Formal cycle test on 2026-07-14 with arterial samples, ordered and evaluated by the treating physician and analysed by the hospital laboratory. At rest, daytime, room air: PaO2 63 mm Hg. During exercise on room air PaO2 fell to 54 mm Hg. With 3 L/min oxygen the same exercise gave PaO2 72 mm Hg. Oxygen during exertion is requested and is expected to let him manage stairs at home. No record of angina, peripheral vascular disease or terminal illness in his history, confirmed with the patient."
+}

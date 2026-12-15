@@ -1,0 +1,32 @@
+{
+  "case_id": "home_oxygen-009",
+  "synthetic": true,
+  "demographics": {
+    "age": 73,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "J44.9",
+      "description": "Chronic obstructive pulmonary disease, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "PaO2",
+      "value": 53,
+      "unit": "mm Hg",
+      "date": "2026-11-20",
+      "method": "arterial blood gas",
+      "context": "at rest, room air"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "home_oxygen",
+    "item": "Stationary oxygen concentrator plus portable oxygen system for use in the home",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-11-23"
+  },
+  "notes": "SYNTHETIC CASE. 73-year-old man with COPD seen on 2026-11-20. Arterial blood gas ordered and evaluated by the treating physician and performed by the hospital laboratory that day showed PaO2 53 mm Hg at rest, breathing room air. The physician notes oxygen is expected to relieve his dyspnea at home. He walks independently around his two-storey house throughout the day, and a stationary concentrator plus a portable oxygen system for use in the home are requested. No history of angina, peripheral vascular disease or terminal illness."
+}

@@ -1,0 +1,32 @@
+{
+  "case_id": "cpap-024",
+  "synthetic": true,
+  "demographics": {
+    "age": 69,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult) (pediatric)"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "AHI",
+      "value": 16.1,
+      "unit": "events/h",
+      "date": "2026-06-11",
+      "method": "HST Type III",
+      "context": "29 events over 1.8 hours of continuous recorded sleep"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-06-30"
+  },
+  "notes": "SYNTHETIC CASE. 69-year-old man assessed on 2026-05-27 for snoring. No daytime sleepiness, insomnia, mood or memory complaint. No hypertension, heart disease or stroke. Type III home sleep test, ordered by the treating physician and read under a sleep physician's supervision on 2026-06-11. The recorder came loose during the night: 29 respiratory events in 1.8 hours of continuous recorded sleep, AHI 16.1 events per hour. He did not want to repeat the test. CPAP education by the supplier: done 2026-06-26. Research participation: no."
+}

@@ -1,0 +1,32 @@
+{
+  "case_id": "home_oxygen-032",
+  "synthetic": true,
+  "demographics": {
+    "age": 69,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "J44.9",
+      "description": "Chronic obstructive pulmonary disease, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "SpO2",
+      "value": 89,
+      "unit": "%",
+      "date": "2026-10-15",
+      "method": "pulse oximetry",
+      "context": "at rest, room air"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "home_oxygen",
+    "item": "Stationary oxygen concentrator",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-10-19"
+  },
+  "notes": "SYNTHETIC CASE. 69-year-old woman with COPD and worsening dyspnea, seen 2026-10-15. Pulse oximetry, ordered, supervised and evaluated by the treating physician: SpO2 89% at rest on room air. No leg edema; hematocrit 44%. The physician suspects pulmonary hypertension. An echocardiogram has been ordered but the result is not available yet. Home oxygen is expected to relieve the dyspnea, and a stationary concentrator is requested. No sleep or exercise testing. Free of angina, peripheral vascular disease and terminal illness."
+}

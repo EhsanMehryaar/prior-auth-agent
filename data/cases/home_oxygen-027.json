@@ -1,0 +1,32 @@
+{
+  "case_id": "home_oxygen-027",
+  "synthetic": true,
+  "demographics": {
+    "age": 70,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "J44.9",
+      "description": "Chronic obstructive pulmonary disease, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "SpO2",
+      "value": 87,
+      "unit": "%",
+      "date": "2026-09-22",
+      "method": "pulse oximetry",
+      "context": "at rest, room air"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "home_oxygen",
+    "item": "Portable oxygen system for use in the home",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-09-25"
+  },
+  "notes": "SYNTHETIC CASE. 70-year-old woman with COPD who lives in a large farmhouse and is on her feet most of the day, cooking, cleaning and caring for her husband. Visit of 2026-09-22: pulse oximetry ordered, supervised and evaluated by the treating physician, SpO2 87% at rest on room air. Oxygen at home is expected to reduce her breathlessness. Because a stationary unit would tie her to one room, the physician requests a portable oxygen system by itself for use inside the home. No angina, no peripheral vascular disease, no terminal illness."
+}

@@ -1,0 +1,40 @@
+{
+  "case_id": "cpap-004",
+  "synthetic": true,
+  "demographics": {
+    "age": 63,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult)"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "AHI",
+      "value": 14.0,
+      "unit": "events/h",
+      "date": "2026-09-29",
+      "method": "HST Type III",
+      "context": "6.4 hours of recorded sleep"
+    },
+    {
+      "name": "Epworth Sleepiness Scale",
+      "value": 5,
+      "unit": "points",
+      "date": "2026-09-15",
+      "method": "questionnaire",
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-10-08"
+  },
+  "notes": "SYNTHETIC CASE. 63-year-old man seen in sleep clinic on 2026-09-15 at his wife's request because of snoring. Clinical evaluation found an Epworth score of 5; he denies daytime sleepiness, mood or cognitive changes, and insomnia. Blood pressure is normal, with no history of hypertension, ischemic heart disease or stroke. Unattended home sleep test with a Type III device was ordered by the treating physician and read under physician supervision on 2026-09-29: AHI 14 events per hour over 6.4 hours of recorded sleep. Patient completed CPAP education with the supplier on 2026-10-06. Not enrolled in any clinical study."
+}

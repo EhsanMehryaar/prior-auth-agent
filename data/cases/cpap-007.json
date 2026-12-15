@@ -1,0 +1,40 @@
+{
+  "case_id": "cpap-007",
+  "synthetic": true,
+  "demographics": {
+    "age": 74,
+    "sex": "male"
+  },
+  "diagnoses": [
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult)"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "AHI",
+      "value": 20.0,
+      "unit": "events/h",
+      "date": "2026-07-28",
+      "method": "attended PSG",
+      "context": "1.2 hours of continuous recorded sleep, 24 events"
+    },
+    {
+      "name": "Epworth Sleepiness Scale",
+      "value": 4,
+      "unit": "points",
+      "date": "2026-07-14",
+      "method": "questionnaire",
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-08-07"
+  },
+  "notes": "SYNTHETIC CASE. 74-year-old man evaluated on 2026-07-14 for snoring reported by his daughter. Clinical evaluation found an Epworth score of 4; he denies daytime sleepiness, mood or cognitive changes, and insomnia, and has no history of hypertension, ischemic heart disease or stroke. Attended polysomnography in a sleep laboratory, ordered by the treating physician and performed under physician supervision on 2026-07-28. The patient slept poorly: 24 apneas and hypopneas were recorded over 1.2 hours of continuous recorded sleep, an AHI of 20 events per hour. The study was not repeated. Patient completed CPAP education with the supplier on 2026-08-05. Not enrolled in any clinical study."
+}

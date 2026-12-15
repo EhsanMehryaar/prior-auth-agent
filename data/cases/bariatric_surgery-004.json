@@ -1,0 +1,47 @@
+{
+  "case_id": "bariatric_surgery-004",
+  "synthetic": true,
+  "demographics": {
+    "age": 64,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "E66.9",
+      "description": "Obesity, unspecified"
+    },
+    {
+      "icd10": "Z68.34",
+      "description": "Body mass index [BMI] 34.0-34.9, adult"
+    },
+    {
+      "icd10": "E11.9",
+      "description": "Type 2 diabetes mellitus without complications"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "BMI",
+      "value": 34.9,
+      "unit": "kg/m2",
+      "date": "2026-11-02",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [
+    {
+      "name": "medically supervised weight-loss program",
+      "start_date": "2025-11-01",
+      "end_date": "2026-05-01",
+      "outcome": "lost 2 kg"
+    }
+  ],
+  "requested_service": {
+    "service": "bariatric_surgery",
+    "item": "Laparoscopic Roux-en-Y gastric bypass",
+    "ordering_practitioner": "bariatric surgeon (synthetic)",
+    "request_date": "2026-11-06"
+  },
+  "notes": "SYNTHETIC CASE. 64-year-old woman seen by the bariatric program on 2026-11-02. BMI 34.9 kg/m2. Type 2 diabetes on metformin. A 6-month medically supervised weight-loss program from 2025-11 to 2026-05 resulted in a 2 kg loss. Laparoscopic Roux-en-Y gastric bypass is requested."
+}

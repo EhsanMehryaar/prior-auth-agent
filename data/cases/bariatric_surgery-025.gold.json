@@ -1,0 +1,80 @@
+{
+  "case_id": "bariatric_surgery-025",
+  "outcome": "deny",
+  "criteria": [
+    {
+      "criterion_id": "100.1-A1",
+      "criterion_type": "requirement",
+      "status": "not_applicable",
+      "patient_quote": null,
+      "policy_quote": "Non-surgical services in connection with the treatment of obesity are covered when such services are an integral and necessary part of a course of treatment for one of these medical conditions.",
+      "reasoning": "A surgical procedure is requested, not a non-surgical obesity service."
+    },
+    {
+      "criterion_id": "100.1-C1",
+      "criterion_type": "requirement",
+      "status": "not_applicable",
+      "patient_quote": null,
+      "policy_quote": "are covered for Medicare beneficiaries who have a body-mass index ≥ 35, have at least one co-morbidity related to obesity, and have been previously unsuccessful with medical treatment for obesity.",
+      "reasoning": "The requested procedure is not one 100.1-C1 covers."
+    },
+    {
+      "criterion_id": "100.1-X1",
+      "criterion_type": "exclusion",
+      "status": "met",
+      "patient_quote": "hypertension on one medicine",
+      "policy_quote": "Treatments for obesity alone remain non-covered.",
+      "reasoning": "Co-morbidity present, so not obesity alone."
+    },
+    {
+      "criterion_id": "100.1-X2",
+      "criterion_type": "exclusion",
+      "status": "not_applicable",
+      "patient_quote": null,
+      "policy_quote": "Supplemented fasting is not covered under the Medicare program as a general treatment for obesity",
+      "reasoning": "No supplemented fasting is requested."
+    },
+    {
+      "criterion_id": "100.1-X3",
+      "criterion_type": "exclusion",
+      "status": "met",
+      "patient_quote": "the NCD lists this procedure neither as covered nor as non-covered",
+      "policy_quote": "The following bariatric surgery procedures are non-covered for all Medicare beneficiaries",
+      "reasoning": "Not one of the non-covered procedures."
+    },
+    {
+      "criterion_id": "100.1-D1",
+      "criterion_type": "discretionary",
+      "status": "not_applicable",
+      "patient_quote": null,
+      "policy_quote": "may determine coverage of stand-alone laparoscopic sleeve gastrectomy (LSG) for the treatment of co-morbid conditions related to obesity in Medicare beneficiaries only when all of the following conditions a.-c. are satisfied.",
+      "reasoning": "Not a stand-alone laparoscopic sleeve gastrectomy."
+    },
+    {
+      "criterion_id": "100.1-D2",
+      "criterion_type": "discretionary",
+      "status": "met",
+      "patient_quote": "the NCD lists this procedure neither as covered nor as non-covered",
+      "policy_quote": "The determination of coverage for any bariatric surgery procedures that are not specifically identified in an NCD as covered or non-covered",
+      "reasoning": "A procedure the NCD does not name is left to the MAC, but only if 100.1-D4 is met."
+    },
+    {
+      "criterion_id": "100.1-D3",
+      "criterion_type": "discretionary",
+      "status": "not_applicable",
+      "patient_quote": null,
+      "policy_quote": "supplemented fasting with adequate monitoring of the patient is eligible for coverage on a case-by-case basis or pursuant to a local coverage determination.",
+      "reasoning": "No pre-surgery supplemented fasting is requested."
+    },
+    {
+      "criterion_id": "100.1-D4",
+      "criterion_type": "requirement",
+      "status": "not_met",
+      "patient_quote": "BMI 34.2 kg/m2",
+      "policy_quote": "The beneficiary has a body-mass index (BMI) ≥ 35 kg/m2",
+      "reasoning": "BMI 34.2 is below 35."
+    }
+  ],
+  "confidence": 0.85,
+  "rationale": "An unnamed procedure is the MAC's call only at a BMI of 35 or more; hers is 34.2."
+}

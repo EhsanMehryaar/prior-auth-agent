@@ -1,0 +1,40 @@
+{
+  "case_id": "bariatric_surgery-014",
+  "synthetic": true,
+  "demographics": {
+    "age": 57,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "E66.01",
+      "description": "Morbid (severe) obesity due to excess calories"
+    },
+    {
+      "icd10": "E11.9",
+      "description": "Type 2 diabetes mellitus without complications"
+    },
+    {
+      "icd10": "E78.5",
+      "description": "Hyperlipidemia, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "BMI",
+      "value": 36.2,
+      "unit": "kg/m2",
+      "date": "2026-05-11",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "bariatric_surgery",
+    "item": "Laparoscopic adjustable gastric banding",
+    "ordering_practitioner": "bariatric surgeon (synthetic)",
+    "request_date": "2026-05-15"
+  },
+  "notes": "SYNTHETIC CASE. 57-year-old woman. 2026-05-11: BMI 36.2 kg/m2; type 2 diabetes and high cholesterol. Weight history: her physician treated the obesity with orlistat and then with a second medicine between 2024-06 and 2026-01. Neither worked, and she now weighs 2 kg more than at the start. She did not attend a formal weight-loss program. Laparoscopic adjustable gastric banding is requested."
+}

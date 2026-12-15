@@ -1,0 +1,47 @@
+{
+  "case_id": "bariatric_surgery-006",
+  "synthetic": true,
+  "demographics": {
+    "age": 57,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "E66.9",
+      "description": "Obesity, unspecified"
+    },
+    {
+      "icd10": "Z68.38",
+      "description": "Body mass index [BMI] 38.0-38.9, adult"
+    },
+    {
+      "icd10": "I10",
+      "description": "Essential (primary) hypertension"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "BMI",
+      "value": 38.2,
+      "unit": "kg/m2",
+      "date": "2026-10-19",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [
+    {
+      "name": "medically supervised weight-loss program",
+      "start_date": "2025-10-01",
+      "end_date": "2026-04-01",
+      "outcome": "lost 1 kg"
+    }
+  ],
+  "requested_service": {
+    "service": "bariatric_surgery",
+    "item": "Intragastric balloon",
+    "ordering_practitioner": "bariatric surgeon (synthetic)",
+    "request_date": "2026-10-22"
+  },
+  "notes": "SYNTHETIC CASE. 57-year-old woman seen on 2026-10-19. BMI 38.2 kg/m2 with treated hypertension. A medically supervised weight-loss program from 2025-10 to 2026-04 led to a 1 kg loss. She declines surgery, and an endoscopically placed intragastric balloon for treatment of obesity is requested."
+}

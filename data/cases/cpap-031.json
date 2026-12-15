@@ -1,0 +1,23 @@
+{
+  "case_id": "cpap-031",
+  "synthetic": true,
+  "demographics": {
+    "age": 66,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "R06.83",
+      "description": "Snoring"
+    }
+  ],
+  "test_results": [],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-06-12"
+  },
+  "notes": "SYNTHETIC CASE. 66-year-old woman seen on 2026-05-25 with snoring, obesity and a large neck circumference. After a clinical evaluation the physician suspects obstructive sleep apnea. Neither a PSG nor a home sleep test has been performed. The letter says that a consent form for a university study of CPAP without prior sleep testing was handed to her, but not whether she signed it or was enrolled. The supplier gave her a CPAP lesson on 2026-06-10."
+}

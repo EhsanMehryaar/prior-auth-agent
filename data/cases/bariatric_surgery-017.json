@@ -1,0 +1,40 @@
+{
+  "case_id": "bariatric_surgery-017",
+  "synthetic": true,
+  "demographics": {
+    "age": 59,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "E03.9",
+      "description": "Hypothyroidism, unspecified"
+    },
+    {
+      "icd10": "I10",
+      "description": "Essential (primary) hypertension"
+    },
+    {
+      "icd10": "E66.9",
+      "description": "Obesity, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "BMI",
+      "value": 33.5,
+      "unit": "kg/m2",
+      "date": "2026-04-13",
+      "method": null,
+      "context": null
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "bariatric_surgery",
+    "item": "Physician-supervised weight-management visits",
+    "ordering_practitioner": "bariatric surgeon (synthetic)",
+    "request_date": "2026-04-17"
+  },
+  "notes": "SYNTHETIC CASE. 59-year-old woman with obesity caused by hypothyroidism, BMI 33.5 kg/m2 on 2026-04-13, and hypertension made worse by her weight. Her endocrinologist is adjusting the thyroid medicine and states that physician-supervised weight-management visits, with diet and activity counselling, are an integral and necessary part of treating the hypothyroidism and the hypertension. Twelve such visits are requested. No surgery, no fasting regimen and no weight-loss device is planned."
+}

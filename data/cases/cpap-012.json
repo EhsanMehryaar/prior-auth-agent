@@ -1,0 +1,36 @@
+{
+  "case_id": "cpap-012",
+  "synthetic": true,
+  "demographics": {
+    "age": 59,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "G47.33",
+      "description": "Obstructive sleep apnea (adult) (pediatric)"
+    },
+    {
+      "icd10": "G47.00",
+      "description": "Insomnia, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "AHI",
+      "value": 5.0,
+      "unit": "events/h",
+      "date": "2026-08-21",
+      "method": "attended PSG",
+      "context": "6.5 hours of recorded sleep"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "cpap",
+    "item": "CPAP device, initial 12-week trial",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-09-04"
+  },
+  "notes": "SYNTHETIC CASE. 59-year-old woman, seen 2026-08-06. Complaint: lies awake for hours most nights; diagnosed with chronic insomnia. Epworth 7, so no excessive sleepiness. Mood and memory normal. BP 122/76, no heart disease, no stroke. Clinical evaluation done. Attended PSG in the hospital sleep laboratory on 2026-08-21, ordered by the treating physician, supervised by the laboratory's physician: AHI 5.0 events per hour over 6.5 hours of recorded sleep; obstructive sleep apnea diagnosed. CPAP teaching with the supplier completed 2026-09-02, return demonstration good. No study enrollment."
+}

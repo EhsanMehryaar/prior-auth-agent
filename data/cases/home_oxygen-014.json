@@ -1,0 +1,44 @@
+{
+  "case_id": "home_oxygen-014",
+  "synthetic": true,
+  "demographics": {
+    "age": 81,
+    "sex": "female"
+  },
+  "diagnoses": [
+    {
+      "icd10": "I50.9",
+      "description": "Heart failure, unspecified"
+    },
+    {
+      "icd10": "J44.9",
+      "description": "Chronic obstructive pulmonary disease, unspecified"
+    }
+  ],
+  "test_results": [
+    {
+      "name": "SaO2",
+      "value": 89,
+      "unit": "%",
+      "date": "2026-04-21",
+      "method": "arterial blood gas",
+      "context": "at rest, room air"
+    },
+    {
+      "name": "PaO2",
+      "value": 59,
+      "unit": "mm Hg",
+      "date": "2026-04-21",
+      "method": "arterial blood gas",
+      "context": "at rest, room air"
+    }
+  ],
+  "prior_treatments": [],
+  "requested_service": {
+    "service": "home_oxygen",
+    "item": "Stationary oxygen concentrator",
+    "ordering_practitioner": "treating physician (synthetic)",
+    "request_date": "2026-04-24"
+  },
+  "notes": "SYNTHETIC CASE. Dear reviewer, I am the treating physician of this 81-year-old woman with COPD and heart failure. At her visit on 2026-04-21 both legs were swollen to the knee, which I attribute to congestive heart failure, and she was short of breath on dressing. I ordered and reviewed an arterial blood gas done by the hospital laboratory that day: PaO2 59 mm Hg, SaO2 89% at rest on room air. Oxygen at home should make daily activities easier for her. Please approve a stationary concentrator. She has never had angina or peripheral vascular disease and is not terminally ill."
+}
