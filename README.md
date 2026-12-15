@@ -18,13 +18,13 @@ cites the exact policy text it relied on.
 | Home oxygen | NCD 240.2 |
 | Bariatric surgery for morbid obesity | NCD 100.1 |
 
-## How it works (planned)
+## How it works
 
 ```
-intake -> extract_facts -> retrieve_policy -> check_criteria -> critic -> judge
-                                                   ^______________|  (revise, max 2 loops)
-judge -> confident            -> final_decision
-      -> low conf / conflict  -> human_review (interrupt) -> final_decision
+extract_facts -> retrieve_policy -> check_criteria -> critic -> judge
+                                       ^__ revise (max 2) __|
+judge -> clear                                       -> closed by the agent
+      -> needs review, low confidence, open conflict -> pauses for a person -> closed by the reviewer
 ```
 
 Policies are chunked by criterion (not fixed-size chunks), searched with
@@ -55,6 +55,19 @@ How often the right criterion is in the top 3 ([report](evals/reports/week4_retr
 
 The reranker was picked from three by its scores on these same queries, so expect slightly lower numbers on new ones.
 
+Week 5: a critic looks for mistakes and can send findings back twice, a judge scores confidence, and unclear
+cases pause in a local SQLite file until a reviewer approves or denies them on the screen. Fixed rules still pick
+the outcome; the judge can only send a case to a person. One run ([report](evals/reports/week5_critic.json)):
+
+| 31 cases, 324 criteria | Before the critic | After |
+|---|---|---|
+| Outcomes matching gold | 31 | 31 |
+| Criterion statuses matching gold | 305 | 305 |
+
+So the critic has not improved accuracy here: the LLM critic raised no issues, and the word-for-word quote check in
+code caught two policy quotes, which were corrected. All 10 review cases paused and no clear-cut case did. Confidence
+ranged from 0.87 to 0.96, so the low-confidence pause has only been exercised with a simulated score.
+
 ## Setup
 
 Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
@@ -70,7 +83,7 @@ uv run python -m src.agent.run cpap-001   # calls the Claude API; --all runs eve
 ```
 
 The first search downloads two local models, about 80 MB for embeddings and 87 MB for reranking.
-With an API key set, the screen also has a button that runs a case live, which costs about 8 cents.
+With an API key set, the screen also has a button that runs a case live, which costs about 15 cents.
 
 ## Layout
 
