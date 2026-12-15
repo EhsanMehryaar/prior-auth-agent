@@ -100,7 +100,7 @@ These come from how the policies were chunked in Week 1. Each criterion result c
 - [x] Week 1: Policy ingestion, chunking and schemas
 - [x] Week 2: 30 gold-labeled synthetic cases (31, reviewed by Ehsan)
 - [x] Week 3: Linear graph runs on all cases (31/31 ran; outcomes matching gold: 30/31 at first, 31/31 after the oxygen route rule)
-- [ ] Week 4: Hybrid retrieval + reranking + Streamlit UI, deployed
+- [ ] Week 4: Hybrid retrieval + reranking + Streamlit UI, deployed (search and UI built 2026-12-15; deployment still to do)
 - [ ] Week 5: Critic/judge loop + human-in-the-loop checkpoint
 - [ ] Week 6: Retries, output repair, step limits, fault injection
 - [ ] Week 7: Eval harness + Langfuse tracing + CI regression gate (~100 cases)

@@ -39,6 +39,22 @@ Week 3 done: the linear graph (extract_facts, retrieve_policy, check_criteria, d
 ([report](evals/reports/week3_oxygen_routes.json)). These are single runs on cases the prompts and
 rules were written alongside, so they are not held-out accuracy figures. The full eval harness comes in Week 7.
 
+Week 4: policy search now combines BM25 and semantic search, then reranks the hits with a small local
+model, and there is a Streamlit screen for reviewing decisions. Not deployed yet. The agent still runs at
+31/31 outcomes ([report](evals/reports/week4_run.json)). Its own policy step takes every criterion for the
+service rather than the top search hits, because a cut-off could drop an exclusion.
+
+How often the right criterion is in the top 3 ([report](evals/reports/week4_retrieval.json)), searching within one service:
+
+| Search | 43 Week 1 queries | 28 plain-language queries |
+|---|---|---|
+| BM25 | 42 | 14 |
+| Semantic | 40 | 20 |
+| BM25 + semantic | 43 | 21 |
+| BM25 + semantic + rerank | 42 | 23 |
+
+The reranker was picked from three by its scores on these same queries, so expect slightly lower numbers on new ones.
+
 ## Setup
 
 Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
@@ -47,12 +63,14 @@ Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
 uv sync --extra dev
 cp .env.example .env   # then fill in your keys
 uv run python -m src.retrieval.ingest   # rebuild data/policies/chunks.jsonl
-uv run python -m src.retrieval.vector   # optional: build the local Chroma index
 uv run pytest
+uv run streamlit run app/main.py --server.address localhost   # reviewer screen; opens on saved results
+uv run python -m evals.retrieval          # compare the policy searches (free, local)
 uv run python -m src.agent.run cpap-001   # calls the Claude API; --all runs every case
 ```
 
-The first Chroma build downloads its local embedding model (about 80 MB).
+The first search downloads two local models, about 80 MB for embeddings and 87 MB for reranking.
+With an API key set, the screen also has a button that runs a case live, which costs about 8 cents.
 
 ## Layout
 

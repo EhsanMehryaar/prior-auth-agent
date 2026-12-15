@@ -1,0 +1,105 @@
+"""The reviewer screen, run headless. Never calls Claude."""
+
+import sys
+from pathlib import Path
+
+import pytest
+from streamlit.testing.v1 import AppTest
+
+from src.agent.run import CASES, all_case_ids, load_request
+from src.retrieval.ingest import load_chunks
+from src.schemas import Decision
+from tests.test_graph import GoldLLM
+
+APP = Path(__file__).resolve().parents[1] / "app"
+sys.path.insert(0, str(APP))
+
+import review  # noqa: E402
+
+
+def _gold(case_id) -> Decision:
+    return Decision.model_validate_json((CASES / f"{case_id}.gold.json").read_text())
+
+
+@pytest.fixture
+def app(monkeypatch):
+    monkeypatch.setattr(review, "live_runs_available", lambda: False)
+    at = AppTest.from_file(str(APP / "main.py"), default_timeout=60).run()
+    assert not at.exception
+    return at
+
+
+def test_every_case_opens(app):
+    for service in ("cpap", "home_oxygen", "bariatric_surgery"):
+        app.selectbox[0].set_value(service).run()
+        for case_id in [i for i in all_case_ids() if i.startswith(service)]:
+            app.selectbox[1].set_value(case_id).run()
+            assert not app.exception, case_id
+            text = " ".join(m.value for m in app.markdown)
+            assert all(f"**{c.criterion_id}**" in text for c in _gold(case_id).criteria), case_id
+
+
+def test_no_live_button_without_a_key(app):
+    assert not app.button
+
+
+def _click_run(monkeypatch, llm):
+    monkeypatch.setattr(review, "live_runs_available", lambda: True)
+    monkeypatch.setattr("src.agent.llm.get_llm", lambda: llm)
+    at = AppTest.from_file(str(APP / "main.py"), default_timeout=60).run()
+    at.button[0].click().run()
+    assert not at.exception
+    return at
+
+
+def test_live_run_replaces_the_saved_result(monkeypatch):
+    at = _click_run(monkeypatch, GoldLLM())
+    assert any("Live run from this session" in c.value for c in at.caption)
+    assert at.success[0].value == "**Approve**"
+
+
+def test_failed_live_run_says_so_and_keeps_the_saved_result(monkeypatch):
+    def boom(findings):
+        raise RuntimeError("boom")
+
+    at = _click_run(monkeypatch, GoldLLM(boom))
+    assert "boom" in at.error[0].value
+    assert any("Saved result" in c.value for c in at.caption)
+
+
+def test_search_tab(app):
+    try:
+        from src.retrieval.rerank import _load
+
+        _load()
+    except Exception as exc:
+        pytest.skip(f"search models unavailable: {exc}")
+    app.text_input[0].set_value("stomach balloon").run()
+    assert not app.exception
+    assert any("**100.1-X3**" in m.value for m in app.markdown)
+
+
+def test_saved_run_covers_every_case():
+    assert set(review.load_saved_run()) == set(all_case_ids())
+
+
+def test_no_saved_run_is_not_an_error(tmp_path):
+    assert review.load_saved_run(tmp_path / "none.json") == {}
+
+
+@pytest.mark.parametrize("case_id", all_case_ids())
+def test_drivers_explain_every_outcome(case_id):
+    decision = _gold(case_id)
+    assert bool(review.drivers(decision)) == (decision.outcome != "approve")
+    ordered = review.in_display_order(decision)
+    assert len(ordered) == len(decision.criteria)
+    assert ordered[: len(review.drivers(decision))] == review.drivers(decision)
+
+
+def test_quote_checks():
+    request = load_request("cpap-001")
+    assert review.quote_in_record("AHI 11 events\n per hour", request)
+    assert not review.quote_in_record("AHI 12 events per hour", request)
+    chunk = load_chunks()[0]
+    assert review.quote_in_policy(chunk.text[:80], chunk)
+    assert not review.quote_in_policy("made up", chunk)

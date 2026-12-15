@@ -1,0 +1,81 @@
+"""What the reviewer screen needs to know, kept apart from how main.py draws it."""
+
+import json
+import os
+from dataclasses import dataclass
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+from src.agent.llm import ENV_FILE
+from src.schemas import CriterionResult, Decision, PolicyChunk, PriorAuthRequest
+from src.schemas.decision import ced_in_play, discretionary_in_play, excused_routes, hard_failures
+
+SAVED_RUN = Path(__file__).resolve().parents[1] / "evals" / "reports" / "week4_run.json"
+
+
+@dataclass(frozen=True)
+class SavedResult:
+    decision: Decision | None
+    gold: str
+    error: str | None
+
+
+def load_saved_run(path: Path = SAVED_RUN) -> dict[str, SavedResult]:
+    """The last recorded run over every case, by case id."""
+    if not path.exists():
+        return {}
+    return {
+        r["case_id"]: SavedResult(
+            decision=Decision.model_validate(r["decision"]) if r["decision"] else None,
+            gold=r["gold"],
+            error=r["error"],
+        )
+        for r in json.loads(path.read_text())["results"]
+    }
+
+
+def live_runs_available() -> bool:
+    load_dotenv(ENV_FILE)
+    return bool(os.environ.get("ANTHROPIC_API_KEY"))
+
+
+def drivers(decision: Decision) -> list[CriterionResult]:
+    """The criteria that led to a deny or a human review, matching the rules in src/agent/decide.py."""
+    criteria = decision.criteria
+    if decision.outcome == "deny":
+        return hard_failures(criteria)
+    if decision.outcome == "approve":
+        return []
+    if ced_in_play(criteria):
+        return [c for c in criteria if c.criterion_type == "ced"]
+    if discretionary_in_play(criteria):
+        return [c for c in criteria if c.criterion_type == "discretionary" and c.status != "not_applicable"]
+    return [c for c in criteria if c.status == "missing_evidence"]
+
+
+def in_display_order(decision: Decision) -> list[CriterionResult]:
+    """Criteria that drove the outcome first, then the rest, with not-applicable ones last."""
+    driving = {c.criterion_id for c in drivers(decision)}
+    return sorted(
+        decision.criteria, key=lambda c: (c.criterion_id not in driving, c.status == "not_applicable")
+    )
+
+
+def excused(decision: Decision) -> set[str]:
+    return excused_routes(decision.criteria)
+
+
+def _squash(text: str) -> str:
+    return " ".join(text.split())
+
+
+def quote_in_record(quote: str, request: PriorAuthRequest) -> bool:
+    """Is the quote word for word in the notes or the request form?"""
+    service = request.requested_service
+    sources = (request.notes, service.item, service.ordering_practitioner or "")
+    return any(_squash(quote) in _squash(source) for source in sources)
+
+
+def quote_in_policy(quote: str, chunk: PolicyChunk) -> bool:
+    return _squash(quote) in _squash(chunk.text)
