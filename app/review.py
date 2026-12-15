@@ -13,7 +13,7 @@ from src.agent import tracing
 from src.agent.checkpoint import open_checkpoints
 from src.agent.graph import build_graph, thread
 from src.agent.llm import ENV_FILE, StructuredLLM
-from src.schemas import CriterionResult, Decision, HumanReview, PriorAuthRequest
+from src.schemas import CriterionResult, CriticReview, Decision, HumanReview, Judgement, PriorAuthRequest
 from src.schemas.decision import ced_in_play, discretionary_in_play, excused_routes, hard_failures
 
 SAVED_RUN = Path(__file__).resolve().parents[1] / "evals" / "reports" / "gold.json"
@@ -24,7 +24,10 @@ class SavedResult:
     decision: Decision | None
     gold: str
     error: str | None
-    scored: bool  # False for runs from before the judge, whose confidence is a placeholder
+    reviews: list[CriticReview]
+    judgement: Judgement | None  # None for runs from before the judge, whose confidence is a placeholder
+    before_critic: str | None  # the outcome the first findings would have led to
+    pause_reasons: list[str]
 
 
 def load_saved_run(path: Path = SAVED_RUN) -> dict[str, SavedResult]:
@@ -36,7 +39,10 @@ def load_saved_run(path: Path = SAVED_RUN) -> dict[str, SavedResult]:
             decision=Decision.model_validate(r["decision"]) if r["decision"] else None,
             gold=r["gold"],
             error=r["error"],
-            scored="judgement" in r,
+            reviews=[CriticReview.model_validate(review) for review in r.get("reviews") or []],
+            judgement=Judgement.model_validate(r["judgement"]) if r.get("judgement") else None,
+            before_critic=r.get("outcome_before_critic"),
+            pause_reasons=r.get("pause_reasons") or [],
         )
         for r in json.loads(path.read_text())["results"]
     }

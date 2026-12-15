@@ -5,7 +5,13 @@ Run: streamlit run app/main.py
 Opens on saved results, so it needs no API key. With ANTHROPIC_API_KEY set it can also run a case live.
 """
 
+import sys
+from pathlib import Path
+
 import streamlit as st
+
+# Streamlit puts only app/ on the path. This finds src/ even where the project itself isn't installed.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from review import (
     answer,
@@ -25,7 +31,15 @@ from src.agent.quotes import quote_in_policy, quote_in_record
 from src.agent.run import all_case_ids, gold_outcome, load_request
 from src.retrieval.hybrid import hybrid_search
 from src.retrieval.ingest import load_chunks
-from src.schemas import CriterionResult, Decision, HumanReview, PolicyChunk, PriorAuthRequest
+from src.schemas import (
+    CriterionResult,
+    CriticReview,
+    Decision,
+    HumanReview,
+    Judgement,
+    PolicyChunk,
+    PriorAuthRequest,
+)
 
 SERVICES = {"cpap": "CPAP", "home_oxygen": "Home oxygen", "bariatric_surgery": "Bariatric surgery"}
 OUTCOMES = {"approve": "Approve", "deny": "Deny", "needs_human_review": "Needs human review"}
@@ -99,12 +113,20 @@ def show_run(run: dict) -> None:
             st.rerun()
 
 
-def show_critic(run: dict) -> None:
-    raised = [(n, i) for n, r in enumerate(run["reviews"], 1) for i in r.issues]
-    with st.expander(f"Critic: {len(raised)} issue(s) raised, {len(run['reviews']) - 1} revision(s)"):
+def show_saved_pause(reasons: list[str]) -> None:
+    """Saved cases can't be answered here, so this only says why the agent stopped for a person."""
+    with st.container(border=True):
+        st.markdown("**Paused: the agent left this case to a person**")
+        for reason in reasons:
+            st.text(reason)
+
+
+def show_critic(reviews: list[CriticReview], judgement: Judgement) -> None:
+    raised = [(n, i) for n, r in enumerate(reviews, 1) for i in r.issues]
+    with st.expander(f"Critic: {len(raised)} issue(s) raised, {len(reviews) - 1} revision(s)"):
         for n, issue in raised:
             st.text(f"Pass {n}, {issue.criterion_id}: {issue.explanation}")
-        st.text(f"Judge: {run['judgement'].reason}")
+        st.text(f"Judge: {judgement.reason}")
 
 
 def show_criterion(c: CriterionResult, request: PriorAuthRequest, drove: bool, is_excused: bool) -> None:
@@ -188,7 +210,7 @@ def review_tab() -> None:
         if "decision" in run:
             st.caption(f"Live run. {gold}")
             show_run(run)
-            show_critic(run)
+            show_critic(run["reviews"], run["judgement"])
             st.subheader("What the agent decided")
             show_decision(run["decision"], request, scored=True)
             return
@@ -197,7 +219,15 @@ def review_tab() -> None:
             st.info("No saved result for this case yet.")
             return
         st.caption(f"Saved result from the last full run. {gold}")
-        show_decision(saved.decision, request, scored=saved.scored)
+        if saved.pause_reasons:
+            show_saved_pause(saved.pause_reasons)
+        if saved.before_critic and saved.before_critic != saved.decision.outcome:
+            before, after = OUTCOMES[saved.before_critic].lower(), OUTCOMES[saved.decision.outcome].lower()
+            st.info(f"The critic changed this outcome from {before} to {after}.")
+        if saved.judgement:
+            show_critic(saved.reviews, saved.judgement)
+        st.subheader("What the agent decided")
+        show_decision(saved.decision, request, scored=saved.judgement is not None)
 
 
 def search_tab() -> None:
@@ -217,6 +247,10 @@ def search_tab() -> None:
 st.set_page_config(page_title="Prior-auth agent", layout="wide")
 st.title("Prior-authorization review")
 st.caption("Synthetic cases only. A learning project, not for clinical use or real coverage decisions.")
+st.caption(
+    "Cases to start with: home_oxygen-007 (the critic stopped a wrong approval), "
+    "home_oxygen-026 (a wrong approval the judge doubted, so it paused), cpap-001 (a plain approval)."
+)
 review, find = st.tabs(["Review a case", "Search policies"])
 with review:
     review_tab()

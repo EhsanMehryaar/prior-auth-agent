@@ -52,6 +52,24 @@ def test_no_live_button_without_a_key(app):
     assert not app.button
 
 
+def _open(app, service, case_id):
+    app.selectbox[0].set_value(service).run()
+    app.selectbox[1].set_value(case_id).run()
+    assert not app.exception
+
+
+def test_a_saved_pause_shows_its_reason(app):
+    _open(app, "home_oxygen", "home_oxygen-026")
+    assert any("Paused" in m.value for m in app.markdown)
+    assert any("Confidence is 4%" in t.value for t in app.text)
+
+
+def test_a_saved_case_shows_what_the_critic_changed(app):
+    _open(app, "home_oxygen", "home_oxygen-007")
+    assert app.info[0].value == "The critic changed this outcome from approve to deny."
+    assert any("4 issue(s) raised" in e.label for e in app.expander)
+
+
 def _click_run(monkeypatch, llm):
     monkeypatch.setattr(review, "live_runs_available", lambda: True)
     monkeypatch.setattr("src.agent.llm.get_llm", lambda: llm)
