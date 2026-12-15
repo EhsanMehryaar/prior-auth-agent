@@ -108,9 +108,10 @@ new to the agent, and nothing was tuned on them first. Claude wrote them and Ehs
 | Criterion statuses | 306 of 324 | 658 of 707 |
 | Citations that support the claim, graded by Opus 5.5 | 201 of 216 | 458 of 494 |
 
-The two misses: bariatric_surgery-029 was denied although its only possible co-morbidity is still being tested, and no
-person would have seen it. home_oxygen-026 got a wrong approval, but the judge gave it 4% confidence, so it paused for a
-person. The gate allows no silent wrong decision, so **it currently fails** on the first one.
+The two misses in that run: home_oxygen-026 got a wrong approval, but the judge gave it 4% confidence, so it paused for a
+person. bariatric_surgery-029 was denied while its only possible co-morbidity was still being tested; the label said a
+person should decide. Ehsan then changed that label to deny, so the [current report](evals/reports/gold.md) shows 99 of 100
+and the gate passes. 67 of 69 remains the held-out figure, since the label changed after the result was known.
 
 With Langfuse keys in `.env`, every run is traced: steps, prompts, answers, tokens and cost.
 

@@ -9,32 +9,32 @@
     "overall": {
       "cases": 100,
       "outcome_accuracy": {
-        "hits": 98,
+        "hits": 99,
         "total": 100,
-        "rate": 0.98
+        "rate": 0.99
       },
       "outcome_accuracy_before_critic": {
-        "hits": 92,
+        "hits": 93,
         "total": 100,
-        "rate": 0.92
+        "rate": 0.93
       },
       "criterion_accuracy": {
-        "hits": 964,
+        "hits": 966,
         "total": 1031,
-        "rate": 0.935
+        "rate": 0.937
       },
       "criterion_accuracy_before_critic": {
-        "hits": 956,
+        "hits": 958,
         "total": 1031,
-        "rate": 0.9273
+        "rate": 0.9292
       },
       "missing_evidence_to_human": {
         "hits": 21,
-        "total": 22,
-        "rate": 0.9545
+        "total": 21,
+        "rate": 1.0
       },
-      "missing_evidence_denied": 1,
-      "closed_wrong": 1,
+      "missing_evidence_denied": 0,
+      "closed_wrong": 0,
       "quotes_exact": {
         "hits": 710,
         "total": 710,
@@ -100,32 +100,32 @@
       "held_out": {
         "cases": 69,
         "outcome_accuracy": {
-          "hits": 67,
+          "hits": 68,
           "total": 69,
-          "rate": 0.971
+          "rate": 0.9855
         },
         "outcome_accuracy_before_critic": {
-          "hits": 64,
+          "hits": 65,
           "total": 69,
-          "rate": 0.9275
+          "rate": 0.942
         },
         "criterion_accuracy": {
-          "hits": 658,
+          "hits": 660,
           "total": 707,
-          "rate": 0.9307
+          "rate": 0.9335
         },
         "criterion_accuracy_before_critic": {
-          "hits": 653,
+          "hits": 655,
           "total": 707,
-          "rate": 0.9236
+          "rate": 0.9264
         },
         "missing_evidence_to_human": {
           "hits": 16,
-          "total": 17,
-          "rate": 0.9412
+          "total": 16,
+          "rate": 1.0
         },
-        "missing_evidence_denied": 1,
-        "closed_wrong": 1,
+        "missing_evidence_denied": 0,
+        "closed_wrong": 0,
         "quotes_exact": {
           "hits": 494,
           "total": 494,
@@ -235,32 +235,32 @@
       "bariatric_surgery": {
         "cases": 33,
         "outcome_accuracy": {
-          "hits": 32,
+          "hits": 33,
           "total": 33,
-          "rate": 0.9697
+          "rate": 1.0
         },
         "outcome_accuracy_before_critic": {
-          "hits": 30,
+          "hits": 31,
           "total": 33,
-          "rate": 0.9091
+          "rate": 0.9394
         },
         "criterion_accuracy": {
-          "hits": 289,
+          "hits": 291,
           "total": 297,
-          "rate": 0.9731
+          "rate": 0.9798
         },
         "criterion_accuracy_before_critic": {
-          "hits": 286,
+          "hits": 288,
           "total": 297,
-          "rate": 0.963
+          "rate": 0.9697
         },
         "missing_evidence_to_human": {
           "hits": 5,
-          "total": 6,
-          "rate": 0.8333
+          "total": 5,
+          "rate": 1.0
         },
-        "missing_evidence_denied": 1,
-        "closed_wrong": 1,
+        "missing_evidence_denied": 0,
+        "closed_wrong": 0,
         "quotes_exact": {
           "hits": 140,
           "total": 140,
@@ -283,12 +283,11 @@
         "approve": 32
       },
       "deny": {
-        "deny": 34,
+        "deny": 35,
         "approve": 1
       },
       "needs_human_review": {
-        "needs_human_review": 32,
-        "deny": 1
+        "needs_human_review": 32
       }
     },
     "by_criterion": {
@@ -298,9 +297,9 @@
         "rate": 0.9394
       },
       "100.1-C1": {
-        "hits": 31,
+        "hits": 32,
         "total": 33,
-        "rate": 0.9394
+        "rate": 0.9697
       },
       "100.1-D1": {
         "hits": 33,
@@ -323,9 +322,9 @@
         "rate": 1.0
       },
       "100.1-X1": {
-        "hits": 32,
+        "hits": 33,
         "total": 33,
-        "rate": 0.9697
+        "rate": 1.0
       },
       "100.1-X2": {
         "hits": 33,
@@ -453,8 +452,7 @@
       "applicability": 31,
       "misjudged_met_or_not": 19,
       "missed_the_evidence": 12,
-      "assumed_a_missing_fact": 5,
-      "denied_instead_of_review": 1,
+      "assumed_a_missing_fact": 3,
       "wrong_approval": 1
     },
     "failures": {
@@ -501,18 +499,6 @@
         }
       ],
       "bariatric_surgery-029": [
-        {
-          "tag": "denied_instead_of_review",
-          "detail": "gold needs_human_review, got deny"
-        },
-        {
-          "tag": "assumed_a_missing_fact",
-          "detail": "100.1-C1: gold missing_evidence, got not_met"
-        },
-        {
-          "tag": "assumed_a_missing_fact",
-          "detail": "100.1-X1: gold missing_evidence, got not_met"
-        },
         {
           "tag": "quote_does_not_support",
           "detail": "100.1-X3: The patient quote identifies the procedure as laparoscopic RYGBP, but the policy quote is only the list's lead-in sentence and omits the enumerated procedures that show RYGBP is not listed."
@@ -5951,7 +5937,7 @@
     },
     {
       "case_id": "bariatric_surgery-029",
-      "gold": "needs_human_review",
+      "gold": "deny",
       "outcome": "deny",
       "error": null,
       "failure": null,

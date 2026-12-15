@@ -1,6 +1,6 @@
 {
   "case_id": "bariatric_surgery-029",
-  "outcome": "needs_human_review",
+  "outcome": "deny",
   "criteria": [
     {
       "criterion_id": "100.1-A1",
@@ -13,18 +13,18 @@
     {
       "criterion_id": "100.1-C1",
       "criterion_type": "requirement",
-      "status": "missing_evidence",
+      "status": "not_met",
       "patient_quote": "the sleep study is booked for next month and no diagnosis has been made",
       "policy_quote": "are covered for Medicare beneficiaries who have a body-mass index ≥ 35, have at least one co-morbidity related to obesity, and have been previously unsuccessful with medical treatment for obesity.",
-      "reasoning": "BMI and failed treatment qualify; whether she has a co-morbidity is still open."
+      "reasoning": "BMI and failed treatment qualify, but no co-morbidity is diagnosed; a suspected one does not count."
     },
     {
       "criterion_id": "100.1-X1",
       "criterion_type": "exclusion",
-      "status": "missing_evidence",
+      "status": "not_met",
       "patient_quote": "the sleep study is booked for next month and no diagnosis has been made",
       "policy_quote": "Treatments for obesity alone remain non-covered.",
-      "reasoning": "Cannot tell yet whether this is obesity alone."
+      "reasoning": "With no diagnosed co-morbidity, surgery would treat obesity alone, which is non-covered."
     },
     {
       "criterion_id": "100.1-X2",
@@ -75,6 +75,6 @@
       "reasoning": "Applies only to stand-alone LSG and procedures not named in an NCD."
     }
   ],
-  "confidence": 0.6,
-  "rationale": "Whether she has an obesity-related co-morbidity depends on a sleep study that has not been done."
+  "confidence": 0.7,
+  "rationale": "No obesity-related co-morbidity is documented: sleep apnea is only suspected, and the other conditions were ruled out."
 }

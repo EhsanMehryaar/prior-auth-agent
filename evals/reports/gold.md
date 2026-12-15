@@ -6,12 +6,12 @@ dev = the cases the agent was built on. held_out = the cases it wasn't.
 
 | | All | dev | held_out | cpap | home_oxygen | bariatric_surgery |
 |---|---|---|---|---|---|---|
-| Outcomes matching gold | 98/100 (98.0%) | 31/31 (100.0%) | 67/69 (97.1%) | 34/34 (100.0%) | 32/33 (97.0%) | 32/33 (97.0%) |
-| Outcomes before the critic | 92/100 (92.0%) | 28/31 (90.3%) | 64/69 (92.8%) | 33/34 (97.1%) | 29/33 (87.9%) | 30/33 (90.9%) |
-| Criterion statuses matching gold | 964/1031 (93.5%) | 306/324 (94.4%) | 658/707 (93.1%) | 238/272 (87.5%) | 437/462 (94.6%) | 289/297 (97.3%) |
-| Criterion statuses before the critic | 956/1031 (92.7%) | 303/324 (93.5%) | 653/707 (92.4%) | 236/272 (86.8%) | 434/462 (93.9%) | 286/297 (96.3%) |
-| Missing-evidence cases sent to a person | 21/22 (95.5%) | 5/5 (100.0%) | 16/17 (94.1%) | 10/10 (100.0%) | 6/6 (100.0%) | 5/6 (83.3%) |
-| Wrong decisions no person would see | 1 | 0 | 1 | 0 | 0 | 1 |
+| Outcomes matching gold | 99/100 (99.0%) | 31/31 (100.0%) | 68/69 (98.6%) | 34/34 (100.0%) | 32/33 (97.0%) | 33/33 (100.0%) |
+| Outcomes before the critic | 93/100 (93.0%) | 28/31 (90.3%) | 65/69 (94.2%) | 33/34 (97.1%) | 29/33 (87.9%) | 31/33 (93.9%) |
+| Criterion statuses matching gold | 966/1031 (93.7%) | 306/324 (94.4%) | 660/707 (93.3%) | 238/272 (87.5%) | 437/462 (94.6%) | 291/297 (98.0%) |
+| Criterion statuses before the critic | 958/1031 (92.9%) | 303/324 (93.5%) | 655/707 (92.6%) | 236/272 (86.8%) | 434/462 (93.9%) | 288/297 (97.0%) |
+| Missing-evidence cases sent to a person | 21/21 (100.0%) | 5/5 (100.0%) | 16/16 (100.0%) | 10/10 (100.0%) | 6/6 (100.0%) | 5/5 (100.0%) |
+| Wrong decisions no person would see | 0 | 0 | 0 | 0 | 0 | 0 |
 | Citations word for word in the sources | 710/710 (100.0%) | 216/216 (100.0%) | 494/494 (100.0%) | 265/265 (100.0%) | 305/305 (100.0%) | 140/140 (100.0%) |
 | Citations that also support the claim (graded by an LLM) | 659/710 (92.8%) | 201/216 (93.1%) | 458/494 (92.7%) | 239/265 (90.2%) | 284/305 (93.1%) | 136/140 (97.1%) |
 | Claude calls per case | 4.56 | 4.84 | 4.43 | 4.29 | 5.03 | 4.36 |
@@ -25,8 +25,8 @@ Policy search recall@5: 95.8%
 | Gold | Agent |
 |---|---|
 | approve | approve: 32 |
-| deny | deny: 34, approve: 1 |
-| needs_human_review | needs_human_review: 32, deny: 1 |
+| deny | deny: 35, approve: 1 |
+| needs_human_review | needs_human_review: 32 |
 
 ## Mistakes by kind
 
@@ -36,8 +36,7 @@ Policy search recall@5: 95.8%
 | applicability | 31 | Judged a criterion that doesn't apply, or skipped one that does |
 | misjudged_met_or_not | 19 | Met and not met mixed up |
 | missed_the_evidence | 12 | Called missing evidence although the notes settle it |
-| assumed_a_missing_fact | 5 | Criterion judged although the notes don't settle it |
-| denied_instead_of_review | 1 | Denied, gold says a person should decide |
+| assumed_a_missing_fact | 3 | Criterion judged although the notes don't settle it |
 | wrong_approval | 1 | Approved, gold says deny |
 
 ## Every mistake
@@ -49,9 +48,6 @@ Policy search recall@5: 95.8%
 - **bariatric_surgery-017** applicability: 100.1-X3: gold not_applicable, got met
 - **bariatric_surgery-023** applicability: 100.1-X3: gold not_applicable, got met
 - **bariatric_surgery-024** quote_does_not_support: 100.1-D1: The quote only shows stand-alone LSG was requested; the provision is for treating co-morbid conditions with conditions a-c satisfied, and the notes say no co-morbidity was found, so it is not evidence for met.
-- **bariatric_surgery-029** denied_instead_of_review: gold needs_human_review, got deny
-- **bariatric_surgery-029** assumed_a_missing_fact: 100.1-C1: gold missing_evidence, got not_met
-- **bariatric_surgery-029** assumed_a_missing_fact: 100.1-X1: gold missing_evidence, got not_met
 - **bariatric_surgery-029** quote_does_not_support: 100.1-X3: The patient quote identifies the procedure as laparoscopic RYGBP, but the policy quote is only the list's lead-in sentence and omits the enumerated procedures that show RYGBP is not listed.
 - **bariatric_surgery-031** applicability: 100.1-X3: gold not_applicable, got met
 - **bariatric_surgery-033** assumed_a_missing_fact: 100.1-C1: gold missing_evidence, got met

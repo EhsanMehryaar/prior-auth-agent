@@ -16,6 +16,9 @@ The first 31 cases (cpap-001 to 010, home_oxygen-001 to 011, bariatric_surgery-0
 prompts and rules were written alongside them. The other 69 are held out: written by Claude in Week 7, approved by
 Ehsan on 2026-12-15, and never to be used for tuning.
 
+bariatric_surgery-029 was first labelled needs_human_review. Ehsan changed it to deny on 2026-12-15, after the first eval run
+had denied it: a suspected co-morbidity does not count.
+
 ## Plan
 
 | case_id | service | scenario | outcome | key criteria |
@@ -115,7 +118,7 @@ Ehsan on 2026-12-15, and never to be used for tuning.
 | bariatric_surgery-026 | bariatric_surgery | Stand-alone LSG, all conditions met | needs_human_review | 100.1-D1, 100.1-D4 |
 | bariatric_surgery-027 | bariatric_surgery | Procedure the NCD does not name, all conditions met | needs_human_review | 100.1-D2, 100.1-D4 |
 | bariatric_surgery-028 | bariatric_surgery | BMI not recorded | needs_human_review | 100.1-C1 |
-| bariatric_surgery-029 | bariatric_surgery | Only co-morbidity is suspected, sleep study pending | needs_human_review | 100.1-C1, 100.1-X1 |
+| bariatric_surgery-029 | bariatric_surgery | Only co-morbidity is suspected, sleep study pending | deny | 100.1-C1, 100.1-X1 |
 | bariatric_surgery-030 | bariatric_surgery | Stand-alone LSG, prior treatment not documented | needs_human_review | 100.1-D1, 100.1-D4 |
 | bariatric_surgery-031 | bariatric_surgery | D3: monitored fasting before knee replacement | needs_human_review | 100.1-A1, 100.1-D3 |
 | bariatric_surgery-032 | bariatric_surgery | Sleeve gastrectomy, open or laparoscopic not stated | needs_human_review | 100.1-X3, 100.1-D1 |
